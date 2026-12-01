@@ -68,6 +68,12 @@ namespace Jam.EditorTools
 
             if (summary.result == BuildResult.Succeeded)
             {
+                // Unity помечает папку с Burst-отладкой как «не отгружать» — чистим её сразу.
+                foreach (var leftover in Directory.GetDirectories(outputDir, "*_DoNotShip"))
+                {
+                    Directory.Delete(leftover, true);
+                }
+
                 Debug.Log($"[Build] Готово: {OutputDir}/{ExecutableName}, {summary.totalSize / (1024f * 1024f):0.0} МБ, {summary.totalTime.TotalSeconds:0} с");
             }
             else

@@ -74,10 +74,10 @@
 2. Меню **Jam → Build Windows**.
 3. Результат: `game/Builds/Win64/DungeonJam.exe` (+ `DungeonJam_Data`).
 
-Из консоли (CI, batchmode):
+Из консоли (CI, batchmode) — команда проверена 1 декабря:
 
 ```bash
-unity build --project-path game -executeMethod Jam.EditorTools.BuildScript.BuildWindowsCli
+unity run game -- -executeMethod Jam.EditorTools.BuildScript.BuildWindowsCli
 ```
 
 Билд под Windows x64, Mono, папка `Builds/` в git не попадает — она уходит в

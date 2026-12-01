@@ -15,6 +15,7 @@
 .idea/
 *.csproj
 *.sln
+*.slnx
 *.user
 *.pidb
 *.booproj

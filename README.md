@@ -11,8 +11,10 @@
 |---|---|
 | [dungeon-game-jam-su-2026.md](dungeon-game-jam-su-2026.md) | Полный свод правил джема: сроки, требования, чек-лист сдачи, критерии оценки, расхождения между документами организаторов |
 | [dungeon-game-jam-su-2026.pdf](dungeon-game-jam-su-2026.pdf) | Тот же свод в PDF — для отправки в чат команды |
+| [dungeon-game-jam-su-2026.docx](dungeon-game-jam-su-2026.docx) | Тот же свод в Word — для правок и комментариев |
 | [docs/PRE_JAM.md](docs/PRE_JAM.md) | Что подготовлено до старта и учёт лимита 50 % на заготовки |
 | [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) | 3D-пайплайн ассетов: источники CC0, ИИ-генерация, интеграция в URP, лицензии |
+| [docs/ASSET_PIPELINE.docx](docs/ASSET_PIPELINE.docx) | Тот же пайплайн в Word |
 | [docs/ASSETS.md](docs/ASSETS.md) | Реестр сторонних ассетов и лицензий (требование п. 3.3 правил) |
 | [docs/JAM_LOG.md](docs/JAM_LOG.md) | Хронология работы по часам — доказательство работы в 48 часов |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Промпты и подходы к ИИ-инструментам |

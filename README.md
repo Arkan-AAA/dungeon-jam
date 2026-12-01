@@ -15,6 +15,10 @@
 | [docs/PRE_JAM.md](docs/PRE_JAM.md) | Что подготовлено до старта и учёт лимита 50 % на заготовки |
 | [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) | 3D-пайплайн ассетов: источники CC0, ИИ-генерация, интеграция в URP, лицензии |
 | [docs/ASSET_PIPELINE.docx](docs/ASSET_PIPELINE.docx) | Тот же пайплайн в Word |
+| [docs/ASSET_PIPELINE.pdf](docs/ASSET_PIPELINE.pdf) | Тот же пайплайн в PDF |
+| [docs/IDEAS_3D.md](docs/IDEAS_3D.md) | 16 концептов, 32 механики, топ-3 и протокол выбора за 20 минут |
+| [docs/IDEAS_3D.docx](docs/IDEAS_3D.docx) | Идеи в Word |
+| [docs/IDEAS_3D.pdf](docs/IDEAS_3D.pdf) | Идеи в PDF |
 | [docs/ASSETS.md](docs/ASSETS.md) | Реестр сторонних ассетов и лицензий (требование п. 3.3 правил) |
 | [docs/JAM_LOG.md](docs/JAM_LOG.md) | Хронология работы по часам — доказательство работы в 48 часов |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Промпты и подходы к ИИ-инструментам |

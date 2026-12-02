@@ -1,0 +1,78 @@
+{
+  "$comment": "Карта владения «Поющего пласта». Один путь — один владелец. Используется tools/check_ownership.py и людьми для сверки.",
+  "version": 1,
+  "updated": "2026-12-02",
+  "owners": {
+    "architect": {
+      "who": "ведущий агент",
+      "paths": [
+        "AGENTS.md",
+        "docs/AI_CONTRACT.md",
+        "docs/TECH.md",
+        "docs/TASKS.md",
+        "docs/DECISIONS.md",
+        "docs/GLOSSARY.md",
+        "docs/MD/DEEP_BELOW_PLAN.md"
+      ],
+      "write": "единственный, кто меняет план, API и задачи"
+    },
+    "A": {
+      "who": "техлид",
+      "paths": [
+        "game/Assets/_Project/Core",
+        "game/Assets/_Project/Gameplay",
+        "game/Assets/_Project/Enemy",
+        "game/Assets/_Project/Scenes/SC_Boot.unity",
+        "game/ProjectSettings",
+        "game/Packages",
+        "game/Assets/Settings",
+        "game/Assets/_ThirdParty"
+      ]
+    },
+    "B": {
+      "who": "мир",
+      "paths": [
+        "game/Assets/_Project/World",
+        "game/Assets/_Project/Art",
+        "game/Assets/_Project/Scenes/SC_Zone1_Mine.unity",
+        "game/Assets/_Project/Scenes/SC_Zone2_Office.unity",
+        "game/Assets/_Project/Scenes/SC_Zone3_Choir.unity"
+      ]
+    },
+    "C": {
+      "who": "сюжет и звук",
+      "paths": [
+        "game/Assets/_Project/Narrative",
+        "game/Assets/_Project/Audio",
+        "game/Assets/StreamingAssets/content",
+        "game/Assets/_Project/Scenes/SC_Ending.unity"
+      ]
+    },
+    "D": {
+      "who": "QA и сдача",
+      "paths": [
+        "game/Assets/_Project/UI",
+        "tools",
+        "docs/BACKLOG.md",
+        "docs/PROOF"
+      ]
+    }
+  },
+  "shared": {
+    "who": "только дописывать, не переписывать",
+    "paths": [
+      "docs/REQUESTS.md",
+      "docs/PROPOSALS.md",
+      "docs/LOCKS.md",
+      "docs/ASSETS.md",
+      "docs/JAM_LOG.md"
+    ]
+  },
+  "forbidden": [
+    "game/Library",
+    "game/Builds",
+    "game/Temp",
+    "game/Logs",
+    "game/UserSettings"
+  ]
+}

@@ -12,6 +12,9 @@
 
 | Документ | Что внутри |
 |---|---|
+| [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
+| [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
+| [AGENTS.md](AGENTS.md) | Главный промт, иерархия и запреты для всех ИИ проекта |
 | [docs/MD/dungeon-game-jam-su-2026.md](docs/MD/dungeon-game-jam-su-2026.md) | Полный свод правил джема: сроки, требования, чек-лист сдачи, критерии оценки, расхождения между документами организаторов |
 | [docs/PDF/dungeon-game-jam-su-2026.pdf](docs/PDF/dungeon-game-jam-su-2026.pdf) · [docs/DOCX/dungeon-game-jam-su-2026.docx](docs/DOCX/dungeon-game-jam-su-2026.docx) | Тот же свод в PDF (для чата команды) и Word (для правок) |
 | [docs/MD/ASSET_PIPELINE.md](docs/MD/ASSET_PIPELINE.md) | 3D-пайплайн ассетов: источники CC0, ИИ-генерация, интеграция в URP, лицензии |
@@ -23,6 +26,22 @@
 | [docs/JAM_LOG.md](docs/JAM_LOG.md) | Хронология работы по часам — доказательство работы в 48 часов |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Библия промптов для ИИ-генерации арта |
 | [Project_Documentation.docx](Project_Documentation.docx) | Внутренняя проектная документация команды (12 разделов) |
+
+### Рабочие документы ИИ и команды
+
+| Файл | Назначение |
+|---|---|
+| [docs/AI_CONTRACT.md](docs/AI_CONTRACT.md) | Правила для ИИ-исполнителей: роли, форматы, конфликты, приёмка |
+| [docs/TECH.md](docs/TECH.md) | Замороженный API, события, сцены, шейдеры, ловушки |
+| [docs/TASKS.md](docs/TASKS.md) | Доска задач по этапам, с владельцами и путями |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Журнал решений (ADR), только дописывается |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Единые имена: зоны, флаги, префиксы, id |
+| [docs/PROPOSALS.md](docs/PROPOSALS.md) | Предложения от ИИ — внедряются только с согласия Владельца |
+| [docs/REQUESTS.md](docs/REQUESTS.md) | Заявки на изменение чужих файлов |
+| [docs/LOCKS.md](docs/LOCKS.md) | Замки сцен и общих путей |
+| [docs/BACKLOG.md](docs/BACKLOG.md) | Баги и замечания QA |
+| [tools/validate_content.py](tools/validate_content.py) | Валидатор JSON-контента |
+| [tools/ownership.json](tools/ownership.json) | Карта владения путями |
 
 ## Ключевые дедлайны
 
@@ -39,6 +58,7 @@
 
 ```
 .
+├── AGENTS.md                    главный промт и иерархия для всех ИИ
 ├── game/                        Unity-проект (6000.3.29f1, URP)
 │   ├── Assets/
 │   │   ├── Art/                 импортированные текстуры, модели
@@ -55,12 +75,23 @@
 │   ├── MD/                      источники документации в Markdown
 │   ├── DOCX/                    те же документы в Word
 │   ├── PDF/                     те же документы в PDF
+│   ├── AI_CONTRACT.md           правила для ИИ-исполнителей
+│   ├── TECH.md                  API, события, структура
+│   ├── TASKS.md                 доска задач
+│   ├── DECISIONS.md             журнал решений
+│   ├── GLOSSARY.md              единые имена
+│   ├── PROPOSALS.md             предложения от ИИ
+│   ├── REQUESTS.md              заявки на чужие файлы
+│   ├── LOCKS.md                 замки сцен и общих путей
+│   ├── BACKLOG.md               баги QA
 │   ├── ASSETS.md                реестр ассетов и лицензий
 │   ├── JAM_LOG.md               хронология джема
 │   ├── PRE_JAM.md               учёт заготовок до старта
 │   └── PROMPTS.md               промпты для ИИ-арта
 ├── tools/
-│   └── close-unity-splash.py    утилита для Linux-редактора, к билду не относится
+│   ├── close-unity-splash.py    утилита для Linux-редактора, к билду не относится
+│   ├── validate_content.py      валидатор JSON-контента
+│   └── ownership.json           карта владения путями
 ├── Project_Documentation.docx
 └── README.md
 ```

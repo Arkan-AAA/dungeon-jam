@@ -98,6 +98,7 @@ python3 tools/build_prompts.py --check  # проверить, что не раз
 
 - Промты: [`docs/prompts/`](docs/prompts/00-BASE.md) · [распределение задач](docs/AI_ASSIGNMENTS.md)
 - Сюжет: [`docs/MD/STORY.md`](docs/MD/STORY.md)
+- Озвучка: [`docs/AUDIO_ELEVENLABS.md`](docs/AUDIO_ELEVENLABS.md) · [`tools/voice/tts.py`](tools/voice/tts.py)
 - План игры: [`docs/MD/DEEP_BELOW_PLAN.md`](docs/MD/DEEP_BELOW_PLAN.md)
 - Контракт: [`docs/AI_CONTRACT.md`](docs/AI_CONTRACT.md)
 - Технические соглашения: [`docs/TECH.md`](docs/TECH.md)

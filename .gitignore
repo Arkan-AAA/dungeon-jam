@@ -39,3 +39,7 @@ Thumbs.db
 
 # Office lock files
 .~lock.*#
+
+# Озвучка: секреты и черновики
+tools/voice/voice_id.txt
+tools/voice/out/

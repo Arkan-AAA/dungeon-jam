@@ -36,15 +36,17 @@
 
 ## 3. Роли и границы
 
+Промт каждой роли — в `docs/prompts/`. Ниже — краткая карта; подробности в самом промте.
+
 | Роль | Пишет | Не пишет |
 |---|---|---|
-| A | `game/Assets/_Project/Core/**`, `Gameplay/**`, `Enemy/**`, `Scenes/SC_Boot.unity` | тексты, свет, `World/**` |
-| B | `game/Assets/_Project/World/**`, `Art/**`, `Scenes/SC_Zone*.unity` | `.cs`, `GameState`, `StreamingAssets` |
-| C | `game/Assets/_Project/Narrative/**`, `Audio/**`, `StreamingAssets/content/**` | `.cs` геймплея, сцены |
-| D | `game/Assets/_Project/UI/**`, `tools/**`, `docs/BACKLOG.md`, `docs/PROOF/` | геймплей, сцены, план |
+| **AI-1 «Каркас»** | `game/Assets/_Project/Core/**`, `Gameplay/**`, `Enemy/**`, `Scenes/SC_Boot.unity` | тексты, свет, `World/**`, `UI/**` |
+| **AI-2 «Мир»** | `game/Assets/_Project/World/**`, `Art/**`, `Scenes/SC_Zone*.unity` | `.cs`, `StreamingAssets`, `UI/**` |
+| **AI-3 «Голос»** | `game/Assets/_Project/Narrative/**`, `Audio/**`, `StreamingAssets/content/**`, `Scenes/SC_Ending.unity` | `.cs` геймплея, зоны, `UI/**` |
+| **AI-4 «Сдача»** | `game/Assets/_Project/UI/**`, `tools/**`, `docs/BACKLOG.md`, `docs/PROOF/`, сборка | геймплей, зоны, тексты, план |
 
 Общее, что не принадлежит никому: `ProjectSettings/`, `Packages/`, `Assets/Settings/`,
-`Assets/_ThirdParty/`. Это зона техлида (A). Остальные — только читают.
+`Assets/_ThirdParty/`. Это зона Архитектора. Остальные — только читают.
 
 ---
 

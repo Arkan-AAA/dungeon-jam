@@ -14,6 +14,8 @@
 |---|---|
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: правда о гибели Данияра, правила мира, 15 реплик, 6 записок, две концовки, слоты секретных слов |
+| [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
 | [AGENTS.md](AGENTS.md) | Главный промт, иерархия и запреты для всех ИИ проекта |
 | [docs/MD/dungeon-game-jam-su-2026.md](docs/MD/dungeon-game-jam-su-2026.md) | Полный свод правил джема: сроки, требования, чек-лист сдачи, критерии оценки, расхождения между документами организаторов |
 | [docs/PDF/dungeon-game-jam-su-2026.pdf](docs/PDF/dungeon-game-jam-su-2026.pdf) · [docs/DOCX/dungeon-game-jam-su-2026.docx](docs/DOCX/dungeon-game-jam-su-2026.docx) | Тот же свод в PDF (для чата команды) и Word (для правок) |
@@ -31,6 +33,12 @@
 
 | Файл | Назначение |
 |---|---|
+| [docs/prompts/00-BASE.md](docs/prompts/00-BASE.md) | Единая основа промта для всех ИИ |
+| [docs/prompts/AI-1-CORE.md](docs/prompts/AI-1-CORE.md) | Промт AI-1 «Каркас» — ядро, игрок, враг |
+| [docs/prompts/AI-2-WORLD.md](docs/prompts/AI-2-WORLD.md) | Промт AI-2 «Мир» — зоны, свет, ассеты |
+| [docs/prompts/AI-3-VOICE.md](docs/prompts/AI-3-VOICE.md) | Промт AI-3 «Голос» — сюжет, реплики, звук |
+| [docs/prompts/AI-4-SHIP.md](docs/prompts/AI-4-SHIP.md) | Промт AI-4 «Сдача» — UI, сборка, упаковка |
+| [docs/AI_ASSIGNMENTS.md](docs/AI_ASSIGNMENTS.md) | Распределение всех 44 задач между пятью ИИ |
 | [docs/AI_CONTRACT.md](docs/AI_CONTRACT.md) | Правила для ИИ-исполнителей: роли, форматы, конфликты, приёмка |
 | [docs/TECH.md](docs/TECH.md) | Замороженный API, события, сцены, шейдеры, ловушки |
 | [docs/TASKS.md](docs/TASKS.md) | Доска задач по этапам, с владельцами и путями |

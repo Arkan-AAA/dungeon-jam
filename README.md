@@ -27,7 +27,8 @@
 | [docs/PDF/ASSET_PIPELINE.pdf](docs/PDF/ASSET_PIPELINE.pdf) · [docs/DOCX/ASSET_PIPELINE.docx](docs/DOCX/ASSET_PIPELINE.docx) | Тот же пайплайн в PDF и Word |
 | [docs/MD/IDEAS_3D.md](docs/MD/IDEAS_3D.md) | 16 концептов, 32 механики, топ-3 и протокол выбора за 20 минут |
 | [docs/PDF/IDEAS_3D.pdf](docs/PDF/IDEAS_3D.pdf) · [docs/DOCX/IDEAS_3D.docx](docs/DOCX/IDEAS_3D.docx) | Те же идеи в PDF и Word |
-| [docs/PRE_JAM.md](docs/PRE_JAM.md) | Что подготовлено до старта и учёт лимита 50 % на заготовки |
+| [docs/PRE_JAM.md](docs/PRE_JAM.md) | **Что готово до старта**: замер по трём метрикам, лимит 50 %, перечень для формы сдачи |
+| [docs/PDF/PRE_JAM.pdf](docs/PDF/PRE_JAM.pdf) · [docs/DOCX/PRE_JAM.docx](docs/DOCX/PRE_JAM.docx) | Тот же учёт заготовок в PDF и Word |
 | [docs/ASSETS.md](docs/ASSETS.md) | Реестр сторонних ассетов и лицензий (требование п. 3.3 правил) |
 | [docs/JAM_LOG.md](docs/JAM_LOG.md) | Хронология работы по часам — доказательство работы в 48 часов |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Библия промптов для ИИ-генерации арта |

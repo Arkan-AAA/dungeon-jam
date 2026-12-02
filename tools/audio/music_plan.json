@@ -1,0 +1,84 @@
+{
+  "$comment": "План музыки «Поющего пласта». Flow не имеет API для этого сценария, поэтому файл — справочник для ручной генерации: id, длина, петля, промпт, целевая громкость.",
+  "meta": {
+    "source": "Google Flow (Veo)",
+    "target_dir": "game/Assets/_Project/Audio/Music",
+    "target_ext": ".ogg",
+    "format": "OGG Vorbis q5, 48 kHz, stereo",
+    "loop_crossfade_ms": 8000
+  },
+  "tracks": [
+    {
+      "id": "mus_trailer",
+      "length_ms": 45000,
+      "loop": false,
+      "lufs": -18,
+      "priority": 1,
+      "use": "трейлер и питч",
+      "prompt": "Cinematic shot descending into a flooded mine shaft, pitch black with one distant lamp. Sound: cold sub drone, rising metallic tension, one deep impact at thirty seconds, then hollow silence and a single detuned piano note. No vocals, instrumental, no jump-scare stinger at the end."
+    },
+    {
+      "id": "mus_title",
+      "length_ms": 30000,
+      "loop": false,
+      "lufs": -22,
+      "priority": 2,
+      "use": "титульный экран",
+      "prompt": "Static shot of a rusted mine cage in total darkness, dust in a single beam of light. Sound: deep subterranean hum, distant dripping water, low breath-like pad, one detuned piano note every eight seconds. No melody, no percussion, no vocals."
+    },
+    {
+      "id": "mus_choir",
+      "length_ms": 60000,
+      "loop": true,
+      "lufs": -24,
+      "priority": 3,
+      "use": "зона 3 «Хор»",
+      "prompt": "Slow push through a cathedral of glowing crystal deep underground. Sound: bowed glass, shimmering high harmonics, deep sub drone, wordless synthetic choir pad without any human voice, no lyrics. Awe and grief, instrumental."
+    },
+    {
+      "id": "mus_mine",
+      "length_ms": 60000,
+      "loop": true,
+      "lufs": -26,
+      "priority": 4,
+      "use": "зона 1 «Штольня», фон зоны 2",
+      "prompt": "Slow walk through a narrow timbered mine gallery, dust and dripping water. Sound: seamless dark ambient loop, sub bass drone around 45 Hz, slow metallic resonance, distant rock creaks, air pressure rumble. No rhythm, no melody, no vocals."
+    },
+    {
+      "id": "mus_pursuit",
+      "length_ms": 20000,
+      "loop": true,
+      "lufs": -24,
+      "priority": 5,
+      "use": "Слухач активен, слой поверх амбиента",
+      "prompt": "Blind creature moving through darkness, only breath and stone visible. Sound: low pulsing sub, irregular metallic ticking, rising dissonant string cluster. No melody, no vocals, claustrophobic, quiet but relentless."
+    },
+    {
+      "id": "mus_ending_a",
+      "length_ms": 30000,
+      "loop": false,
+      "lufs": -24,
+      "priority": 6,
+      "use": "концовка А «Заглушить»",
+      "prompt": "Empty mine shaft at dawn, everything silent, one lamp still burning. Sound: sparse ambient outro, single low drone fading away, distant water drop, empty room reverb. No melody, no vocals, resignation."
+    },
+    {
+      "id": "mus_ending_b",
+      "length_ms": 35000,
+      "loop": false,
+      "lufs": -22,
+      "priority": 7,
+      "use": "концовка Б «Отдать голос»",
+      "prompt": "A man walking away from a mine entrance in cold morning light. Sound: fragile warm ambient outro, soft analogue pad, slow heartbeat-like pulse, faint tape hiss, almost a lullaby without melody. No vocals, instrumental, grief and tenderness."
+    },
+    {
+      "id": "mus_office",
+      "length_ms": 45000,
+      "loop": true,
+      "lufs": -26,
+      "priority": 8,
+      "use": "зона 2 «Контора» после включения света",
+      "prompt": "Abandoned mine office, one flickering fluorescent lamp over a desk. Sound: warm electrical hum, old wooden creaks, faint buzz, soft low pad. No melody, no drums, no vocals, melancholy."
+    }
+  ]
+}

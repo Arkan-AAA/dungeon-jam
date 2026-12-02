@@ -364,7 +364,11 @@ python3 tools/validate_content.py
 
 ## Голос и звук
 
-- Озвучка — **ElevenLabs**, один `voice_id` на всю игру. Своя запись не используется.
+- Озвучка — **ElevenLabs** (Free-план), один `voice_id` на всю игру. Своя запись не используется.
+- Музыка — **Google Flow**, отдельно от голоса. План треков и промпты —
+  `tools/audio/music_plan.json`, правила — `docs/AUDIO_MUSIC.md`.
+- Атрибуция ElevenLabs («elevenlabs.io») обязательна на Free-плане: титры, itch.io.
+  Строка про Google Flow ставится рядом — для прозрачности.
 - Тексты и настройки берутся из `tools/voice/voice_manifest.json`, а не сочиняются заново.
   Расхождение с `docs/MD/STORY.md` — ошибка.
 - Спецификация: `docs/AUDIO_ELEVENLABS.md`. Скрипт: `tools/voice/tts.py`.
@@ -374,7 +378,8 @@ python3 tools/validate_content.py
   (v3, v4) в продукте использовать нельзя.
 - Один файл на реплику, имя = `id`, формат OGG Vorbis q5, 48 кГц.
 - Голос всегда громче амбиента на 6 дБ. Субтитры обязательны.
-- Амбиент: три петли (гул шахты, капель, далёкие удары).
+- Амбиент и музыка: восемь треков из Flow по `music_plan.json`, петли кроссфейдом
+  8 секунд, громкость по таблице микса в `docs/AUDIO_MUSIC.md`.
 - Слухач: дыхание, шаги, щелчок кристалла. Тишина перед ним — тоже звук.
 
 ---
@@ -392,13 +397,14 @@ python3 tools/validate_content.py
 | TASK-051 | `voice_z3.json`: 4 реплики тира 3 + раскрытие | 5 |
 | TASK-052 | `EndingManager`, `endings.json` | 5 |
 | TASK-061 | Озвучка 16 реплик через ElevenLabs, привязка | 6 |
-| TASK-062 | Амбиент, SFX, микс | 6 |
+| TASK-062 | Музыка из Flow, SFX, микс | 6 |
 
 ---
 
 ## Готово когда
 
 - [ ] `python3 tools/validate_content.py` зелёный;
+- [ ] `python3 tools/voice/tts.py --check` и `python3 tools/audio/check_music.py` зелёные;
 - [ ] все `text` короче 120 символов;
 - [ ] каждый `clip` существует файлом;
 - [ ] тексты не противоречат `docs/MD/STORY.md`;
@@ -415,4 +421,5 @@ python3 tools/validate_content.py
 - Не пишешь реплики «на всякий случай» — только те, что в карточке.
 - Не меняешь голос, пресеты и seed без записи в `docs/DECISIONS.md`: смена голоса — это заново все 16 файлов.
 - Не коммитишь ключ API и `tools/voice/voice_id.txt`.
+- Не убираешь атрибуцию ElevenLabs и строку про Google Flow: это условие лицензии Free-плана.
 - Не озвучиваешь записки и журнал: это текст на экране, а не речь.

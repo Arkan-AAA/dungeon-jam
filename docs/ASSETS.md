@@ -5,7 +5,8 @@
 
 | Ассет | Автор / источник | Лицензия | Где используется | Ссылка на лицензию |
 |---|---|---|---|---|
-| `A_Voices` | ElevenLabs TTS | платный тариф, коммерческое использование | 16 реплик голоса Данияра, `_Project/Audio/Voices/` | скриншот тарифа — `docs/PROOF/` |
+| `A_Voices` | ElevenLabs TTS | Free plan, требуется атрибуция elevenlabs.io | 16 реплик голоса Данияра, `_Project/Audio/Voices/` | скриншот тарифа — `docs/PROOF/` |
+| `A_Music` | Google Flow (Veo) | Google не претендует на владение, невидимый SynthID | 8 треков музыки и амбиента, `_Project/Audio/Music/` | `docs/AUDIO_MUSIC.md` §5 |
 | | | | | |
 
 ## Сгенерировано ИИ

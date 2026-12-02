@@ -18,6 +18,8 @@
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
 | [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 16 реплик, голос, пресеты, настройки на каждую фразу, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |
+| [docs/AUDIO_MUSIC.md](docs/AUDIO_MUSIC.md) | **Музыка**: 8 треков из Google Flow, промпты, сборка петель, микс, лицензия |
+| [docs/PDF/AUDIO_MUSIC.pdf](docs/PDF/AUDIO_MUSIC.pdf) · [docs/DOCX/AUDIO_MUSIC.docx](docs/DOCX/AUDIO_MUSIC.docx) | Та же спецификация в PDF и Word |
 | [AGENTS.md](AGENTS.md) | Главный промт, иерархия и запреты для всех ИИ проекта |
 | [docs/MD/dungeon-game-jam-su-2026.md](docs/MD/dungeon-game-jam-su-2026.md) | Полный свод правил джема: сроки, требования, чек-лист сдачи, критерии оценки, расхождения между документами организаторов |
 | [docs/PDF/dungeon-game-jam-su-2026.pdf](docs/PDF/dungeon-game-jam-su-2026.pdf) · [docs/DOCX/dungeon-game-jam-su-2026.docx](docs/DOCX/dungeon-game-jam-su-2026.docx) | Тот же свод в PDF (для чата команды) и Word (для правок) |

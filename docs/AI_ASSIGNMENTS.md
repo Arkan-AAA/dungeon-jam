@@ -60,7 +60,7 @@
 | TASK-051 | `voice_z3.json`: 4 реплики тира 3 + раскрытие | 5 |
 | TASK-052 | `EndingManager`, `endings.json` | 5 |
 | TASK-061 | Озвучка 16 реплик через ElevenLabs, привязка | 6 |
-| TASK-062 | Амбиент, SFX, микс | 6 |
+| TASK-062 | Музыка из Flow, амбиент, SFX, микс | 6 |
 
 ### AI-4 «Сдача» — 13
 

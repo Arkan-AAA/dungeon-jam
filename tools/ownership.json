@@ -1,36 +1,61 @@
 {
-  "$comment": "Карта владения «Поющего пласта». Один путь — один владелец. Используется tools/check_ownership.py и людьми для сверки.",
-  "version": 1,
+  "$comment": "Карта владения «Поющего пласта». Один путь — один владелец. Проверка: python3 tools/check_ownership.py",
+  "version": 2,
   "updated": "2026-12-02",
   "owners": {
-    "architect": {
-      "who": "ведущий агент",
+    "arch": {
+      "who": "Архитектор — ведущий агент",
+      "prompt": "docs/prompts/00-BASE.md",
       "paths": [
+        ".gitattributes",
+        ".gitignore",
         "AGENTS.md",
+        "LICENSE",
+        "README.md",
+        "docs/AI_ASSIGNMENTS.md",
         "docs/AI_CONTRACT.md",
-        "docs/TECH.md",
-        "docs/TASKS.md",
+        "docs/ASSETS.md",
+        "docs/AUDIO_ELEVENLABS.md",
+        "docs/AUDIO_MUSIC.md",
+        "docs/BACKLOG.md",
         "docs/DECISIONS.md",
+        "docs/DOCX",
         "docs/GLOSSARY.md",
-        "docs/MD/DEEP_BELOW_PLAN.md"
+        "docs/LOCKS.md",
+        "docs/MD",
+        "docs/PDF",
+        "docs/PRE_JAM.md",
+        "docs/PROMPTS.md",
+        "docs/PROPOSALS.md",
+        "docs/REQUESTS.md",
+        "docs/TASKS.md",
+        "docs/TECH.md",
+        "docs/prompts",
+        "game/Assets/Settings",
+        "game/Assets/_ThirdParty",
+        "game/Packages",
+        "game/ProjectSettings",
+        "tools/build_prompts.py",
+        "tools/check_ownership.py",
+        "tools/close-unity-splash.py",
+        "tools/ownership.json",
+        "tools/validate_content.py"
       ],
-      "write": "единственный, кто меняет план, API и задачи"
+      "write": "единственный, кто меняет план, API, задачи и настройки движка"
     },
-    "A": {
-      "who": "техлид",
+    "ai-1": {
+      "who": "AI-1 «Каркас» — ядро, игрок, враг",
+      "prompt": "docs/prompts/AI-1-CORE.md",
       "paths": [
         "game/Assets/_Project/Core",
         "game/Assets/_Project/Gameplay",
         "game/Assets/_Project/Enemy",
-        "game/Assets/_Project/Scenes/SC_Boot.unity",
-        "game/ProjectSettings",
-        "game/Packages",
-        "game/Assets/Settings",
-        "game/Assets/_ThirdParty"
+        "game/Assets/_Project/Scenes/SC_Boot.unity"
       ]
     },
-    "B": {
-      "who": "мир",
+    "ai-2": {
+      "who": "AI-2 «Мир» — зоны, свет, ассеты",
+      "prompt": "docs/prompts/AI-2-WORLD.md",
       "paths": [
         "game/Assets/_Project/World",
         "game/Assets/_Project/Art",
@@ -39,20 +64,24 @@
         "game/Assets/_Project/Scenes/SC_Zone3_Choir.unity"
       ]
     },
-    "C": {
-      "who": "сюжет и звук",
+    "ai-3": {
+      "who": "AI-3 «Голос» — сюжет, звук, контент",
+      "prompt": "docs/prompts/AI-3-VOICE.md",
       "paths": [
         "game/Assets/_Project/Narrative",
         "game/Assets/_Project/Audio",
         "game/Assets/StreamingAssets/content",
-        "game/Assets/_Project/Scenes/SC_Ending.unity"
+        "game/Assets/_Project/Scenes/SC_Ending.unity",
+        "tools/voice",
+        "tools/audio"
       ]
     },
-    "D": {
-      "who": "QA и сдача",
+    "ai-4": {
+      "who": "AI-4 «Сдача» — UI, сборка, упаковка",
+      "prompt": "docs/prompts/AI-4-SHIP.md",
       "paths": [
         "game/Assets/_Project/UI",
-        "tools",
+        "tools/build",
         "docs/BACKLOG.md",
         "docs/PROOF"
       ]

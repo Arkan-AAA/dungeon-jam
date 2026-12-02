@@ -14,7 +14,7 @@
 |---|---|
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
-| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: правда о гибели Данияра, правила мира, 15 реплик, 6 записок, две концовки, слоты секретных слов |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: правда о гибели Данияра, правила мира, 15 реплик и вступление, 6 записок, две концовки, слоты секретных слов |
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
 | [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 16 реплик, голос, пресеты, настройки на каждую фразу, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |
@@ -54,6 +54,10 @@
 | [docs/LOCKS.md](docs/LOCKS.md) | Замки сцен и общих путей |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Баги и замечания QA |
 | [tools/validate_content.py](tools/validate_content.py) | Валидатор JSON-контента |
+| [tools/build_prompts.py](tools/build_prompts.py) | Сборка промтов ролей из общей основы, `--check` |
+| [tools/voice/tts.py](tools/voice/tts.py) | Озвучка 16 реплик, постобработка, `--check` |
+| [tools/audio/check_music.py](tools/audio/check_music.py) | Проверка плана музыки |
+| [tools/check_ownership.py](tools/check_ownership.py) | Кому принадлежит изменённый файл |
 | [tools/ownership.json](tools/ownership.json) | Карта владения путями |
 
 ## Ключевые дедлайны
@@ -74,37 +78,52 @@
 ├── AGENTS.md                    главный промт и иерархия для всех ИИ
 ├── game/                        Unity-проект (6000.3.29f1, URP)
 │   ├── Assets/
-│   │   ├── Art/                 импортированные текстуры, модели
-│   │   ├── Audio/               музыка и SFX
+│   │   ├── _Project/            только наш код и контент (после этапа 0)
+│   │   │   ├── Core/            состояние, события, загрузка
+│   │   │   ├── Gameplay/        игрок, взаимодействия, головоломка
+│   │   │   ├── Narrative/       голос, доверие, реакции
+│   │   │   ├── Enemy/           Слухач
+│   │   │   ├── UI/              субтитры, подсказки, финал
+│   │   │   ├── World/           префабы окружения по зонам
+│   │   │   ├── Art/             материалы, текстуры
+│   │   │   ├── Audio/           голос, музыка, SFX
+│   │   │   └── Scenes/          SC_Boot, SC_Zone1..3, SC_Ending
+│   │   ├── StreamingAssets/
+│   │   │   └── content/         *.json: голос, записки, финалы, флаги
 │   │   ├── Editor/              BuildScript.cs — сборка билда
-│   │   ├── Materials/           материалы
-│   │   ├── Prefabs/             префабы
-│   │   ├── Scenes/              сцены (SampleScene — единственная в билде)
-│   │   ├── Scripts/             код игры
-│   │   └── Settings/            URP-ассеты и volume-профили
+│   │   ├── Settings/            URP-ассеты (зона Архитектора)
+│   │   └── _ThirdParty/         импорт CC0-паков
 │   ├── Builds/                  билды (не в git)
 │   └── ProjectSettings/
 ├── docs/
-│   ├── MD/                      источники документации в Markdown
-│   ├── DOCX/                    те же документы в Word
-│   ├── PDF/                     те же документы в PDF
+│   ├── MD/                      источники: план, сюжет, правила джема, идеи, пайплайн
+│   ├── prompts/                 пять промтов: основа + четыре роли
+│   ├── DOCX/                    производные копии в Word
+│   ├── PDF/                     производные копии в PDF
 │   ├── AI_CONTRACT.md           правила для ИИ-исполнителей
+│   ├── AI_ASSIGNMENTS.md        44 карточки по пяти местам
 │   ├── TECH.md                  API, события, структура
 │   ├── TASKS.md                 доска задач
-│   ├── DECISIONS.md             журнал решений
+│   ├── DECISIONS.md             журнал решений (ADR)
 │   ├── GLOSSARY.md              единые имена
+│   ├── AUDIO_ELEVENLABS.md      озвучка: 16 реплик и настройки
+│   ├── AUDIO_MUSIC.md           музыка: 8 треков из Flow
+│   ├── PRE_JAM.md               учёт заготовок до старта и лимит 50 %
 │   ├── PROPOSALS.md             предложения от ИИ
 │   ├── REQUESTS.md              заявки на чужие файлы
 │   ├── LOCKS.md                 замки сцен и общих путей
 │   ├── BACKLOG.md               баги QA
 │   ├── ASSETS.md                реестр ассетов и лицензий
 │   ├── JAM_LOG.md               хронология джема
-│   ├── PRE_JAM.md               учёт заготовок до старта
 │   └── PROMPTS.md               промпты для ИИ-арта
 ├── tools/
-│   ├── close-unity-splash.py    утилита для Linux-редактора, к билду не относится
+│   ├── build_prompts.py         сборка промтов ролей
 │   ├── validate_content.py      валидатор JSON-контента
-│   └── ownership.json           карта владения путями
+│   ├── check_ownership.py       проверка владения путями
+│   ├── ownership.json           карта владения
+│   ├── voice/                   манифест и синтез озвучки
+│   ├── audio/                   план музыки и его проверка
+│   └── close-unity-splash.py    утилита Linux-редактора, к билду не относится
 ├── Project_Documentation.docx
 └── README.md
 ```

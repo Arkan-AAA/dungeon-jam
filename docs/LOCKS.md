@@ -17,10 +17,10 @@
 
 | Путь | Кто | С какого времени |
 |---|---|---|
-| `game/ProjectSettings/` | A | постоянно |
-| `game/Packages/` | A | постоянно |
-| `game/Assets/Settings/` | A | постоянно |
-| `game/Assets/_ThirdParty/` | A | постоянно |
+| `game/ProjectSettings/` | ARCH | постоянно |
+| `game/Packages/` | ARCH | постоянно |
+| `game/Assets/Settings/` | ARCH | постоянно |
+| `game/Assets/_ThirdParty/` | ARCH | постоянно |
 
 ---
 

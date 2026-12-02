@@ -99,12 +99,12 @@ namespace DeepBelow.Gameplay
 
 | Файл | Содержимое | Владелец |
 |---|---|---|
-| `voice_z1.json` | реплики Штольни | C |
-| `voice_z2.json` | реплики Конторы | C |
-| `voice_z3.json` | реплики Хора | C |
-| `notes.json` | 6 записок | C |
-| `endings.json` | 2 концовки | C |
-| `flags.json` | список допустимых флагов | C |
+| `voice_z1.json` | реплики Штольни | AI-3 |
+| `voice_z2.json` | реплики Конторы | AI-3 |
+| `voice_z3.json` | реплики Хора | AI-3 |
+| `notes.json` | 6 записок | AI-3 |
+| `endings.json` | 2 концовки | AI-3 |
+| `flags.json` | список допустимых флагов | AI-3 |
 
 Схема реплики:
 
@@ -143,11 +143,11 @@ namespace DeepBelow.Gameplay
 
 | Сцена | Владелец | Переход |
 |---|---|---|
-| `SC_Boot` | A | грузит JSON, `LoadScene("SC_Zone1_Mine")` |
-| `SC_Zone1_Mine` | B | в `SC_Zone2_Office` по триггеру |
-| `SC_Zone2_Office` | B | в `SC_Zone3_Choir` |
-| `SC_Zone3_Choir` | B | в `SC_Ending` по финальному выбору |
-| `SC_Ending` | C | в меню или выход |
+| `SC_Boot` | AI-1 | грузит JSON, `LoadScene("SC_Zone1_Mine")` |
+| `SC_Zone1_Mine` | AI-2 | в `SC_Zone2_Office` по триггеру |
+| `SC_Zone2_Office` | AI-2 | в `SC_Zone3_Choir` |
+| `SC_Zone3_Choir` | AI-2 | в `SC_Ending` по финальному выбору |
+| `SC_Ending` | AI-3 | в меню или выход |
 
 Состояние между сценами — только `static GameState`. Никаких ссылок на объекты прошлой
 сцены.

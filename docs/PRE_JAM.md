@@ -19,7 +19,7 @@
 | `Assets/Editor/BuildScript.cs` — сборка Windows из командной строки | 93 | 1 | нет (editor-only) | 0 % |
 | `SampleScene` + 6 URP-ассетов + `InputSystem_Actions` (из шаблона Unity) | 0 | 0 своих | да | 0 % |
 | Проектная документация: 22 файла в `docs/`, 5 промтов | 0 | 0 | нет | 0 % |
-| Инструменты: `tools/*.py`, `tools/voice/`, `tools/audio/` | 577 | 0 | нет (вне `Assets/`) | 0 % |
+| Инструменты: `tools/*.py`, `tools/voice/`, `tools/audio/` | 667 | 0 | нет (вне `Assets/`) | 0 % |
 | Сюжетная библия `docs/MD/STORY.md` | 0 | 0 | нет | 0 % |
 | Манифест озвучки `voice_manifest.json` (16 текстов и настройки) | 0 | 0 | нет | 0 % |
 | План музыки `music_plan.json` (8 треков и промпты) | 0 | 0 | нет | 0 % |
@@ -59,14 +59,15 @@
 `docs/REQUESTS.md`, `docs/PROPOSALS.md`, `docs/BACKLOG.md`, `docs/LOCKS.md`,
 `docs/PRE_JAM.md`, правила джема в MD/DOCX/PDF.
 
-### 2.2. Инструменты (577 строк, вне `Assets/`)
+### 2.2. Инструменты (667 строк, вне `Assets/`)
 
 | Файл | Что делает |
 |---|---|
-| `tools/build_prompts.py` | собирает 4 промта из общей основы, `--check` |
+| `tools/build_prompts.py` | собирает 5 промтов из общей основы, `--check` |
 | `tools/validate_content.py` | валидирует JSON-контент и наличие клипов |
 | `tools/voice/tts.py` | синтез 16 реплик, постобработка, `--check` |
-| `tools/audio/check_music.py` | проверка плана музыки |
+| `tools/audio/check_music.py` | проверка плана музыки и его согласованности со спецификацией |
+| `tools/check_ownership.py` | кому принадлежит изменённый файл, ловит чужие зоны |
 | `tools/ownership.json` | карта владения путями |
 
 Это **инструменты разработки, а не игра**. В сборку не входят: лежат вне `Assets/`.

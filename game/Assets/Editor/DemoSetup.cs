@@ -31,6 +31,7 @@ namespace Jam.EditorTools
             BuildMenu();
             BuildIntro();
             FixZone1();
+            PauseSetup.Run();   // TASK-063: BuildMenu пересоздаёт меню, настройки и пауза добавляются заново
             AssetDatabase.SaveAssets();
             Debug.Log("[DemoSetup] готово");
         }
@@ -45,9 +46,9 @@ namespace Jam.EditorTools
             PlayerSettings.runInBackground = true;
         }
 
-        private static Font Font() => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        internal static Font Font() => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-        private static Text MakeText(Transform parent, string name, string value, int size,
+        internal static Text MakeText(Transform parent, string name, string value, int size,
             Vector2 pos, Vector2 sizeDelta, Color color, TextAnchor anchor = TextAnchor.MiddleCenter)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Text));
@@ -101,7 +102,7 @@ namespace Jam.EditorTools
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
-        private static Image FullImage(Transform parent, string name, Sprite sprite, Color color)
+        internal static Image FullImage(Transform parent, string name, Sprite sprite, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
@@ -117,7 +118,7 @@ namespace Jam.EditorTools
             return img;
         }
 
-        private static Button MenuButton(Transform parent, string label, Vector2 pos,
+        internal static Button MenuButton(Transform parent, string label, Vector2 pos,
             UnityEngine.Events.UnityAction action)
         {
             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));

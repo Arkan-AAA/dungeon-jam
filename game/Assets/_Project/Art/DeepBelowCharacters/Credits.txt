@@ -29,3 +29,8 @@ Optimization (3 Dec 2026, jam):
 - LOD1 6 994 tris, LOD2 3 490 tris for the Listener.
 - Alibi FBX moved to docs/ART/source (portrait only in game).
 - Portrait re-rendered 1920x1080 from the source FBX.
+
+Animation (3 Dec 2026):
+- Listener walk cycle, 24 frames, procedural keyframes by the Architect.
+- Clip: Listener_Walk. Source: docs/ART/source/Listener_Walk.blend.
+- Preview: docs/ART/listener_walk.gif.

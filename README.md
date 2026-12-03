@@ -11,6 +11,10 @@
 
 ## Документация
 
+| [docs/BRIEF_INTRO.md](docs/BRIEF_INTRO.md) | **Бриф для Тимура**: пять кадров пролога, обложка, трейлер, приёмка |
+| [docs/PDF/BRIEF_INTRO.pdf](docs/PDF/BRIEF_INTRO.pdf) · [docs/DOCX/BRIEF_INTRO.docx](docs/DOCX/BRIEF_INTRO.docx) | Тот же бриф в PDF и Word, с контактным листом |
+
+
 | Документ | Что внутри |
 |---|---|
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |

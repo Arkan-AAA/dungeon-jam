@@ -102,6 +102,7 @@ def check_pdfs() -> None:
         "AUDIO_ELEVENLABS.md": "PDF/AUDIO_ELEVENLABS.pdf",
         "AUDIO_MUSIC.md": "PDF/AUDIO_MUSIC.pdf",
         "PRE_JAM.md": "PDF/PRE_JAM.pdf",
+        "BRIEF_INTRO.md": "PDF/BRIEF_INTRO.pdf",
     }
     for src, pdf in pairs.items():
         if not (DOCS / src).exists():

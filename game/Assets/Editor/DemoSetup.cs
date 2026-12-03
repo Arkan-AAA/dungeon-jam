@@ -91,10 +91,11 @@ namespace Jam.EditorTools
             var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             var cam = camGo.GetComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.04f, 0.035f, 0.05f);
+            cam.backgroundColor = new Color(0.03f, 0.025f, 0.035f);
             camGo.tag = "MainCamera";
 
-            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster), typeof(CanvasGroup));
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasGo.GetComponent<CanvasScaler>();
@@ -102,47 +103,55 @@ namespace Jam.EditorTools
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
 
-            var eventGo = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-            var eventSystem = eventGo.GetComponent<EventSystem>();
-            var uiModule = eventGo.GetComponent<InputSystemUIInputModule>();
-            uiModule.AssignDefaultActions();
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            var eventSystem = Object.FindFirstObjectByType<EventSystem>();
 
+            // Фон — первый кадр пролога, притемнённый.
             var bg = new GameObject("Background", typeof(RectTransform), typeof(Image));
             bg.transform.SetParent(canvasGo.transform, false);
             var bgRt = bg.GetComponent<RectTransform>();
-            bgRt.anchorMin = Vector2.zero;
-            bgRt.anchorMax = Vector2.one;
-            bgRt.offsetMin = Vector2.zero;
-            bgRt.offsetMax = Vector2.zero;
-            bg.GetComponent<Image>().color = new Color(0.05f, 0.045f, 0.06f);
+            bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one;
+            bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
+            var bgImg = bg.GetComponent<Image>();
+            bgImg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Intro/intro_01.png");
+            bgImg.color = new Color(0.30f, 0.30f, 0.34f);
 
-            MakeText(canvasGo.transform, "Title", "ПОЮЩИЙ ПЛАСТ", 84, new Vector2(0, 320),
-                new Vector2(1200, 120), new Color(0.93f, 0.86f, 0.72f));
-            MakeText(canvasGo.transform, "Subtitle", "DEEP BELOW", 26, new Vector2(0, 240),
-                new Vector2(800, 60), new Color(0.55f, 0.50f, 0.45f));
+            var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+            dim.transform.SetParent(canvasGo.transform, false);
+            var dimRt = dim.GetComponent<RectTransform>();
+            dimRt.anchorMin = Vector2.zero; dimRt.anchorMax = Vector2.one;
+            dimRt.offsetMin = Vector2.zero; dimRt.offsetMax = Vector2.zero;
+            var dimImg = dim.GetComponent<Image>();
+            dimImg.color = new Color(0f, 0f, 0f, 0.55f);
+            dimImg.sprite = null;
+
+            var title = MakeText(canvasGo.transform, "Title", "ПОЮЩИЙ ПЛАСТ", 92, new Vector2(0, 320),
+                new Vector2(1400, 120), new Color(0.94f, 0.87f, 0.73f));
+            var ts = title.gameObject.AddComponent<Shadow>();
+            ts.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            ts.effectDistance = new Vector2(3, -3);
+
+            MakeText(canvasGo.transform, "Subtitle", "DEEP BELOW", 26, new Vector2(0, 238),
+                new Vector2(800, 40), new Color(0.62f, 0.56f, 0.50f));
 
             var menu = canvasGo.AddComponent<MenuController>();
 
-            var cont = MakeButton(canvasGo.transform, "Продолжить", new Vector2(0, 80));
-            var newGame = MakeButton(canvasGo.transform, "Новая игра", new Vector2(0, 0));
-            var prologue = MakeButton(canvasGo.transform, "Пролог", new Vector2(0, -80));
-            var settings = MakeButton(canvasGo.transform, "Настройки", new Vector2(0, -160));
-            var quit = MakeButton(canvasGo.transform, "Выход", new Vector2(0, -240));
+            var start = MakeButton(canvasGo.transform, "Начать игру", new Vector2(0, 40));
+            var settings = MakeButton(canvasGo.transform, "Настройки", new Vector2(0, -40));
+            var quit = MakeButton(canvasGo.transform, "Выход", new Vector2(0, -120));
             settings.interactable = false;
 
-            UnityEventTools.AddPersistentListener(cont.onClick, menu.Continue);
-            UnityEventTools.AddPersistentListener(newGame.onClick, menu.NewGame);
-            UnityEventTools.AddPersistentListener(prologue.onClick, menu.Prologue);
+            UnityEventTools.AddPersistentListener(start.onClick, menu.NewGame);
             UnityEventTools.AddPersistentListener(quit.onClick, menu.Quit);
-            eventSystem.firstSelectedGameObject = newGame.gameObject;
 
             var so = new SerializedObject(menu);
-            so.FindProperty("continueButton").objectReferenceValue = cont;
-            so.FindProperty("prologueButton").objectReferenceValue = prologue;
+            so.FindProperty("group").objectReferenceValue = canvasGo.GetComponent<CanvasGroup>();
             so.ApplyModifiedPropertiesWithoutUndo();
 
+            if (eventSystem != null) eventSystem.firstSelectedGameObject = start.gameObject;
+
             MakeText(canvasGo.transform, "Footer", "WASD — идти · мышь — смотреть · F — фонарь · E — действие",
-                20, new Vector2(0, -420), new Vector2(1400, 40), new Color(0.40f, 0.38f, 0.36f));
+                20, new Vector2(0, -440), new Vector2(1400, 40), new Color(0.45f, 0.43f, 0.40f));
 
             EditorSceneManager.SaveScene(scene, $"{Scenes}/SC_Menu.unity");
         }
@@ -174,7 +183,8 @@ namespace Jam.EditorTools
             cam.backgroundColor = new Color(0.03f, 0.025f, 0.04f);
             camGo.tag = "MainCamera";
 
-            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster), typeof(CanvasGroup));
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasGo.GetComponent<CanvasScaler>();
@@ -198,6 +208,9 @@ namespace Jam.EditorTools
                 "", 42, new Vector2(0, 60), new Vector2(1400, 320),
                 new Color(0.92f, 0.90f, 0.86f));
             body.horizontalOverflow = HorizontalWrapMode.Wrap;
+            var bs = body.gameObject.AddComponent<Shadow>();
+            bs.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            bs.effectDistance = new Vector2(2, -2);
 
             var counter = MakeText(canvasGo.transform, "Counter", "1 / 5", 22,
                 new Vector2(0, -400), new Vector2(200, 40), new Color(0.40f, 0.38f, 0.36f));
@@ -206,6 +219,7 @@ namespace Jam.EditorTools
 
             var intro = canvasGo.AddComponent<IntroCardsUI>();
             var so = new SerializedObject(intro);
+            so.FindProperty("group").objectReferenceValue = canvasGo.GetComponent<CanvasGroup>();
             so.FindProperty("body").objectReferenceValue = body;
             so.FindProperty("counter").objectReferenceValue = counter;
             so.FindProperty("background").objectReferenceValue = bgImage;
@@ -289,6 +303,7 @@ namespace Jam.EditorTools
             if (camera != null) camera.localPosition = Vector3.zero;
 
             AddOverlay(player);
+            AddFadeOverlay();
             FixDoorAndEnd();
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -328,6 +343,31 @@ namespace Jam.EditorTools
             var bc = end.GetComponent<BoxCollider>();
             bc.size = new Vector3(2f, 2f, 3f);
             bc.isTrigger = true;
+        }
+
+        private static void AddFadeOverlay()
+        {
+            var canvasGo = new GameObject("Fade", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(CanvasGroup));
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 999;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var img = new GameObject("FadeImage", typeof(RectTransform), typeof(Image));
+            img.transform.SetParent(canvasGo.transform, false);
+            var rt = img.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+            img.GetComponent<Image>().color = Color.black;
+            img.GetComponent<Image>().raycastTarget = false;
+
+            var fade = canvasGo.AddComponent<FadeInOnStart>();
+            var so = new SerializedObject(fade);
+            so.FindProperty("group").objectReferenceValue = canvasGo.GetComponent<CanvasGroup>();
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void AddOverlay(GameObject player)

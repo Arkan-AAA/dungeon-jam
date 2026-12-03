@@ -1,26 +1,27 @@
+using System.Collections;
 using DeepBelow.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace DeepBelow.UI
 {
-    /// <summary>
-    /// Главное меню. Кнопки подключаются в сцене SC_Menu.
-    /// Продолжить активно только при наличии незавершённого сейва.
-    /// </summary>
+    /// <summary>Главное меню: плавное появление, затемнение при старте игры.</summary>
     public class MenuController : MonoBehaviour
     {
-        [SerializeField] private Button continueButton;
-        [SerializeField] private Button prologueButton;
+        [SerializeField] private CanvasGroup group;
+        [SerializeField] private float fadeTime = 0.6f;
         [SerializeField] private string firstScene = "SC_Intro";
         [SerializeField] private string fallbackScene = "SC_Zone1_Mine";
 
-        private void Awake()
+        private void Start()
         {
-            if (continueButton != null) continueButton.interactable = SaveSystem.HasSave();
-            if (prologueButton != null) prologueButton.interactable = CanLoad(firstScene);
+            if (group != null)
+            {
+                group.alpha = 0f;
+                StartCoroutine(Fade(0f, 1f, fadeTime));
+            }
         }
 
         private void Update()
@@ -31,22 +32,7 @@ namespace DeepBelow.UI
 
         public void NewGame()
         {
-            SaveSystem.Clear();
-            LoadFirst();
-        }
-
-        public void Continue()
-        {
-            if (!SaveSystem.Load()) return;
-            string scene = SaveSystem.SceneForZone(GameState.Zone);
-            if (!string.IsNullOrEmpty(scene) && CanLoad(scene)) SceneManager.LoadScene(scene);
-            else LoadFirst();
-        }
-
-        public void Prologue()
-        {
-            if (CanLoad(firstScene)) SceneManager.LoadScene(firstScene);
-            else LoadFirst();
+            StartCoroutine(StartGame());
         }
 
         public void Quit()
@@ -54,13 +40,26 @@ namespace DeepBelow.UI
             Application.Quit();
         }
 
-        private void LoadFirst()
+        private IEnumerator StartGame()
         {
-            if (CanLoad(firstScene)) SceneManager.LoadScene(firstScene);
-            else if (CanLoad(fallbackScene)) SceneManager.LoadScene(fallbackScene);
+            if (group != null) yield return Fade(1f, 0f, fadeTime);
+            SaveSystem.Clear();
+            if (Application.CanStreamedLevelBeLoaded(firstScene)) SceneManager.LoadScene(firstScene);
+            else if (Application.CanStreamedLevelBeLoaded(fallbackScene)) SceneManager.LoadScene(fallbackScene);
             else Debug.LogError("[Menu] ни SC_Intro, ни SC_Zone1_Mine не в Build Settings");
         }
 
-        private static bool CanLoad(string scene) => Application.CanStreamedLevelBeLoaded(scene);
+        private IEnumerator Fade(float from, float to, float duration)
+        {
+            if (group == null) yield break;
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                group.alpha = Mathf.Lerp(from, to, Mathf.Clamp01(t / duration));
+                yield return null;
+            }
+            group.alpha = to;
+        }
     }
 }

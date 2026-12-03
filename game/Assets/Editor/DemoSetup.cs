@@ -392,7 +392,7 @@ namespace Jam.EditorTools
             SetRef(player.GetComponent<PlayerMotor>(), "cameraRoot", camRoot);
             SetRef(player.GetComponent<PlayerLook>(), "cameraRoot", camRoot);
             SetRef(player.GetComponent<PlayerInteractor>(), "rayOrigin", camera);
-            var flashlight = player.GetComponent<Flashlight>();
+            var flashlight = player.GetComponentInChildren<Flashlight>(true);
             var lamp = camRoot != null ? camRoot.Find("Flashlight")?.GetComponent<Light>() : null;
             SetRef(flashlight, "lamp", lamp);
             if (lamp != null)
@@ -405,7 +405,7 @@ namespace Jam.EditorTools
                 lamp.innerSpotAngle = 34f;
                 lamp.enabled = true;
             }
-            SetBool(flashlight, "startOn", true);
+            SetBool(flashlight, "startOn", false);   // B-05: фонарь включает подбор у камня (MineStorySetup)
 
             if (camRoot != null) camRoot.localPosition = new Vector3(0f, 1.7f, 0f);
             if (camera != null) camera.localPosition = Vector3.zero;
@@ -414,6 +414,7 @@ namespace Jam.EditorTools
             AddFadeOverlay();
             SetupCaveLayout();
             AddPostProcessing();
+            MineStorySetup.Apply();   // B-05, B-06: пробуждение, фонарь у камня, тряска при обвале
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -450,7 +451,7 @@ namespace Jam.EditorTools
             AddCaveCollision();
 
             MoveByName("Door_Z1", new Vector3(10.55f, 0f, 30f), Quaternion.identity);
-            MoveByName("Note_Z1", new Vector3(-2.95f, 1.4f, -1f), Quaternion.Euler(0, -90, 0));
+            MoveByName("Note_Z1", new Vector3(-2.27f, 1.4f, -1f), Quaternion.Euler(0, -90, 0));
             MoveByName("CollapseZone", new Vector3(0f, 1.2f, 2.5f), Quaternion.identity);
             MoveByName("Rubble_Z1", new Vector3(0f, 1.2f, 0.6f), Quaternion.identity);
             MoveByName("PointLight_Cave", new Vector3(0f, 3.1f, -1.5f), Quaternion.identity);
@@ -598,8 +599,9 @@ namespace Jam.EditorTools
             if (rockMat != null) rockMat.SetColor("_BaseColor", new Color(0.82f, 0.82f, 0.84f));
             if (woodMat != null) woodMat.SetColor("_BaseColor", new Color(0.55f, 0.52f, 0.47f));
             SpawnMesh("CaveRock", FindMesh(meshes, "CaveRock"), rockMat, true);
-            SpawnMesh("CaveWood", FindMesh(meshes, "CaveWood"), woodMat, true);
-            SpawnMesh("CaveMetal", FindMesh(meshes, "CaveMetal"), metalMat, true);
+            // Крепь и рельсы без коллайдера: перекладины на 1,84 м били игрока по голове, рельсы цепляли ноги (B-14).
+            SpawnMesh("CaveWood", FindMesh(meshes, "CaveWood"), woodMat, false);
+            SpawnMesh("CaveMetal", FindMesh(meshes, "CaveMetal"), metalMat, false);
         }
 
         [System.Serializable] private class PathSample { public float d, x, z, angle, r, h; }
@@ -660,6 +662,8 @@ namespace Jam.EditorTools
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
             if (collider) go.AddComponent<MeshCollider>().sharedMesh = mesh;
             go.transform.position = Vector3.zero;
+            // FBX правосторонний: Unity при импорте меняет знак X, а маршрут mine_path.json, коллизия и свет стоят без зеркала. Возвращаем модель в координаты плана.
+            go.transform.localScale = new Vector3(-1f, 1f, 1f);
             Debug.Log($"[DemoSetup] {name}: verts {mesh.vertexCount}, bounds {mesh.bounds.size}");
         }
 

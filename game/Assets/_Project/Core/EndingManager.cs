@@ -1,0 +1,61 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+
+namespace DeepBelow.Core
+{
+    /// <summary>
+    /// Финальный выбор (STORY §8.4, §11): ставит флаг end_a или end_b, помечает
+    /// сохранение завершённым и грузит SC_Ending. Текстов здесь нет: экран финала (AI-3)
+    /// берёт их из endings.json по <see cref="ChosenEnding"/> и <see cref="Tier"/>.
+    /// </summary>
+    public class EndingManager : MonoBehaviour
+    {
+        public const string EndA = "end_a";
+        public const string EndB = "end_b";
+
+        [SerializeField] private string endingScene = "SC_Ending";
+        [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Алиби.")]
+        [SerializeField] private float loadDelay = 3f;
+        [Tooltip("Вызывается сразу после выбора с id концовки: звук, свет капсул, затемнение.")]
+        [SerializeField] private UnityEvent<string> onEndingChosen;
+
+        private bool chosen;
+
+        /// <summary>Выбранная концовка ("end_a" / "end_b") или null, пока выбора не было.</summary>
+        public static string ChosenEnding =>
+            GameState.HasFlag(EndA) ? EndA : GameState.HasFlag(EndB) ? EndB : null;
+
+        /// <summary>Тир доверия, по которому выбирается текст финала (1..3).</summary>
+        public static int Tier => GameState.TrustTier;
+
+        /// <summary>Выбор сделан в этой сцене. Второй выбор игнорируется.</summary>
+        public bool IsChosen => chosen;
+
+        /// <summary>Принять финал. endingId — "end_a" или "end_b".</summary>
+        public void Choose(string endingId)
+        {
+            if (chosen) return;
+            if (endingId != EndA && endingId != EndB)
+            {
+                Debug.LogError($"[EndingManager] неизвестная концовка '{endingId}'");
+                return;
+            }
+            chosen = true;
+            GameState.SetFlag(endingId);
+            SaveSystem.MarkFinished();
+            onEndingChosen?.Invoke(endingId);
+            StartCoroutine(LoadEnding());
+        }
+
+        private IEnumerator LoadEnding()
+        {
+            if (loadDelay > 0f) yield return new WaitForSeconds(loadDelay);
+            if (Application.CanStreamedLevelBeLoaded(endingScene))
+                SceneManager.LoadScene(endingScene);
+            else
+                Debug.LogError($"[EndingManager] сцена '{endingScene}' не в Build Settings");
+        }
+    }
+}

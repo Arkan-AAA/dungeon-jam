@@ -36,7 +36,7 @@
 | TASK-012 | AI-1 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | `_Project/Gameplay/` | готово |
 | TASK-013 | AI-1 | `IInteractable` + дверь, записка, щиток | `_Project/Gameplay/` | готово |
 | TASK-014 | AI-2 | Тестовая сцена: комната, куб-эталон, дверь, записка | `_Project/Scenes/` | готово |
-| TASK-015 | ARCH | `SC_Menu`: Продолжить, Новая игра, Пролог, Настройки, Выход | `_Project/UI/`, `Scenes/` | в работе |
+| TASK-015 | ARCH | `SC_Menu`: Продолжить, Новая игра, Пролог, Настройки, Выход | `_Project/UI/`, `Scenes/` | готово |
 | TASK-016 | AI-3 | `SC_Intro`, `IntroCardsUI`, `intro.json`, переход в Штольню | `_Project/UI/`, `StreamingAssets/content/` | ожидает |
 | TASK-017 | AI-2 | Импорт кадров пролога, пресеты, спрайты для `SC_Intro` | `_Project/Art/` | ожидает |
 | TASK-065 | AI-4 | Пять кадров пролога: 1920×1080, без текста, палитра плана | `docs/ART/` | ожидает |

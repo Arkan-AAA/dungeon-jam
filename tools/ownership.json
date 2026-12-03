@@ -29,6 +29,7 @@
         "docs/PDF",
         "docs/PRE_JAM.md",
         "docs/PROMPTS.md",
+        "docs/PROOF",
         "docs/PROPOSALS.md",
         "docs/REFERENCE",
         "docs/REQUESTS.md",
@@ -49,6 +50,9 @@
         "tools/check_ownership.py",
         "tools/close-unity-splash.py",
         "tools/ownership.json",
+        "tools/save.ps1",
+        "tools/save.sh",
+        "tools/start.sh",
         "tools/validate_content.py"
       ],
       "write": "единственный, кто меняет план, API, задачи, структуру и настройки движка"

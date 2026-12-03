@@ -64,6 +64,8 @@
 | [tools/voice/tts.py](tools/voice/tts.py) | Озвучка 23 реплик, два голоса, `--check` |
 | [tools/audio/check_music.py](tools/audio/check_music.py) | Проверка плана музыки |
 | [tools/check_ownership.py](tools/check_ownership.py) | Кому принадлежит изменённый файл |
+| [tools/start.sh](tools/start.sh) | Свежий main и своя ветка одной командой |
+| [tools/save.sh](tools/save.sh) · [tools/save.ps1](tools/save.ps1) | Коммит, ребейз, пуш и PR — один шаг человека |
 | [tools/audit_docs.py](tools/audit_docs.py) | Аудит документации: имена, числа, ссылки, сюжет |
 | [tools/ownership.json](tools/ownership.json) | Карта владения путями |
 

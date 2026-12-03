@@ -50,7 +50,7 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-020 | AI-2 | Блокинг Штольни: пещера, тоннель, обвал, дверь | `_Project/World/Z1/`, `Scenes/SC_Zone1_Mine` | ожидает |
+| TASK-020 | AI-2 | Блокинг Штольни: пещера, тоннель, обвал, дверь | `_Project/World/Z1/`, `Scenes/SC_Zone1_Mine` | готово |
 | TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | готово |
 | TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | ожидает |
 | TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
@@ -67,7 +67,7 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-030 | AI-2 | Блокинг Конторы, журнал, протокол, верстак, щиток | `_Project/World/Z2/`, `Scenes/SC_Zone2_Office` | ожидает |
+| TASK-030 | AI-2 | Блокинг Конторы, журнал, протокол, верстак, щиток | `_Project/World/Z2/`, `Scenes/SC_Zone2_Office` | готово |
 | TASK-031 | AI-1 | `PowerPuzzle`: три предохранителя, питание, гермозатвор | `_Project/Gameplay/` | готово |
 | TASK-032 | AI-3 | `notes.json`: журнал, протокол, записка Айгуль, записка у стены | `StreamingAssets/content/` | ожидает |
 | TASK-033 | AI-3 | `voice_z2.json`: 4 реплики тира 2 | `StreamingAssets/content/` | ожидает |

@@ -16,7 +16,7 @@
 | **2** | Тимур | AI-4 «Интро» | [`docs/prompts/AI-4-INTRO.md`](docs/prompts/AI-4-INTRO.md) | пять кадров пролога, трейлер, промо |
 | **3** | Smaulen17 | AI-1 «Каркас» | [`docs/prompts/AI-1-CORE.md`](docs/prompts/AI-1-CORE.md) | `Core`, `Gameplay`, `Enemy`, сохранение |
 | **4** | Hansolo557 | AI-2 «Мир» | [`docs/prompts/AI-2-WORLD.md`](docs/prompts/AI-2-WORLD.md) | `World`, `Art`, сцены, свет, инкубатор |
-| **5** | Nurken11 | AI-3 «Голос» | [`docs/prompts/AI-3-VOICE.md`](docs/prompts/AI-3-VOICE.md) | `Narrative`, `UI`, JSON, озвучка, музыка, пролог |
+| **5** | Айкөркем (Nurken11) | AI-3 «Голос» | [`docs/prompts/AI-3-VOICE.md`](docs/prompts/AI-3-VOICE.md) | `Narrative`, `UI`, JSON, озвучка, музыка, пролог |
 
 Владелец — **Arkan-AAA** (github.com/Arkan-AAA). Он утверждает, запрещает, репетирует
 питч. Слово последнее. Технические споры решает Архитектор.

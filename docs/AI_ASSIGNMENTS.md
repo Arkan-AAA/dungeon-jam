@@ -9,7 +9,7 @@
 | **2** | **Тимур** | AI-4 «Интро» | [`prompts/AI-4-INTRO.md`](prompts/AI-4-INTRO.md) | пять кадров пролога, трейлер, кадры для презентации |
 | **3** | **Smaulen17** | AI-1 «Каркас» | [`prompts/AI-1-CORE.md`](prompts/AI-1-CORE.md) | `Core`, `Gameplay`, `Enemy`, сохранение |
 | **4** | **Hansolo557** | AI-2 «Мир» | [`prompts/AI-2-WORLD.md`](prompts/AI-2-WORLD.md) | `World`, `Art`, сцены, свет, инкубатор |
-| **5** | **Nurken11** | AI-3 «Голос» | [`prompts/AI-3-VOICE.md`](prompts/AI-3-VOICE.md) | `Narrative`, `UI`, JSON, озвучка, музыка, пролог |
+| **5** | **Айкөркем (Nurken11)** | AI-3 «Голос» | [`prompts/AI-3-VOICE.md`](prompts/AI-3-VOICE.md) | `Narrative`, `UI`, JSON, озвучка, музыка, пролог |
 
 Владелец — Arkan-AAA. Он не исполнитель: утверждает, запрещает, репетирует питч.
 Архитектор ведёт доску и принимает работу.

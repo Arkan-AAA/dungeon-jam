@@ -90,7 +90,8 @@
         "game/Assets/_Project/Scenes/SC_Ending.unity",
         "game/Assets/StreamingAssets",
         "tools/audio",
-        "tools/voice"
+        "tools/voice",
+        "game/Assets/_Project/Art/DeepBelowCharacters"
       ]
     },
     "ai-4": {

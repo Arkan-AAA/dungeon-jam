@@ -56,7 +56,7 @@
 | TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
 | TASK-024 | AI-3 | `SubtitleUI`, `PromptUI` | `_Project/UI/` | ожидает |
 | TASK-025 | AI-2 | Свет и туман зоны 1 | `_Project/World/Z1/` | ожидает |
-| TASK-074 | AI-1 | `FlagTrigger` и флаг `met_listener` на входе в галерею | `_Project/Gameplay/` | ожидает |
+| TASK-074 | AI-1 | `FlagTrigger` и флаг `met_listener` на входе в галерею | `_Project/Gameplay/` | готово |
 | TASK-075 | AI-1 | Play Mode прогон Штольни и фиксы | `_Project/Gameplay/` | ожидает |
 
 **Гейт 2:** два человека подряд проходят две минуты и понимают, что происходит.

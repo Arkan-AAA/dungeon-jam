@@ -10,6 +10,8 @@ namespace DeepBelow.UI
     {
         [SerializeField] private Text body;
         [SerializeField] private Text counter;
+        [SerializeField] private Image background;
+        [SerializeField] private Sprite[] backgrounds;
         [SerializeField] private string nextScene = "SC_Zone1_Mine";
         [SerializeField] private string[] pages;
 
@@ -53,6 +55,11 @@ namespace DeepBelow.UI
         {
             index = Mathf.Clamp(i, 0, pages.Length - 1);
             if (body != null) body.text = pages[index];
+            if (background != null && backgrounds != null && index < backgrounds.Length)
+            {
+                background.sprite = backgrounds[index];
+                background.color = Color.white;
+            }
             if (counter != null) counter.text = $"{index + 1} / {pages.Length}";
         }
     }

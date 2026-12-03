@@ -23,6 +23,7 @@ namespace Jam.EditorTools
         public static void RunAll()
         {
             ConfigurePlayer();
+            ImportIntroFrames();
             BuildMenu();
             BuildIntro();
             FixZone1();
@@ -146,6 +147,23 @@ namespace Jam.EditorTools
             EditorSceneManager.SaveScene(scene, $"{Scenes}/SC_Menu.unity");
         }
 
+        private static void ImportIntroFrames()
+        {
+            const string dir = "Assets/_Project/Art/Intro";
+            if (!AssetDatabase.IsValidFolder(dir))
+                AssetDatabase.CreateFolder("Assets/_Project/Art", "Intro");
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) continue;
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.maxTextureSize = 2048;
+                importer.SaveAndReimport();
+            }
+        }
+
         public static void BuildIntro()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -174,6 +192,8 @@ namespace Jam.EditorTools
             MakeText(canvasGo.transform, "Caption", "ПРОЛОГ", 22, new Vector2(0, 430),
                 new Vector2(600, 40), new Color(0.45f, 0.42f, 0.40f));
 
+            var bgImage = bg.GetComponent<Image>();
+
             var body = MakeText(canvasGo.transform, "Body",
                 "", 42, new Vector2(0, 60), new Vector2(1400, 320),
                 new Color(0.92f, 0.90f, 0.86f));
@@ -188,6 +208,18 @@ namespace Jam.EditorTools
             var so = new SerializedObject(intro);
             so.FindProperty("body").objectReferenceValue = body;
             so.FindProperty("counter").objectReferenceValue = counter;
+            so.FindProperty("background").objectReferenceValue = bgImage;
+            var sprites = so.FindProperty("backgrounds");
+            var spritePaths = new[]
+            {
+                "Assets/_Project/Art/Intro/intro_01.png", "Assets/_Project/Art/Intro/intro_02.png",
+                "Assets/_Project/Art/Intro/intro_03.png", "Assets/_Project/Art/Intro/intro_04.png",
+                "Assets/_Project/Art/Intro/intro_05.png"
+            };
+            sprites.arraySize = spritePaths.Length;
+            for (int i = 0; i < spritePaths.Length; i++)
+                sprites.GetArrayElementAtIndex(i).objectReferenceValue =
+                    AssetDatabase.LoadAssetAtPath<Sprite>(spritePaths[i]);
             var pages = so.FindProperty("pages");
             string[] lines =
             {

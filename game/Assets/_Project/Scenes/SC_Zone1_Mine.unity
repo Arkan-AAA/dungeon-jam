@@ -4552,7 +4552,7 @@ Transform:
   - {fileID: 1412391762}
   - {fileID: 486552098}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!1 &333777136
 GameObject:
   m_ObjectHideFlags: 0

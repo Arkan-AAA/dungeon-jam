@@ -1,0 +1,23 @@
+[
+  "started",
+  "seen_intro",
+  "picked_flashlight",
+  "read_note_1",
+  "heard_first_call",
+  "followed_voice_1",
+  "ignored_voice_1",
+  "read_journal",
+  "read_protocol",
+  "followed_voice_2",
+  "ignored_voice_2",
+  "power_on",
+  "met_listener",
+  "read_note_2",
+  "heard_truth",
+  "found_incubator",
+  "read_stencil",
+  "followed_voice_3",
+  "ignored_voice_3",
+  "end_a",
+  "end_b"
+]

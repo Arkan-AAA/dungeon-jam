@@ -19,4 +19,10 @@ https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
 https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
 https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
 https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
-License: CC0 1.0 Universal (see LICENSE_CC0.txt).
+License: CC0 1.0 Universal (see CC0.txt).
+
+
+Optimization (3 Dec 2026, jam):
+- Player: RightArm 31 210 -> 5 999 tris, Flashlight 16 996 -> 2 190 tris.
+- Listener: 32 304 -> 13 999 tris; weathering texture 1024 -> 512.
+- Rig, weights and UV preserved; import blend shapes disabled.

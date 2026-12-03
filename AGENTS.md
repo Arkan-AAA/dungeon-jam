@@ -105,6 +105,7 @@ python3 tools/build_prompts.py --check  # проверить, что не раз
 - Озвучка: [`docs/AUDIO_ELEVENLABS.md`](docs/AUDIO_ELEVENLABS.md) · [`tools/voice/tts.py`](tools/voice/tts.py)
 - Музыка: [`docs/AUDIO_MUSIC.md`](docs/AUDIO_MUSIC.md) · [`tools/audio/music_plan.json`](tools/audio/music_plan.json)
 - Распределение: [`docs/AI_ASSIGNMENTS.md`](docs/AI_ASSIGNMENTS.md)
+- Аудит документации: `python3 tools/audit_docs.py`
 - План игры: [`docs/MD/DEEP_BELOW_PLAN.md`](docs/MD/DEEP_BELOW_PLAN.md)
 - Контракт: [`docs/AI_CONTRACT.md`](docs/AI_CONTRACT.md)
 - Технические соглашения: [`docs/TECH.md`](docs/TECH.md)

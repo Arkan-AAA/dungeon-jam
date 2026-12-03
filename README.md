@@ -15,7 +15,7 @@
 |---|---|
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
-| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ, Алиби Ахметов, пещера, 23 реплики, 6 документов, две концовки, три секретных слова |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ — машина древней цивилизации, Алиби Ахметов, пещера, 23 реплики, 6 документов, две концовки, три слова |
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
 | [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 23 реплики, два голоса, пресеты, пролог, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |
@@ -59,6 +59,7 @@
 | [tools/voice/tts.py](tools/voice/tts.py) | Озвучка 23 реплик, два голоса, `--check` |
 | [tools/audio/check_music.py](tools/audio/check_music.py) | Проверка плана музыки |
 | [tools/check_ownership.py](tools/check_ownership.py) | Кому принадлежит изменённый файл |
+| [tools/audit_docs.py](tools/audit_docs.py) | Аудит документации: имена, числа, ссылки, сюжет |
 | [tools/ownership.json](tools/ownership.json) | Карта владения путями |
 
 ## Ключевые дедлайны

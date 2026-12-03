@@ -12,6 +12,7 @@ namespace DeepBelow.Gameplay
         [SerializeField] private float distance = 3f;
         [SerializeField] private LayerMask mask = ~0;
 
+        private readonly RaycastHit[] hits = new RaycastHit[16];
         private InputAction interact;
 
         /// <summary>Объект под прицелом, с которым можно взаимодействовать. null — нет такого.</summary>
@@ -43,10 +44,37 @@ namespace DeepBelow.Gameplay
         {
             if (rayOrigin == null) return null;
             // Триггеры учитываются: записке достаточно коллайдера-триггера.
-            if (!Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, distance, mask, QueryTriggerInteraction.Collide))
+            int count = Physics.RaycastNonAlloc(rayOrigin.position, rayOrigin.forward, hits, distance, mask, QueryTriggerInteraction.Collide);
+            SortByDistance(count);
+            for (int i = 0; i < count; i++)
+            {
+                Collider col = hits[i].collider;
+                if (col.transform.IsChildOf(transform)) continue;
+                var target = col.GetComponentInParent<IInteractable>();
+                if (target != null) return target.CanInteract(gameObject) ? target : null;
+                // Невидимое не заслоняет то, что игрок видит: триггеры зон и страховочная коллизия пещеры.
+                if (col.isTrigger || IsInvisible(col)) continue;
                 return null;
-            var target = hit.collider.GetComponentInParent<IInteractable>();
-            return target != null && target.CanInteract(gameObject) ? target : null;
+            }
+            return null;
+        }
+
+        private static bool IsInvisible(Collider col) =>
+            col.GetComponentInParent<Renderer>() == null && col.GetComponentInChildren<Renderer>() == null;
+
+        private void SortByDistance(int count)
+        {
+            for (int i = 1; i < count; i++)
+            {
+                RaycastHit h = hits[i];
+                int j = i - 1;
+                while (j >= 0 && hits[j].distance > h.distance)
+                {
+                    hits[j + 1] = hits[j];
+                    j--;
+                }
+                hits[j + 1] = h;
+            }
         }
 
         private void SetCurrent(IInteractable target)

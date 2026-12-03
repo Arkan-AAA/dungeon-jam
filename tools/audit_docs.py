@@ -97,6 +97,7 @@ def check_links(path: Path) -> None:
 def check_pdfs() -> None:
     pairs = {
         "MD/STORY.md": "PDF/STORY.pdf",
+        "MD/GAME_DESIGN.md": "PDF/GAME_DESIGN.pdf",
         "MD/DEEP_BELOW_PLAN.md": "PDF/DEEP_BELOW_PLAN.pdf",
         "AUDIO_ELEVENLABS.md": "PDF/AUDIO_ELEVENLABS.pdf",
         "AUDIO_MUSIC.md": "PDF/AUDIO_MUSIC.pdf",

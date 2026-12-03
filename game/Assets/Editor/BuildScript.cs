@@ -83,6 +83,53 @@ namespace Jam.EditorTools
             }
         }
 
+
+        /// <summary>Точка входа для Linux-билда: быстрый локальный прогон демки.</summary>
+        public static void BuildLinuxCli()
+        {
+            BuildLinux(true);
+        }
+
+        private static void BuildLinux(bool batchMode)
+        {
+            var scenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled)
+                .Select(scene => scene.path)
+                .ToArray();
+
+            if (scenes.Length == 0)
+            {
+                Debug.LogError("[Build] В Build Settings нет включённых сцен.");
+                Fail(batchMode);
+                return;
+            }
+
+            var projectRoot = Path.GetDirectoryName(Application.dataPath);
+            var outputDir = Path.Combine(projectRoot, "Builds/Linux64");
+            var executablePath = Path.Combine(outputDir, "DungeonJam.x86_64");
+
+            if (Directory.Exists(outputDir)) Directory.Delete(outputDir, true);
+            Directory.CreateDirectory(outputDir);
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = executablePath,
+                target = BuildTarget.StandaloneLinux64,
+                targetGroup = BuildTargetGroup.Standalone,
+                options = BuildOptions.None,
+            };
+
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result == BuildResult.Succeeded)
+                Debug.Log($"[Build] Linux готово: {executablePath}");
+            else
+            {
+                Debug.LogError($"[Build] Linux провал: {report.summary.result}");
+                Fail(batchMode);
+            }
+        }
+
         private static string ProductName()
         {
             return string.IsNullOrEmpty(PlayerSettings.productName) ? "DungeonJam" : PlayerSettings.productName;

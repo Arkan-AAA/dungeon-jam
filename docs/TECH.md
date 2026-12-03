@@ -34,7 +34,10 @@ game/Assets/
 │   ├── World/Z1 Z2 Z3/  префабы окружения
 │   ├── Art/             материалы, текстуры
 │   ├── Audio/           Voices, Ambience, SFX
-│   └── Scenes/
+│   ├── Materials/       материалы вне Art (перенесены из шаблона)
+│   ├── Prefabs/         общие префабы
+│   ├── Scripts/         мелкие скрипты вне Core/Gameplay
+│   └── Scenes/          SC_Boot, SC_Zone*, SC_Menu, SC_Intro, SC_Ending
 ├── StreamingAssets/content/   JSON, имя папки менять нельзя
 ├── _ThirdParty/               импорт паков, руками не править
 └── Settings/                  URP-ассеты, только Архитектор

@@ -16,7 +16,7 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-001 | AI-1 | Перенести пустые папки в `_Project/`, создать `_ThirdParty/` | `game/Assets/**` | ожидает |
+| TASK-001 | AI-1 | Перенести пустые папки в `_Project/`, создать `_ThirdParty/` | `game/Assets/**` | готово |
 | TASK-002 | ARCH | `.gitattributes` + SmartMerge для сцен | корень, `.git/config` | готово |
 | TASK-003 | ARCH | Проверить сборку пустой сцены на Windows | `game/ProjectSettings/` | ожидает |
 | TASK-004 | ARCH | Создать `docs/PROOF/`, `tools/build.ps1` | `docs/`, `tools/` | ожидает |

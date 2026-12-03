@@ -49,5 +49,5 @@
 | Текстуры камня (albedo+normal) | numpy/PIL, бесшовный fBm | `_Project/Art/T_Rock_Cave_*.png` |
 | Текстуры дерева и ржавого металла | numpy/PIL | `_Project/Art/T_Wood_Beam_*.png`, `T_Metal_Rust_Albedo.png` |
 | Виньетка и градиент меню | numpy/PIL | `_Project/Art/UI/menu_vignette.png`, `menu_gradient.png` |
-| Фон главного меню | концепт-кадр команды (референс) | `_Project/Art/UI/menu_bg.jpg` ← `docs/REFERENCE/ref_01_tunnel_v5.jpg` |
+| Фон главного меню | кадр из собственной сцены | `_Project/Art/UI/menu_bg.png` |
 | Профиль пост-обработки | Unity Volume (ACES, виньетка, зерно) | `_Project/Art/PP_Mine.asset` |

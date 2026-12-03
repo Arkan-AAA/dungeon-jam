@@ -181,7 +181,7 @@ namespace Jam.EditorTools
             var eventSystem = Object.FindFirstObjectByType<EventSystem>();
 
             FullImage(canvasGo.transform, "Background",
-                LoadSprite("Assets/_Project/Art/UI/menu_bg.jpg"), new Color(0.66f, 0.66f, 0.70f));
+                LoadSprite("Assets/_Project/Art/UI/menu_bg.png"), new Color(0.66f, 0.66f, 0.70f));
             FullImage(canvasGo.transform, "Dim", null, new Color(0f, 0f, 0f, 0.35f));
             FullImage(canvasGo.transform, "Vignette",
                 LoadSprite("Assets/_Project/Art/UI/menu_vignette.png"), Color.white);
@@ -220,13 +220,13 @@ namespace Jam.EditorTools
             var panel = new GameObject("SettingsPanel", typeof(RectTransform), typeof(Image));
             panel.transform.SetParent(canvasGo.transform, false);
             var prt = panel.GetComponent<RectTransform>();
-            prt.sizeDelta = new Vector2(720, 380);
+            prt.sizeDelta = new Vector2(820, 470);
             prt.anchoredPosition = Vector2.zero;
-            panel.GetComponent<Image>().color = new Color(0.02f, 0.02f, 0.025f, 0.95f);
+            panel.GetComponent<Image>().color = new Color(0.015f, 0.015f, 0.02f, 1f);
 
-            MakeText(panel.transform, "SettingsTitle", "SETTINGS", 34, new Vector2(0, 130),
+            MakeText(panel.transform, "SettingsTitle", "SETTINGS", 34, new Vector2(0, 175),
                 new Vector2(600, 60), new Color(0.92f, 0.88f, 0.82f));
-            MakeText(panel.transform, "VolumeLabel", "MASTER VOLUME", 20, new Vector2(0, 60),
+            MakeText(panel.transform, "VolumeLabel", "MASTER VOLUME", 20, new Vector2(0, 95),
                 new Vector2(600, 32), new Color(0.62f, 0.60f, 0.56f));
 
             var sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
@@ -234,7 +234,7 @@ namespace Jam.EditorTools
             sliderGo.transform.SetParent(panel.transform, false);
             var srt = sliderGo.GetComponent<RectTransform>();
             srt.sizeDelta = new Vector2(460, 22);
-            srt.anchoredPosition = new Vector2(0, 10);
+            srt.anchoredPosition = new Vector2(0, 40);
             var slider = sliderGo.GetComponent<Slider>();
             slider.minValue = 0f;
             slider.maxValue = 1f;
@@ -242,7 +242,9 @@ namespace Jam.EditorTools
             foreach (var img in sliderGo.GetComponentsInChildren<Image>())
                 if (img.name == "Fill") img.color = new Color(0.85f, 0.62f, 0.34f);
 
-            MenuButton(panel.transform, "BACK", new Vector2(0, -120), menu.CloseSettings);
+            MenuButton(panel.transform, "BACK", new Vector2(0, -160), menu.CloseSettings);
+
+            panel.SetActive(false);
 
             var so = new SerializedObject(menu);
             so.FindProperty("group").objectReferenceValue = canvasGo.GetComponent<CanvasGroup>();

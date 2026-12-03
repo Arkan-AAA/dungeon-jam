@@ -39,6 +39,7 @@
 
 | Файл | Назначение |
 |---|---|
+| [docs/prompts/00-JOIN.md](docs/prompts/00-JOIN.md) | **Промт подключения**: как ИИ входит в репозиторий и берёт первую карточку |
 | [docs/prompts/00-BASE.md](docs/prompts/00-BASE.md) | Единая основа промта для всех ИИ |
 | [docs/prompts/AI-1-CORE.md](docs/prompts/AI-1-CORE.md) | Промт AI-1 «Каркас» — ядро, игрок, враг |
 | [docs/prompts/AI-2-WORLD.md](docs/prompts/AI-2-WORLD.md) | Промт AI-2 «Мир» — зоны, свет, ассеты |

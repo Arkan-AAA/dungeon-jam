@@ -597,8 +597,9 @@ namespace Jam.EditorTools
             if (rockMat != null) rockMat.SetColor("_BaseColor", new Color(0.82f, 0.82f, 0.84f));
             if (woodMat != null) woodMat.SetColor("_BaseColor", new Color(0.55f, 0.52f, 0.47f));
             SpawnMesh("CaveRock", FindMesh(meshes, "CaveRock"), rockMat, true);
-            SpawnMesh("CaveWood", FindMesh(meshes, "CaveWood"), woodMat, true);
-            SpawnMesh("CaveMetal", FindMesh(meshes, "CaveMetal"), metalMat, true);
+            // Крепь и рельсы без коллайдера: перекладины на 1,84 м били игрока по голове, рельсы цепляли ноги (B-14).
+            SpawnMesh("CaveWood", FindMesh(meshes, "CaveWood"), woodMat, false);
+            SpawnMesh("CaveMetal", FindMesh(meshes, "CaveMetal"), metalMat, false);
         }
 
         [System.Serializable] private class PathSample { public float d, x, z, angle, r, h; }

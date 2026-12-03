@@ -65,19 +65,9 @@ namespace DeepBelow.UI
             promptText.text = string.IsNullOrEmpty(promptId) ? string.Empty : PromptText(promptId);
         }
 
-        private static string PromptText(string id)
-        {
-            switch (id)
-            {
-                case "ui_prompt_read": return "[E] прочитать";
-                case "ui_prompt_open": return "[E] открыть";
-                case "ui_prompt_use": return "[E] использовать";
-                case "ui_prompt_take": return "[E] взять";
-                case "ui_prompt_insert": return "[E] вставить";
-                case "ui_prompt_hold": return "[E] держать";
-                default: return "[E]";
-            }
-        }
+        // Тексты подсказок — в content/ui.json (ui_prompt_*); неизвестный ключ — общая подсказка.
+        private static string PromptText(string id) =>
+            UiStrings.TryGet(id, out string text) ? text : UiStrings.Get("ui_prompt_default");
 
         /// <summary>Показать текст записки по id (вызывается из Note.onRead).</summary>
         public void ShowNote(string noteId)

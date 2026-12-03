@@ -13,11 +13,14 @@ namespace DeepBelow.UI
         [Serializable] private class Entry { public string id; public string text; }
         [Serializable] private class FileData { public Entry[] strings; }
 
-        public static string Get(string id)
+        public static string Get(string id) => TryGet(id, out string text) ? text : id ?? string.Empty;
+
+        public static bool TryGet(string id, out string text)
         {
-            if (string.IsNullOrEmpty(id)) return string.Empty;
+            text = null;
+            if (string.IsNullOrEmpty(id)) return false;
             if (strings == null) Load();
-            return strings.TryGetValue(id, out string text) ? text : id;
+            return strings.TryGetValue(id, out text);
         }
 
         private static void Load()

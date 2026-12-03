@@ -24,7 +24,7 @@ namespace DeepBelow.UI
         private void Awake()
         {
             if (pages == null || pages.Length == 0)
-                pages = new[] { "Пролог не заполнен." };
+                pages = new[] { UiStrings.Get("ui_intro_empty") };
             index = 0;
             Apply();
             if (group != null)

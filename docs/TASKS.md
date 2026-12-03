@@ -18,8 +18,8 @@
 |---|---|---|---|---|
 | TASK-001 | AI-1 | Перенести пустые папки в `_Project/`, создать `_ThirdParty/` | `game/Assets/**` | готово |
 | TASK-002 | ARCH | `.gitattributes` + SmartMerge для сцен | корень, `.git/config` | готово |
-| TASK-003 | ARCH | Проверить сборку пустой сцены на Windows | `game/ProjectSettings/` | ожидает |
-| TASK-004 | ARCH | Создать `docs/PROOF/`, `tools/build.ps1` | `docs/`, `tools/` | ожидает |
+| TASK-003 | ARCH | Проверить сборку пустой сцены на Windows | `game/ProjectSettings/` | готово |
+| TASK-004 | ARCH | Создать `docs/PROOF/`, `tools/build.ps1` | `docs/`, `tools/` | готово |
 | TASK-005 | AI-3 | `flags.json` со всеми флагами из глоссария | `StreamingAssets/content/` | ожидает |
 | TASK-065 | AI-4 | Пять кадров пролога: 1920×1080, без текста, палитра плана | `docs/ART/` | ожидает |
 

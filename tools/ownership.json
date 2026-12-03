@@ -43,6 +43,8 @@
         "game/Packages",
         "game/ProjectSettings",
         "tools/audit_docs.py",
+        "tools/build.ps1",
+        "tools/build.sh",
         "tools/build_prompts.py",
         "tools/check_ownership.py",
         "tools/close-unity-splash.py",

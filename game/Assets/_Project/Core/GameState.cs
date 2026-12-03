@@ -49,6 +49,22 @@ namespace DeepBelow.Core
             if (flags.Add(id)) GameEvents.RaiseFlagSet(id);
         }
 
+        /// <summary>Поставленные флаги — для SaveSystem.</summary>
+        internal static IEnumerable<string> Flags => flags;
+
+        /// <summary>Восстановление из сейва. События не публикуются: это не игровые изменения.</summary>
+        internal static void Restore(int tier, string savedZone, IEnumerable<string> savedFlags)
+        {
+            Reset();
+            trustTier = tier < MinTier ? MinTier : tier > MaxTier ? MaxTier : tier;
+            zone = string.IsNullOrEmpty(savedZone) ? null : savedZone;
+            if (savedFlags == null) return;
+            foreach (string id in savedFlags)
+            {
+                if (!string.IsNullOrEmpty(id)) flags.Add(id);
+            }
+        }
+
         /// <summary>Новая игра: флаги пусты, тир 1, зоны нет. События не публикуются.</summary>
         public static void Reset()
         {

@@ -659,6 +659,8 @@ namespace Jam.EditorTools
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
             if (collider) go.AddComponent<MeshCollider>().sharedMesh = mesh;
             go.transform.position = Vector3.zero;
+            // FBX правосторонний: Unity при импорте меняет знак X, а маршрут mine_path.json, коллизия и свет стоят без зеркала. Возвращаем модель в координаты плана.
+            go.transform.localScale = new Vector3(-1f, 1f, 1f);
             Debug.Log($"[DemoSetup] {name}: verts {mesh.vertexCount}, bounds {mesh.bounds.size}");
         }
 

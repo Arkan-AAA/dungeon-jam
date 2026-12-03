@@ -55,8 +55,8 @@ namespace DeepBelow.Core
 {
     public static class GameState
     {
-        public static int TrustTier;          // 1..3
-        public static string Zone;            // "z1" | "z2" | "z3"
+        public static int TrustTier { get; set; }   // 1..3, сеттер публикует TrustChanged
+        public static string Zone { get; set; }     // "z1" | "z2" | "z3", публикует ZoneEntered
         public static bool HasFlag(string id);
         public static void SetFlag(string id);
         public static void Reset();
@@ -187,6 +187,24 @@ namespace DeepBelow.Gameplay
   "flags": ["seen_intro", "read_journal", "power_on"],
   "finished": false,
   "saved_at": "2026-12-05T10:20:00+05:00"
+}
+```
+
+API:
+
+```csharp
+namespace DeepBelow.Core
+{
+    public static class SaveSystem
+    {
+        public static string Checkpoint { get; }
+        public static bool HasSave();                 // для «Продолжить»
+        public static void Save(string checkpointId);
+        public static void Load();                    // false — сейва нет или он завершён
+        public static void Clear();                   // новая игра
+        public static void MarkFinished();            // финал
+        public static string SceneForZone(string z);  // "z1" → "SC_Zone1_Mine"
+    }
 }
 ```
 

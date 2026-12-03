@@ -31,8 +31,8 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-010 | AI-1 | `GameState`, `GameEvents` | `_Project/Core/` | ожидает |
-| TASK-011 | AI-1 | `ContentLoader`, `BootLoader` | `_Project/Core/` | ожидает |
+| TASK-010 | AI-1 | `GameState`, `GameEvents` | `_Project/Core/` | готово |
+| TASK-011 | AI-1 | `ContentLoader`, `BootLoader` | `_Project/Core/` | готово |
 | TASK-012 | AI-1 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | `_Project/Gameplay/` | ожидает |
 | TASK-013 | AI-1 | `IInteractable` + дверь, записка, щиток | `_Project/Gameplay/` | ожидает |
 | TASK-014 | AI-2 | Тестовая сцена: комната, куб-эталон, дверь, записка | `_Project/Scenes/` | ожидает |
@@ -40,7 +40,7 @@
 | TASK-016 | AI-3 | `SC_Intro`, `IntroCardsUI`, `intro.json`, переход в Штольню | `_Project/UI/`, `StreamingAssets/content/` | ожидает |
 | TASK-017 | AI-2 | Импорт кадров пролога, пресеты, спрайты для `SC_Intro` | `_Project/Art/` | ожидает |
 | TASK-065 | AI-4 | Пять кадров пролога: 1920×1080, без текста, палитра плана | `docs/ART/` | ожидает |
-| TASK-018 | AI-1 | `SaveSystem`: `save.json`, чекпоинты, загрузка из меню | `_Project/Core/` | ожидает |
+| TASK-018 | AI-1 | `SaveSystem`: `save.json`, чекпоинты, загрузка из меню | `_Project/Core/` | готово |
 
 **Гейт 1:** меню работает, пролог листается стрелками, «Продолжить» грузит сейв.
 

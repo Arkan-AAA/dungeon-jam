@@ -24,6 +24,7 @@ namespace Jam.EditorTools
         {
             ConfigurePlayer();
             BuildMenu();
+            BuildIntro();
             FixZone1();
             AssetDatabase.SaveAssets();
             Debug.Log("[DemoSetup] готово");
@@ -145,6 +146,72 @@ namespace Jam.EditorTools
             EditorSceneManager.SaveScene(scene, $"{Scenes}/SC_Menu.unity");
         }
 
+        public static void BuildIntro()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+            var cam = camGo.GetComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.03f, 0.025f, 0.04f);
+            camGo.tag = "MainCamera";
+
+            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var bg = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            bg.transform.SetParent(canvasGo.transform, false);
+            var bgRt = bg.GetComponent<RectTransform>();
+            bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one;
+            bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
+            bg.GetComponent<Image>().color = new Color(0.01f, 0.008f, 0.012f);
+
+            MakeText(canvasGo.transform, "Caption", "ПРОЛОГ", 22, new Vector2(0, 430),
+                new Vector2(600, 40), new Color(0.45f, 0.42f, 0.40f));
+
+            var body = MakeText(canvasGo.transform, "Body",
+                "", 42, new Vector2(0, 60), new Vector2(1400, 320),
+                new Color(0.92f, 0.90f, 0.86f));
+            body.horizontalOverflow = HorizontalWrapMode.Wrap;
+
+            var counter = MakeText(canvasGo.transform, "Counter", "1 / 5", 22,
+                new Vector2(0, -400), new Vector2(200, 40), new Color(0.40f, 0.38f, 0.36f));
+            MakeText(canvasGo.transform, "Hint", "→ дальше · ← назад · Esc пропустить", 20,
+                new Vector2(0, -450), new Vector2(900, 40), new Color(0.38f, 0.36f, 0.34f));
+
+            var intro = canvasGo.AddComponent<IntroCardsUI>();
+            var so = new SerializedObject(intro);
+            so.FindProperty("body").objectReferenceValue = body;
+            so.FindProperty("counter").objectReferenceValue = counter;
+            var pages = so.FindProperty("pages");
+            string[] lines =
+            {
+                "Мне было двенадцать, когда шахта забрала четырнадцать человек.",
+                "Мой брат был старшим на смене. Алиби Ахметов, горный инженер.",
+                "Он поднял меня наверх и сказал: \u00abЯ скоро\u00bb.",
+                "В протоколе написали, что меня там не было. Так было проще.",
+                "Десять лет я ждал звонка.\nСегодня телефон зазвонил."
+            };
+            pages.arraySize = lines.Length;
+            for (int i = 0; i < lines.Length; i++)
+                pages.GetArrayElementAtIndex(i).stringValue = lines[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.SaveScene(scene, $"{Scenes}/SC_Intro.unity");
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene($"{Scenes}/SC_Boot.unity", true),
+                new EditorBuildSettingsScene($"{Scenes}/SC_Menu.unity", true),
+                new EditorBuildSettingsScene($"{Scenes}/SC_Intro.unity", true),
+                new EditorBuildSettingsScene($"{Scenes}/SC_Zone1_Mine.unity", true),
+            };
+        }
+
         public static void FixZone1()
         {
             var scene = EditorSceneManager.OpenScene($"{Scenes}/SC_Zone1_Mine.unity", OpenSceneMode.Single);
@@ -199,6 +266,7 @@ namespace Jam.EditorTools
             {
                 new EditorBuildSettingsScene($"{Scenes}/SC_Boot.unity", true),
                 new EditorBuildSettingsScene($"{Scenes}/SC_Menu.unity", true),
+                new EditorBuildSettingsScene($"{Scenes}/SC_Intro.unity", true),
                 new EditorBuildSettingsScene($"{Scenes}/SC_Zone1_Mine.unity", true),
             };
         }

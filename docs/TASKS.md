@@ -54,7 +54,7 @@
 | TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | готово |
 | TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | ожидает |
 | TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
-| TASK-024 | AI-3 | `SubtitleUI`, `PromptUI` | `_Project/UI/` | ожидает |
+| TASK-024 | ARCH | `SubtitleUI`, `PromptUI` | `_Project/UI/` | готово |
 | TASK-025 | AI-2 | Свет и туман зоны 1 | `_Project/World/Z1/` | ожидает |
 | TASK-074 | AI-1 | `FlagTrigger` и флаг `met_listener` на входе в галерею | `_Project/Gameplay/` | готово |
 | TASK-075 | AI-1 | Play Mode прогон Штольни и фиксы | `_Project/Gameplay/` | готово |

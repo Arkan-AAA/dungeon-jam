@@ -26,6 +26,7 @@ namespace Jam.EditorTools
         {
             var prefab = BuildPrefab();
             AddMenuSettings();
+            LocalizeMenu();
             foreach (var name in PlayerScenes) PlaceInScene(name, prefab);
             AssetDatabase.SaveAssets();
             Debug.Log("[PauseSetup] готово");
@@ -101,6 +102,29 @@ namespace Jam.EditorTools
             var (sens, toggle) = AddSensitivityAndFullscreen(panel.transform);
             var ui = panel.AddComponent<SettingsPanelUI>();
             SetRefs(ui, ("sensitivitySlider", sens), ("fullscreenToggle", toggle));
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>Кнопки и подсказка управления главного меню — из ui.json. Название игры и подпись джема не трогаем.</summary>
+        public static void LocalizeMenu()
+        {
+            var scene = EditorSceneManager.OpenScene($"{Scenes}/SC_Menu.unity", OpenSceneMode.Single);
+            (string path, string key)[] map =
+            {
+                ("START GAME/Label", "ui_menu_new_game"),
+                ("SETTINGS/Label", "ui_menu_settings"),
+                ("QUIT/Label", "ui_menu_quit"),
+                ("Footer", "ui_menu_controls"),
+            };
+            var canvas = FindByName("Canvas");
+            if (canvas == null) { Debug.LogError("[PauseSetup] в SC_Menu нет Canvas"); return; }
+            foreach (var (path, key) in map)
+            {
+                var t = canvas.transform.Find(path);
+                if (t == null) { Debug.LogError($"[PauseSetup] в SC_Menu нет {path}"); continue; }
+                Localize(t.GetComponent<Text>(), key);
+            }
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
         }

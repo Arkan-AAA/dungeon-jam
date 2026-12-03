@@ -1,5 +1,9 @@
 {
   "strings": [
+    { "id": "ui_menu_new_game", "text": "НОВАЯ ИГРА" },
+    { "id": "ui_menu_settings", "text": "НАСТРОЙКИ" },
+    { "id": "ui_menu_quit", "text": "ВЫХОД" },
+    { "id": "ui_menu_controls", "text": "WASD  ХОДЬБА      МЫШЬ  ОБЗОР      F  ФОНАРЬ      E  ДЕЙСТВИЕ      ESC  ПАУЗА" },
     { "id": "ui_pause_title", "text": "ПАУЗА" },
     { "id": "ui_pause_continue", "text": "ПРОДОЛЖИТЬ" },
     { "id": "ui_pause_settings", "text": "НАСТРОЙКИ" },

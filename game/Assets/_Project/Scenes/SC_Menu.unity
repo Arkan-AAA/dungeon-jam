@@ -2713,6 +2713,7 @@ GameObject:
   - component: {fileID: 1660221240}
   - component: {fileID: 1660221242}
   - component: {fileID: 1660221241}
+  - component: {fileID: 1660221243}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2772,7 +2773,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: SETTINGS
+  m_Text: "\u041D\u0410\u0421\u0422\u0420\u041E\u0419\u041A\u0418"
 --- !u!222 &1660221242
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2781,6 +2782,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1660221239}
   m_CullTransparentMesh: 1
+--- !u!114 &1660221243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660221239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3182777dbe3494b748c0661d8edb81a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.UiText
+  key: ui_menu_settings
 --- !u!1 &1661171758
 GameObject:
   m_ObjectHideFlags: 0
@@ -3017,6 +3031,7 @@ GameObject:
   - component: {fileID: 1893398488}
   - component: {fileID: 1893398490}
   - component: {fileID: 1893398489}
+  - component: {fileID: 1893398491}
   m_Layer: 0
   m_Name: Footer
   m_TagString: Untagged
@@ -3076,7 +3091,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: WASD  MOVE      MOUSE  LOOK      F  FLASHLIGHT      E  INTERACT
+  m_Text: "WASD  \u0425\u041E\u0414\u042C\u0411\u0410      \u041C\u042B\u0428\u042C 
+    \u041E\u0411\u0417\u041E\u0420      F  \u0424\u041E\u041D\u0410\u0420\u042C     
+    E  \u0414\u0415\u0419\u0421\u0422\u0412\u0418\u0415      ESC  \u041F\u0410\u0423\u0417\u0410"
 --- !u!222 &1893398490
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3085,6 +3102,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1893398487}
   m_CullTransparentMesh: 1
+--- !u!114 &1893398491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1893398487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3182777dbe3494b748c0661d8edb81a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.UiText
+  key: ui_menu_controls
 --- !u!1 &1901665049
 GameObject:
   m_ObjectHideFlags: 0
@@ -3280,6 +3310,7 @@ GameObject:
   - component: {fileID: 2024596190}
   - component: {fileID: 2024596192}
   - component: {fileID: 2024596191}
+  - component: {fileID: 2024596193}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3339,7 +3370,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: START GAME
+  m_Text: "\u041D\u041E\u0412\u0410\u042F \u0418\u0413\u0420\u0410"
 --- !u!222 &2024596192
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3348,6 +3379,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2024596189}
   m_CullTransparentMesh: 1
+--- !u!114 &2024596193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024596189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3182777dbe3494b748c0661d8edb81a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.UiText
+  key: ui_menu_new_game
 --- !u!1 &2056808073
 GameObject:
   m_ObjectHideFlags: 0
@@ -3434,6 +3478,7 @@ GameObject:
   - component: {fileID: 2138337084}
   - component: {fileID: 2138337086}
   - component: {fileID: 2138337085}
+  - component: {fileID: 2138337087}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -3493,7 +3538,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: QUIT
+  m_Text: "\u0412\u042B\u0425\u041E\u0414"
 --- !u!222 &2138337086
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3502,6 +3547,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2138337083}
   m_CullTransparentMesh: 1
+--- !u!114 &2138337087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138337083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3182777dbe3494b748c0661d8edb81a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.UiText
+  key: ui_menu_quit
 --- !u!1 &2139544682
 GameObject:
   m_ObjectHideFlags: 0

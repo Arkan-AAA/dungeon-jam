@@ -1,0 +1,22 @@
+DEEP BELOW — character asset credits
+
+Player
+Original meshes, rig, textures and torch authored for this pack.
+
+Алиби Ахметов / Alibi Akhmetov
+Original hard hat, brass cap-lamp assembly, cable, battery pack, harness details, workwear finish, character assembly, portrait pose and lighting authored for this pack.
+CC0 1.0 source anatomy: MakeHuman hm08 base mesh; asian-male-young and caucasian-male-young shape targets; default skeleton and weights; low-poly eye mesh / brown eye texture.
+https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+CC0 1.0 source assets from the MakeHuman system assets pack: young_asian_male skin, male_worksuit01, shoes04, eyebrow005. Materials and UV textures adapted for this character.
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+
+Listener model. Original uniform, boots, gloves, helmet, crystals, skeletal rig, and surface wear generated for Deep Below.
+The head is adapted from the MakeHuman hm08 CC0 body mesh. Facial base color is adapted from the CC0 young_asian_male skin.
+MakeHuman base.obj and young_lightskinned_male_diffuse3.png: Data Collection AB, Joel Palmius, Jonas Hauquier and the MakeHuman project contributors.
+https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+License: CC0 1.0 Universal (see LICENSE_CC0.txt).

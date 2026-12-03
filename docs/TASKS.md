@@ -17,7 +17,7 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-001 | AI-1 | Перенести пустые папки в `_Project/`, создать `_ThirdParty/` | `game/Assets/**` | ожидает |
-| TASK-002 | AI-1 | `.gitattributes` + SmartMerge для сцен | корень, `.git/config` | ожидает |
+| TASK-002 | ARCH | `.gitattributes` + SmartMerge для сцен | корень, `.git/config` | готово |
 | TASK-003 | ARCH | Проверить сборку пустой сцены на Windows | `game/ProjectSettings/` | ожидает |
 | TASK-004 | ARCH | Создать `docs/PROOF/`, `tools/build.ps1` | `docs/`, `tools/` | ожидает |
 | TASK-005 | AI-3 | `flags.json` со всеми флагами из глоссария | `StreamingAssets/content/` | ожидает |
@@ -51,7 +51,7 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-020 | AI-2 | Блокинг Штольни: пещера, тоннель, обвал, дверь | `_Project/World/Z1/`, `Scenes/SC_Zone1_Mine` | ожидает |
-| TASK-021 | AI-1 | Пробуждение в пещере, обвал, закрывающий путь назад | `_Project/Gameplay/`, `World/Z1` | ожидает |
+| TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | ожидает |
 | TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | ожидает |
 | TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
 | TASK-024 | AI-3 | `SubtitleUI`, `PromptUI` | `_Project/UI/` | ожидает |
@@ -97,7 +97,8 @@
 | TASK-045 | AI-2 | Инкубатор: три капсулы, шкаф с трафаретом АРХИВ | `_Project/World/Z3/` | ожидает |
 | TASK-050 | AI-2 | Собор, ядро, два алтаря | `_Project/World/Z3/`, `Scenes/SC_Zone3_Choir` | ожидает |
 | TASK-051 | AI-3 | `voice_z3.json`: 6 реплик, включая инкубатор | `StreamingAssets/content/` | ожидает |
-| TASK-052 | AI-3 | `EndingManager`, `endings.json`, тексты по тиру | `_Project/Core/`, `StreamingAssets/content/` | ожидает |
+| TASK-052 | AI-3 | `endings.json` и тексты финалов по тиру | `StreamingAssets/content/` | ожидает |
+| TASK-054 | AI-1 | `EndingManager`: выбор, тир, титры | `_Project/Core/` | ожидает |
 | TASK-053 | AI-3 | `EndingUI`, `FadeUI`, экран финала | `_Project/UI/` | ожидает |
 
 **Гейт 5:** обе концовки достижимы, слово «инкубатор» видно и объяснено.

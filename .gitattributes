@@ -1,0 +1,27 @@
+# Строки: LF везде, кроме того, что Unity считает бинарным.
+* text=auto eol=lf
+
+# Сцены, префабы и ассеты — через UnityYAMLMerge.
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.mat merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+
+# Метаданные — обычный текст.
+*.meta text eol=lf
+
+# Бинарные файлы.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.fbx binary
+*.obj binary
+*.glb binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.dll binary
+*.exe binary

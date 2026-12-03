@@ -1,7 +1,7 @@
 {
-  "$comment": "Карта владения «Поющего пласта». Один путь — один владелец. Проверка: python3 tools/check_ownership.py",
-  "version": 2,
-  "updated": "2026-12-02",
+  "$comment": "Карта владения «Поющего пласта». Побеждает самый длинный совпавший путь. .meta сравнивается без суффикса. Проверка: python3 tools/check_ownership.py --all",
+  "version": 3,
+  "updated": "2026-12-03",
   "owners": {
     "arch": {
       "who": "Архитектор — ведущий агент",
@@ -11,6 +11,7 @@
         ".gitignore",
         "AGENTS.md",
         "LICENSE",
+        "Project_Documentation.docx",
         "README.md",
         "docs/AI_ASSIGNMENTS.md",
         "docs/AI_CONTRACT.md",
@@ -21,6 +22,7 @@
         "docs/DECISIONS.md",
         "docs/DOCX",
         "docs/GLOSSARY.md",
+        "docs/JAM_LOG.md",
         "docs/LOCKS.md",
         "docs/MD",
         "docs/PDF",
@@ -32,7 +34,16 @@
         "docs/TASKS.md",
         "docs/TECH.md",
         "docs/prompts",
+        "game/Assets/Art",
+        "game/Assets/Audio",
+        "game/Assets/Editor",
+        "game/Assets/InputSystem_Actions.inputactions",
+        "game/Assets/Materials",
+        "game/Assets/Prefabs",
+        "game/Assets/Scenes",
+        "game/Assets/Scripts",
         "game/Assets/Settings",
+        "game/Assets/_Project",
         "game/Assets/_ThirdParty",
         "game/Packages",
         "game/ProjectSettings",
@@ -43,15 +54,15 @@
         "tools/ownership.json",
         "tools/validate_content.py"
       ],
-      "write": "единственный, кто меняет план, API, задачи и настройки движка"
+      "write": "единственный, кто меняет план, API, задачи, структуру и настройки движка"
     },
     "ai-1": {
       "who": "AI-1 «Каркас» — ядро, игрок, враг",
       "prompt": "docs/prompts/AI-1-CORE.md",
       "paths": [
         "game/Assets/_Project/Core",
-        "game/Assets/_Project/Gameplay",
         "game/Assets/_Project/Enemy",
+        "game/Assets/_Project/Gameplay",
         "game/Assets/_Project/Scenes/SC_Boot.unity"
       ]
     },
@@ -59,33 +70,32 @@
       "who": "AI-2 «Мир» — зоны, свет, ассеты",
       "prompt": "docs/prompts/AI-2-WORLD.md",
       "paths": [
-        "game/Assets/_Project/World",
         "game/Assets/_Project/Art",
+        "game/Assets/_Project/World",
         "game/Assets/_Project/Scenes/SC_Zone1_Mine.unity",
         "game/Assets/_Project/Scenes/SC_Zone2_Office.unity",
         "game/Assets/_Project/Scenes/SC_Zone3_Choir.unity"
       ]
     },
     "ai-3": {
-      "who": "AI-3 «Голос» — сюжет, звук, контент",
+      "who": "AI-3 «Голос» — сюжет, интерфейс, звук",
       "prompt": "docs/prompts/AI-3-VOICE.md",
       "paths": [
-        "game/Assets/_Project/Narrative",
         "game/Assets/_Project/Audio",
-        "game/Assets/StreamingAssets/content",
+        "game/Assets/_Project/Narrative",
+        "game/Assets/_Project/UI",
+        "game/Assets/_Project/Scenes/SC_Menu.unity",
+        "game/Assets/_Project/Scenes/SC_Intro.unity",
         "game/Assets/_Project/Scenes/SC_Ending.unity",
-        "tools/voice",
-        "tools/audio"
+        "game/Assets/StreamingAssets",
+        "tools/audio",
+        "tools/voice"
       ]
     },
     "ai-4": {
       "who": "AI-4 «Интро» — кадры пролога, промо",
       "prompt": "docs/prompts/AI-4-INTRO.md",
       "paths": [
-        "game/Assets/_Project/UI",
-        "tools/build",
-        "docs/BACKLOG.md",
-        "docs/PROOF",
         "docs/ART",
         "docs/trailer.mp4"
       ]

@@ -27,6 +27,12 @@ def load() -> dict:
     return json.loads(MAP.read_text(encoding="utf-8"))
 
 
+def normalize(path: str) -> str:
+    """Папка и её .meta — один и тот же владелец."""
+    path = path.rstrip("/")
+    return path[:-5] if path.endswith(".meta") else path
+
+
 def changed(staged: bool) -> list[str]:
     args = ["git", "diff", "--name-only"]
     args.append("--cached" if staged else "HEAD")
@@ -40,20 +46,25 @@ def changed(staged: bool) -> list[str]:
 
 
 def owner_of(path: str, data: dict) -> str | None:
+    """Побеждает самый длинный совпавший путь: Core важнее _Project."""
+    best, best_len = None, -1
     for name, body in data["owners"].items():
         for prefix in body["paths"]:
-            if path == prefix or path.startswith(prefix.rstrip("/") + "/"):
-                return name
-    for prefix in data["shared"]["paths"]:
-        if path == prefix:
-            return "shared"
-    return None
+            prefix = normalize(prefix)
+            if path == prefix or path.startswith(prefix + "/"):
+                if len(prefix) > best_len:
+                    best, best_len = name, len(prefix)
+    return best
 
 
 def main() -> int:
     data = load()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    files = args or changed("--staged" in sys.argv)
+    if "--all" in sys.argv:
+        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout
+        files = [l for l in out.splitlines() if l.strip()]
+    else:
+        files = args or changed("--staged" in sys.argv)
     if not files:
         print("Изменений нет.")
         return 0
@@ -64,7 +75,7 @@ def main() -> int:
             problems.append(f"{f}: запрещённая зона")
             rows.append((f, "ЗАПРЕЩЕНО"))
             continue
-        owner = owner_of(f, data)
+        owner = owner_of(normalize(f), data)
         if owner is None:
             problems.append(f"{f}: нет владельца в ownership.json")
             rows.append((f, "—"))

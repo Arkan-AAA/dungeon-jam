@@ -21,7 +21,7 @@
 | ID | Задача | Место |
 |---|---|---|
 | TASK-001 | папки в `_Project/` | 3 |
-| TASK-002 | `.gitattributes` и SmartMerge | 3 |
+| TASK-002 | `.gitattributes` и SmartMerge | 1 |
 | TASK-003 | сборка пустой сцены | 1 |
 | TASK-004 | `docs/PROOF/`, `tools/build.ps1` | 1 |
 | TASK-005 | `flags.json` | 5 |
@@ -79,8 +79,9 @@
 | TASK-045 | инкубатор и трафарет АРХИВ | 4 |
 | TASK-050 | собор и алтари | 4 |
 | TASK-051 | `voice_z3.json` | 5 |
-| TASK-052 | `EndingManager` | 5 |
+| TASK-052 | `endings.json`, тексты финалов | 5 |
 | TASK-053 | `EndingUI` | 5 |
+| TASK-054 | `EndingManager` в `Core` | 3 |
 
 ## Этап 6. Свет, звук, интерфейс
 

@@ -178,9 +178,9 @@ namespace Jam.EditorTools
             if (lamp != null)
             {
                 lamp.type = LightType.Spot;
-                lamp.range = 12f;
-                lamp.spotAngle = 45f;
-                lamp.intensity = 2.5f;
+                lamp.range = 10f;
+                lamp.spotAngle = 50f;
+                lamp.intensity = 1.3f;
                 lamp.color = new Color(1f, 0.82f, 0.62f);
                 lamp.enabled = true;
             }
@@ -188,6 +188,9 @@ namespace Jam.EditorTools
 
             if (camRoot != null) camRoot.localPosition = new Vector3(0f, 1.7f, 0f);
             if (camera != null) camera.localPosition = Vector3.zero;
+
+            AddOverlay(player);
+            FixDoorAndEnd();
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -198,6 +201,58 @@ namespace Jam.EditorTools
                 new EditorBuildSettingsScene($"{Scenes}/SC_Menu.unity", true),
                 new EditorBuildSettingsScene($"{Scenes}/SC_Zone1_Mine.unity", true),
             };
+        }
+
+        private static void FixDoorAndEnd()
+        {
+            var floor = GameObject.Find("Corr_B_Floor");
+            if (floor != null)
+            {
+                var t = floor.transform;
+                var p = t.localPosition; t.localPosition = new Vector3(10.5f, p.y, p.z);
+                var sc = t.localScale; t.localScale = new Vector3(18f, sc.y, sc.z);
+            }
+
+            var wall = GameObject.Find("Corr_B_Wall_End");
+            if (wall != null) wall.transform.localPosition = new Vector3(19.5f, 1.3f, 18f);
+
+            var leaf = GameObject.Find("Door_Leaf");
+            if (leaf != null && leaf.GetComponent<Collider>() == null)
+            {
+                var box = leaf.AddComponent<BoxCollider>();
+                box.size = new Vector3(1f, 2.1f, 0.08f);
+            }
+
+            var end = new GameObject("DemoEndTrigger", typeof(BoxCollider), typeof(DemoEndTrigger));
+            end.transform.position = new Vector3(18f, 1f, 18f);
+            var bc = end.GetComponent<BoxCollider>();
+            bc.size = new Vector3(2f, 2f, 3f);
+            bc.isTrigger = true;
+        }
+
+        private static void AddOverlay(GameObject player)
+        {
+            var canvasGo = new GameObject("UI", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(UiOverlay));
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            var prompt = MakeText(canvasGo.transform, "Prompt", "", 28, new Vector2(0, 130),
+                new Vector2(900, 60), new Color(0.95f, 0.92f, 0.86f));
+            var subtitle = MakeText(canvasGo.transform, "Subtitle", "", 26, new Vector2(0, 40),
+                new Vector2(1500, 200), new Color(0.92f, 0.90f, 0.86f), TextAnchor.LowerCenter);
+            subtitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+
+            var overlay = canvasGo.GetComponent<UiOverlay>();
+            var so = new SerializedObject(overlay);
+            so.FindProperty("player").objectReferenceValue = player.GetComponent<PlayerInteractor>();
+            so.FindProperty("promptText").objectReferenceValue = prompt;
+            so.FindProperty("subtitleText").objectReferenceValue = subtitle;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
         }
 
         private static void SetBool(Component component, string field, bool value)

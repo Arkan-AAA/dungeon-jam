@@ -1,4 +1,5 @@
 using DeepBelow.Core;
+using DeepBelow.UI;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -25,6 +26,7 @@ namespace DeepBelow.Gameplay
         {
             if (!string.IsNullOrEmpty(flagOnRead)) GameState.SetFlag(flagOnRead);
             onRead?.Invoke(noteId);
+            UiOverlay.Current?.ShowNote(noteId);
         }
     }
 }

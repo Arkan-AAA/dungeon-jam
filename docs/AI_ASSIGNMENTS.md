@@ -51,6 +51,7 @@
 | TASK-023 | `VoiceDirector`, `TrustSystem` | 5 |
 | TASK-024 | субтитры и подсказки | 5 |
 | TASK-025 | свет и туман зоны 1 | 4 |
+| TASK-074 | `FlagTrigger` и `met_listener` | 3 |
 
 ## Этап 3. Контора
 

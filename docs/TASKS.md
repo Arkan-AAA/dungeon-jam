@@ -35,7 +35,7 @@
 | TASK-011 | AI-1 | `ContentLoader`, `BootLoader` | `_Project/Core/` | готово |
 | TASK-012 | AI-1 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | `_Project/Gameplay/` | ожидает |
 | TASK-013 | AI-1 | `IInteractable` + дверь, записка, щиток | `_Project/Gameplay/` | ожидает |
-| TASK-014 | AI-2 | Тестовая сцена: комната, куб-эталон, дверь, записка | `_Project/Scenes/` | ожидает |
+| TASK-014 | AI-2 | Тестовая сцена: комната, куб-эталон, дверь, записка | `_Project/Scenes/` | готово |
 | TASK-015 | AI-3 | `SC_Menu`: Продолжить, Новая игра, Пролог, Настройки, Выход | `_Project/UI/`, `Scenes/` | ожидает |
 | TASK-016 | AI-3 | `SC_Intro`, `IntroCardsUI`, `intro.json`, переход в Штольню | `_Project/UI/`, `StreamingAssets/content/` | ожидает |
 | TASK-017 | AI-2 | Импорт кадров пролога, пресеты, спрайты для `SC_Intro` | `_Project/Art/` | ожидает |
@@ -51,11 +51,12 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-020 | AI-2 | Блокинг Штольни: пещера, тоннель, обвал, дверь | `_Project/World/Z1/`, `Scenes/SC_Zone1_Mine` | ожидает |
-| TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | ожидает |
+| TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | готово |
 | TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | ожидает |
 | TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
 | TASK-024 | AI-3 | `SubtitleUI`, `PromptUI` | `_Project/UI/` | ожидает |
 | TASK-025 | AI-2 | Свет и туман зоны 1 | `_Project/World/Z1/` | ожидает |
+| TASK-074 | AI-1 | `FlagTrigger` и флаг `met_listener` на входе в галерею | `_Project/Gameplay/` | ожидает |
 
 **Гейт 2:** два человека подряд проходят две минуты и понимают, что происходит.
 
@@ -66,7 +67,7 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-030 | AI-2 | Блокинг Конторы, журнал, протокол, верстак, щиток | `_Project/World/Z2/`, `Scenes/SC_Zone2_Office` | ожидает |
-| TASK-031 | AI-1 | `PowerPuzzle`: три предохранителя, питание, гермозатвор | `_Project/Gameplay/` | ожидает |
+| TASK-031 | AI-1 | `PowerPuzzle`: три предохранителя, питание, гермозатвор | `_Project/Gameplay/` | готово |
 | TASK-032 | AI-3 | `notes.json`: журнал, протокол, записка Айгуль, записка у стены | `StreamingAssets/content/` | ожидает |
 | TASK-033 | AI-3 | `voice_z2.json`: 4 реплики тира 2 | `StreamingAssets/content/` | ожидает |
 | TASK-034 | AI-3 | `ArchiveReactor`: 3 реакции на привычки | `_Project/Narrative/` | ожидает |
@@ -80,11 +81,11 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-040 | AI-1 | `NoiseEmitter` (присед/шаг/бег/клик) | `_Project/Enemy/` | ожидает |
-| TASK-041 | AI-1 | `ListenerAI`: NavMesh, слух, три состояния | `_Project/Enemy/` | ожидает |
+| TASK-040 | AI-1 | `NoiseEmitter` (присед/шаг/бег/клик) | `_Project/Enemy/` | готово |
+| TASK-041 | AI-1 | `ListenerAI`: NavMesh, слух, три состояния | `_Project/Enemy/` | готово |
 | TASK-042 | AI-2 | Галерея: укрытия, три «кармана» тишины | `_Project/World/Z2/` | ожидает |
 | TASK-043 | AI-2 | Модель Слухача из CC0, эмиссивные уши | `_Project/World/`, `Art/` | готово |
-| TASK-044 | AI-1 | Чекпоинт после поимки, интеграция с `SaveSystem` | `_Project/Core/` | ожидает |
+| TASK-044 | AI-1 | Чекпоинт после поимки, интеграция с `SaveSystem` | `_Project/Core/` | готово |
 
 **Гейт 4:** тихо — проходится, на бегу — ловят, повтор не раздражает.
 
@@ -98,7 +99,7 @@
 | TASK-050 | AI-2 | Собор, ядро, два алтаря | `_Project/World/Z3/`, `Scenes/SC_Zone3_Choir` | ожидает |
 | TASK-051 | AI-3 | `voice_z3.json`: 6 реплик, включая инкубатор | `StreamingAssets/content/` | ожидает |
 | TASK-052 | AI-3 | `endings.json` и тексты финалов по тиру | `StreamingAssets/content/` | ожидает |
-| TASK-054 | AI-1 | `EndingManager`: выбор, тир, титры | `_Project/Core/` | ожидает |
+| TASK-054 | AI-1 | `EndingManager`: выбор, тир, титры | `_Project/Core/` | готово |
 | TASK-053 | AI-3 | `EndingUI`, `FadeUI`, экран финала | `_Project/UI/` | ожидает |
 
 **Гейт 5:** обе концовки достижимы, слово «инкубатор» видно и объяснено.

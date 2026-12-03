@@ -138,6 +138,16 @@ namespace DeepBelow.Gameplay
 | клик фонарика | 0.5 (импульс) | 5 м |
 | дверь | 1.5 (импульс) | 15 м |
 
+Тайминги Слухача (значения по умолчанию, поля в инспекторе):
+
+| Параметр | Значение |
+|---|---|
+| Скорость проверки / погони | 3.6 / 4.4 м/с |
+| Подтверждение погони | 1.5 с |
+| Потеря следа | 3 с |
+| Вслушивание на точке | 3 с |
+| Дистанция поимки | 1.2 м |
+
 `ListenerAI`: `Idle → Investigate → Chase`. Скорость 3.6 м/с, игрок 3.2 / бег 5.0.
 Догнал — `GameEvents.PlayerCaught`, возврат к чекпоинту зоны через 2 секунды.
 
@@ -200,7 +210,7 @@ namespace DeepBelow.Core
         public static string Checkpoint { get; }
         public static bool HasSave();                 // для «Продолжить»
         public static void Save(string checkpointId);
-        public static void Load();                    // false — сейва нет или он завершён
+        public static bool Load();                    // false — сейва нет или он завершён
         public static void Clear();                   // новая игра
         public static void MarkFinished();            // финал
         public static string SceneForZone(string z);  // "z1" → "SC_Zone1_Mine"

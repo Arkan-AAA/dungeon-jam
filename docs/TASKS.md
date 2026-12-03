@@ -33,8 +33,8 @@
 |---|---|---|---|---|
 | TASK-010 | AI-1 | `GameState`, `GameEvents` | `_Project/Core/` | готово |
 | TASK-011 | AI-1 | `ContentLoader`, `BootLoader` | `_Project/Core/` | готово |
-| TASK-012 | AI-1 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | `_Project/Gameplay/` | ожидает |
-| TASK-013 | AI-1 | `IInteractable` + дверь, записка, щиток | `_Project/Gameplay/` | ожидает |
+| TASK-012 | AI-1 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | `_Project/Gameplay/` | готово |
+| TASK-013 | AI-1 | `IInteractable` + дверь, записка, щиток | `_Project/Gameplay/` | готово |
 | TASK-014 | AI-2 | Тестовая сцена: комната, куб-эталон, дверь, записка | `_Project/Scenes/` | готово |
 | TASK-015 | AI-3 | `SC_Menu`: Продолжить, Новая игра, Пролог, Настройки, Выход | `_Project/UI/`, `Scenes/` | ожидает |
 | TASK-016 | AI-3 | `SC_Intro`, `IntroCardsUI`, `intro.json`, переход в Штольню | `_Project/UI/`, `StreamingAssets/content/` | ожидает |

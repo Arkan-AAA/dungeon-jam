@@ -23,6 +23,7 @@ namespace Jam.EditorTools
         public static void RunAll()
         {
             ConfigurePlayer();
+            RenderSettings.ambientLight = new Color(0.05f, 0.045f, 0.05f);
             ImportIntroFrames();
             BuildMenu();
             BuildIntro();
@@ -291,9 +292,9 @@ namespace Jam.EditorTools
             if (lamp != null)
             {
                 lamp.type = LightType.Spot;
-                lamp.range = 10f;
+                lamp.range = 18f;
                 lamp.spotAngle = 50f;
-                lamp.intensity = 1.3f;
+                lamp.intensity = 3.5f;
                 lamp.color = new Color(1f, 0.82f, 0.62f);
                 lamp.enabled = true;
             }
@@ -316,6 +317,81 @@ namespace Jam.EditorTools
                 new EditorBuildSettingsScene($"{Scenes}/SC_Intro.unity", true),
                 new EditorBuildSettingsScene($"{Scenes}/SC_Zone1_Mine.unity", true),
             };
+        }
+
+        private static void SetupCaveLayout()
+        {
+            string[] hidePrefixes =
+            {
+                "Cave_Floor","Cave_Ceiling","Cave_Wall",
+                "Corr_A_Floor","Corr_A_Ceiling","Corr_A_Wall",
+                "Corr_B_Floor","Corr_B_Ceiling","Corr_B_Wall","Corr_Wall"
+            };
+            foreach (var o in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+                if (hidePrefixes.Any(p => o.name.StartsWith(p))) o.SetActive(false);
+
+            AddCaveTunnel();
+
+            MoveByName("Door_Z1", new Vector3(6f, 0f, 24f), Quaternion.identity);
+            MoveByName("Note_Z1", new Vector3(-1.4f, 1.2f, 6f), Quaternion.Euler(0, 90, 0));
+            MoveByName("CollapseZone", new Vector3(0f, 1f, 9f), Quaternion.identity);
+            MoveByName("Rubble_Z1", new Vector3(0f, 0.5f, 9f), Quaternion.identity);
+            MoveByName("PointLight_Cave", new Vector3(0f, 2.8f, 2f), Quaternion.identity);
+            MoveByName("PointLight_Corridor", new Vector3(-6f, 2.8f, 16f), Quaternion.identity);
+
+            Vector3[] lamps =
+            {
+                new Vector3(0f, 2.5f, 2f), new Vector3(0f, 2.5f, 8f),
+                new Vector3(-5f, 2.5f, 12f), new Vector3(-10f, 2.5f, 16f),
+                new Vector3(-10f, 2.5f, 22f), new Vector3(2f, 2.5f, 24f),
+                new Vector3(5f, 2.5f, 24f)
+            };
+            int k = 0;
+            foreach (var pos in lamps)
+            {
+                var lg = new GameObject($"PointLight_Path_{k++}", typeof(Light));
+                lg.transform.position = pos;
+                var light = lg.GetComponent<Light>();
+                light.type = LightType.Point;
+                light.intensity = 1.4f;
+                light.range = 10f;
+                light.color = new Color(1f, 0.82f, 0.62f);
+                if (light.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>() == null)
+                    light.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
+            }
+
+            var end = new GameObject("EndWall", typeof(BoxCollider));
+            end.transform.position = new Vector3(7.2f, 1.3f, 24f);
+            end.GetComponent<BoxCollider>().size = new Vector3(0.4f, 3f, 3f);
+
+            var trigger = new GameObject("DemoEndTrigger", typeof(BoxCollider), typeof(DemoEndTrigger));
+            trigger.transform.position = new Vector3(9f, 1f, 24f);
+            var bc = trigger.GetComponent<BoxCollider>();
+            bc.size = new Vector3(2f, 2f, 3f);
+            bc.isTrigger = true;
+        }
+
+        private static void MoveByName(string name, Vector3 position, Quaternion rotation)
+        {
+            var go = GameObject.Find(name);
+            if (go == null) { Debug.LogWarning($"[DemoSetup] нет {name}"); return; }
+            go.transform.position = position;
+            go.transform.rotation = rotation;
+        }
+
+        private static void AddCaveTunnel()
+        {
+            const string fbx = "Assets/_Project/World/Z1/PF_Cave_Tunnel.fbx";
+            AssetDatabase.ImportAsset(fbx, ImportAssetOptions.ForceUpdate);
+            var meshes = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Mesh>().ToArray();
+            var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/M_Stone_Dark.mat");
+            if (meshes.Length == 0) { Debug.LogError("[DemoSetup] нет меша пещеры"); return; }
+
+            var go = new GameObject("CaveTunnel", typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
+            go.GetComponent<MeshFilter>().sharedMesh = meshes[0];
+            if (mat != null) go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            go.GetComponent<MeshCollider>().sharedMesh = meshes[0];
+            go.transform.position = Vector3.zero;
         }
 
         private static void FixDoorAndEnd()

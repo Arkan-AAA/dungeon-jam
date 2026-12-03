@@ -391,7 +391,7 @@ namespace Jam.EditorTools
             SetRef(player.GetComponent<PlayerMotor>(), "cameraRoot", camRoot);
             SetRef(player.GetComponent<PlayerLook>(), "cameraRoot", camRoot);
             SetRef(player.GetComponent<PlayerInteractor>(), "rayOrigin", camera);
-            var flashlight = player.GetComponent<Flashlight>();
+            var flashlight = player.GetComponentInChildren<Flashlight>(true);
             var lamp = camRoot != null ? camRoot.Find("Flashlight")?.GetComponent<Light>() : null;
             SetRef(flashlight, "lamp", lamp);
             if (lamp != null)
@@ -404,7 +404,7 @@ namespace Jam.EditorTools
                 lamp.innerSpotAngle = 34f;
                 lamp.enabled = true;
             }
-            SetBool(flashlight, "startOn", true);
+            SetBool(flashlight, "startOn", false);   // B-05: фонарь включает подбор у камня (MineStorySetup)
 
             if (camRoot != null) camRoot.localPosition = new Vector3(0f, 1.7f, 0f);
             if (camera != null) camera.localPosition = Vector3.zero;
@@ -413,6 +413,7 @@ namespace Jam.EditorTools
             AddFadeOverlay();
             SetupCaveLayout();
             AddPostProcessing();
+            MineStorySetup.Apply();   // B-05, B-06: пробуждение, фонарь у камня, тряска при обвале
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -449,7 +450,7 @@ namespace Jam.EditorTools
             AddCaveCollision();
 
             MoveByName("Door_Z1", new Vector3(10.55f, 0f, 30f), Quaternion.identity);
-            MoveByName("Note_Z1", new Vector3(-2.95f, 1.4f, -1f), Quaternion.Euler(0, -90, 0));
+            MoveByName("Note_Z1", new Vector3(-2.27f, 1.4f, -1f), Quaternion.Euler(0, -90, 0));
             MoveByName("CollapseZone", new Vector3(0f, 1.2f, 2.5f), Quaternion.identity);
             MoveByName("Rubble_Z1", new Vector3(0f, 1.2f, 0.6f), Quaternion.identity);
             MoveByName("PointLight_Cave", new Vector3(0f, 3.1f, -1.5f), Quaternion.identity);

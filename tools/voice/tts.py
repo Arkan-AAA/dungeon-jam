@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools" / "voice" / "voice_manifest.json"
 OUT_MP3 = ROOT / "tools" / "voice" / "out"
 API = "https://api.elevenlabs.io/v1/text-to-speech"
+VOICES: dict = {}
 
 
 def load() -> dict:
@@ -41,14 +42,17 @@ def load() -> dict:
         return json.load(fh)
 
 
-def voice_id() -> str:
-    vid = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+def voice_id(kind: str = "main") -> str:
+    """Голос по ключу из meta.voices. У пролога и у Архива они разные."""
+    env = VOICES.get(kind, {}).get("env", "ELEVENLABS_VOICE_ID")
+    vid = os.environ.get(env, "").strip()
     if not vid:
-        path = ROOT / "tools" / "voice" / "voice_id.txt"
+        suffix = "" if kind == "main" else f"_{kind}"
+        path = ROOT / "tools" / "voice" / f"voice_id{suffix}.txt"
         if path.exists():
             vid = path.read_text(encoding="utf-8").strip()
     if not vid:
-        sys.exit("не задан ELEVENLABS_VOICE_ID (или tools/voice/voice_id.txt)")
+        sys.exit(f"не задан {env} (или tools/voice/voice_id{suffix if kind != 'main' else ''}.txt)")
     return vid
 
 
@@ -80,7 +84,7 @@ def post_process(mp3: Path, ogg: Path, chain: str) -> None:
 
 
 def synth(line: dict, preset: dict, model: str, fmt: str, auto_post: bool) -> Path:
-    vid = voice_id()
+    vid = voice_id(line.get("voice", "main"))
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
         sys.exit("не задан ELEVENLABS_API_KEY")
@@ -124,6 +128,8 @@ def check(data: dict) -> int:
     for line in lines:
         if line["preset"] not in data["presets"]:
             problems.append(f"{line['id']}: неизвестный пресет {line['preset']}")
+        if line.get("voice", "main") not in data["meta"].get("voices", {}):
+            problems.append(f"{line['id']}: неизвестный голос {line.get('voice')}")
         if f"`{line['id']}`" not in story:
             problems.append(f"{line['id']}: нет в docs/MD/STORY.md")
         if len(line["subtitle"]) > 120:
@@ -161,6 +167,7 @@ def main() -> int:
 
     data = load()
     meta = data["meta"]
+    VOICES.update(meta.get("voices", {"main": {"env": "ELEVENLABS_VOICE_ID"}}))
     model = args.model or meta["model_primary"]
     presets = data["presets"]
     lines = data["lines"]
@@ -177,9 +184,9 @@ def main() -> int:
         return check(data)
 
     if args.report:
-        print(f"\n{'id':22} {'тир':>3} {'симв':>5}  пресет")
+        print(f"\n{'id':22} {'тир':>3} {'симв':>5}  {'пресет':9} голос")
         for l in data["lines"]:
-            print(f"{l['id']:22} {l['tier']:>3} {len(l['text']):>5}  {l['preset']}")
+            print(f"{l['id']:22} {l['tier']:>3} {len(l['text']):>5}  {l['preset']:9} {l.get('voice', 'main')}")
         print(f"\nИтого символов: {total}")
         return 0
 

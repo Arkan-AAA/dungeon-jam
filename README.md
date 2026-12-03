@@ -5,7 +5,8 @@
 
 Тема: «Магия ИИ в фэнтези мире» + 10 секретных подтем (минимум 3 обязательны).
 
-- Команда: Arkan-AAA · Unity 6.3 LTS (6000.3.29f1) · URP 17.3 · сборка Windows x64
+- Команда: Arkan-AAA · Тимур · Smaulen17 · Hansolo557 · Nurken11
+- Unity 6.3 LTS (6000.3.29f1) · URP 17.3 · сборка Windows x64
 - Старт: 3 декабря, 13:00 · сдача: 5 декабря, 13:00 · защита: 6 декабря
 
 ## Документация
@@ -14,11 +15,11 @@
 |---|---|
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
-| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: правда о гибели Данияра, правила мира, 15 реплик и вступление, 6 записок, две концовки, слоты секретных слов |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ, Алиби Ахметов, пещера, 23 реплики, 6 документов, две концовки, три секретных слова |
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
-| [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 16 реплик, голос, пресеты, настройки на каждую фразу, постобработка |
+| [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 23 реплики, два голоса, пресеты, пролог, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |
-| [docs/AUDIO_MUSIC.md](docs/AUDIO_MUSIC.md) | **Музыка**: 8 треков из Google Flow, промпты, сборка петель, микс, лицензия |
+| [docs/AUDIO_MUSIC.md](docs/AUDIO_MUSIC.md) | **Музыка**: 8 треков из Google Flow, включая `mus_intro` для пролога |
 | [docs/PDF/AUDIO_MUSIC.pdf](docs/PDF/AUDIO_MUSIC.pdf) · [docs/DOCX/AUDIO_MUSIC.docx](docs/DOCX/AUDIO_MUSIC.docx) | Та же спецификация в PDF и Word |
 | [AGENTS.md](AGENTS.md) | Главный промт, иерархия и запреты для всех ИИ проекта |
 | [docs/MD/dungeon-game-jam-su-2026.md](docs/MD/dungeon-game-jam-su-2026.md) | Полный свод правил джема: сроки, требования, чек-лист сдачи, критерии оценки, расхождения между документами организаторов |
@@ -42,7 +43,7 @@
 | [docs/prompts/AI-1-CORE.md](docs/prompts/AI-1-CORE.md) | Промт AI-1 «Каркас» — ядро, игрок, враг |
 | [docs/prompts/AI-2-WORLD.md](docs/prompts/AI-2-WORLD.md) | Промт AI-2 «Мир» — зоны, свет, ассеты |
 | [docs/prompts/AI-3-VOICE.md](docs/prompts/AI-3-VOICE.md) | Промт AI-3 «Голос» — сюжет, реплики, звук |
-| [docs/prompts/AI-4-SHIP.md](docs/prompts/AI-4-SHIP.md) | Промт AI-4 «Сдача» — UI, сборка, упаковка |
+| [docs/prompts/AI-4-INTRO.md](docs/prompts/AI-4-INTRO.md) | Промт AI-4 «Интро» — пять кадров пролога, трейлер |
 | [docs/AI_ASSIGNMENTS.md](docs/AI_ASSIGNMENTS.md) | Распределение всех 44 задач между пятью ИИ |
 | [docs/AI_CONTRACT.md](docs/AI_CONTRACT.md) | Правила для ИИ-исполнителей: роли, форматы, конфликты, приёмка |
 | [docs/TECH.md](docs/TECH.md) | Замороженный API, события, сцены, шейдеры, ловушки |
@@ -55,7 +56,7 @@
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Баги и замечания QA |
 | [tools/validate_content.py](tools/validate_content.py) | Валидатор JSON-контента |
 | [tools/build_prompts.py](tools/build_prompts.py) | Сборка промтов ролей из общей основы, `--check` |
-| [tools/voice/tts.py](tools/voice/tts.py) | Озвучка 16 реплик, постобработка, `--check` |
+| [tools/voice/tts.py](tools/voice/tts.py) | Озвучка 23 реплик, два голоса, `--check` |
 | [tools/audio/check_music.py](tools/audio/check_music.py) | Проверка плана музыки |
 | [tools/check_ownership.py](tools/check_ownership.py) | Кому принадлежит изменённый файл |
 | [tools/ownership.json](tools/ownership.json) | Карта владения путями |
@@ -83,11 +84,11 @@
 │   │   │   ├── Gameplay/        игрок, взаимодействия, головоломка
 │   │   │   ├── Narrative/       голос, доверие, реакции
 │   │   │   ├── Enemy/           Слухач
-│   │   │   ├── UI/              субтитры, подсказки, финал
+│   │   │   ├── UI/              меню, пролог, субтитры, подсказки, финал
 │   │   │   ├── World/           префабы окружения по зонам
 │   │   │   ├── Art/             материалы, текстуры
 │   │   │   ├── Audio/           голос, музыка, SFX
-│   │   │   └── Scenes/          SC_Boot, SC_Zone1..3, SC_Ending
+│   │   │   └── Scenes/          SC_Boot, SC_Menu, SC_Intro, SC_Zone1..3, SC_Ending
 │   │   ├── StreamingAssets/
 │   │   │   └── content/         *.json: голос, записки, финалы, флаги
 │   │   ├── Editor/              BuildScript.cs — сборка билда
@@ -97,7 +98,8 @@
 │   └── ProjectSettings/
 ├── docs/
 │   ├── MD/                      источники: план, сюжет, правила джема, идеи, пайплайн
-│   ├── prompts/                 пять промтов: основа + четыре роли
+│   ├── ART/                     кадры пролога и промо от Тимура
+│   ├── prompts/                 пять промтов: основа + четыре роли (каркас, мир, голос, интро)
 │   ├── DOCX/                    производные копии в Word
 │   ├── PDF/                     производные копии в PDF
 │   ├── AI_CONTRACT.md           правила для ИИ-исполнителей
@@ -106,7 +108,7 @@
 │   ├── TASKS.md                 доска задач
 │   ├── DECISIONS.md             журнал решений (ADR)
 │   ├── GLOSSARY.md              единые имена
-│   ├── AUDIO_ELEVENLABS.md      озвучка: 16 реплик и настройки
+│   ├── AUDIO_ELEVENLABS.md      озвучка: 23 реплики и настройки
 │   ├── AUDIO_MUSIC.md           музыка: 8 треков из Flow
 │   ├── PRE_JAM.md               учёт заготовок до старта и лимит 50 %
 │   ├── PROPOSALS.md             предложения от ИИ

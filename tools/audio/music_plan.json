@@ -72,13 +72,13 @@
       "prompt": "A man walking away from a mine entrance in cold morning light. Sound: fragile warm ambient outro, soft analogue pad, slow heartbeat-like pulse, faint tape hiss, almost a lullaby without melody. No vocals, instrumental, grief and tenderness."
     },
     {
-      "id": "mus_office",
+      "id": "mus_intro",
       "length_ms": 45000,
-      "loop": true,
-      "lufs": -26,
+      "loop": false,
+      "lufs": -24,
       "priority": 8,
-      "use": "зона 2 «Контора» после включения света",
-      "prompt": "Abandoned mine office, one flickering fluorescent lamp over a desk. Sound: warm electrical hum, old wooden creaks, faint buzz, soft low pad. No melody, no drums, no vocals, melancholy."
+      "use": "пролог, карточки",
+      "prompt": "Slow cinematic shot of a mine at dusk in winter, one lamp at the entrance. Sound: sparse melancholic piano over a low string drone, distant wind, a single deep sub swell at the end, no vocals, instrumental, restrained grief, great production quality."
     }
   ]
 }

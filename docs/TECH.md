@@ -26,18 +26,18 @@
 ```
 game/Assets/
 ├── _Project/
-│   ├── Core/            GameState, GameEvents, ContentLoader, BootLoader
+│   ├── Core/            GameState, GameEvents, ContentLoader, BootLoader, SaveSystem
 │   ├── Gameplay/        игрок, взаимодействия, головоломка
 │   ├── Narrative/       VoiceDirector, TrustSystem, ArchiveReactor
 │   ├── Enemy/           ListenerAI, NoiseEmitter
-│   ├── UI/              субтитры, подсказки, финал
+│   ├── UI/              меню, пролог, субтитры, подсказки, финал
 │   ├── World/Z1 Z2 Z3/  префабы окружения
 │   ├── Art/             материалы, текстуры
 │   ├── Audio/           Voices, Ambience, SFX
 │   └── Scenes/
 ├── StreamingAssets/content/   JSON, имя папки менять нельзя
 ├── _ThirdParty/               импорт паков, руками не править
-└── Settings/                  URP-ассеты, только A
+└── Settings/                  URP-ассеты, только Архитектор
 ```
 
 Правило: всё, что мы написали, лежит в `_Project/` или `StreamingAssets/`. Всё, что
@@ -105,6 +105,7 @@ namespace DeepBelow.Gameplay
 | `notes.json` | 6 записок | AI-3 |
 | `endings.json` | 2 концовки | AI-3 |
 | `flags.json` | список допустимых флагов | AI-3 |
+| `intro.json` | карточки пролога: кадр, реплика, задержка | AI-3 |
 
 Схема реплики:
 
@@ -112,9 +113,9 @@ namespace DeepBelow.Gameplay
 {
   "id": "z2_voice_tier2_03",
   "tier": 2,
-  "text": "Малыш, не свети так — оно слышит.",
-  "clip": "z2_tier2_03.ogg",
-  "requires": ["read_journal"],
+  "text": "Тебя там не было. Так написали. Так было проще.",
+  "clip": "z2_voice_tier2_03.ogg",
+  "requires": ["read_protocol"],
   "once": true,
   "priority": 5
 }
@@ -143,18 +144,23 @@ namespace DeepBelow.Gameplay
 
 | Сцена | Владелец | Переход |
 |---|---|---|
-| `SC_Boot` | AI-1 | грузит JSON, `LoadScene("SC_Zone1_Mine")` |
+| `SC_Boot` | AI-1 | грузит JSON и сейв, `LoadScene("SC_Menu")` |
+| `SC_Menu` | AI-3 | «Продолжить» → зона из сейва; «Новая игра» → `SC_Intro`; «Пролог» → `SC_Intro` без игры |
+| `SC_Intro` | AI-3 | после карточек → `SC_Zone1_Mine`; `Esc` — пропустить |
 | `SC_Zone1_Mine` | AI-2 | в `SC_Zone2_Office` по триггеру |
 | `SC_Zone2_Office` | AI-2 | в `SC_Zone3_Choir` |
 | `SC_Zone3_Choir` | AI-2 | в `SC_Ending` по финальному выбору |
 | `SC_Ending` | AI-3 | в меню или выход |
+
+**Видео в игре нет.** Пролог — пять картинок на Canvas (`Image` + `Text` + `AudioSource`),
+без `VideoPlayer` и без MP4. Это снимает зависимость от кодека и чужого монтажа.
 
 Состояние между сценами — только `static GameState`. Никаких ссылок на объекты прошлой
 сцены.
 
 ---
 
-## 7. Настройки Unity (делает A один раз)
+## 7. Настройки Unity (делает Архитектор один раз)
 
 1. `Editor → Asset Serialization = Force Text`, `Version Control = Visible Meta Files`,
    `Line Endings = Unix`.
@@ -162,6 +168,49 @@ namespace DeepBelow.Gameplay
 3. `git config merge.unityyamlmerge.driver` с путём к `UnityYAMLMerge`.
 4. Quality: один уровень, тени только у фонарика и ближних ламп.
 5. Player: `1920×1080`, оконный режим по умолчанию, `Alt+Enter`, курсор захвачен.
+
+---
+
+## 7.1. Сохранение
+
+`SaveSystem` пишет `save.json` в `Application.persistentDataPath`:
+
+```json
+{
+  "version": 1,
+  "zone": "z2",
+  "checkpoint": "cp_office_desk",
+  "trust_tier": 2,
+  "flags": ["seen_intro", "read_journal", "power_on"],
+  "finished": false,
+  "saved_at": "2026-12-05T10:20:00+05:00"
+}
+```
+
+Правила:
+
+1. Автосохранение на чекпоинтах и при переходе между зонами, не по таймеру.
+2. «Продолжить» активно, если файл есть и `finished == false`.
+3. «Новая игра» при существующем сейве спрашивает подтверждение и перезаписывает.
+4. `seen_intro` хранится в сейве, а не в реестре: пролог показывается один раз на прохождение.
+5. Финал ставит `finished: true`; меню снова предлагает «Новую игру».
+
+## 7.2. Пролог
+
+`intro.json` — массив карточек:
+
+```json
+{
+  "pages": [
+    {"image": "intro_01", "line": "intro_narr_01", "subtitle": "…"},
+    {"image": "intro_01", "line": "intro_narr_02", "subtitle": "…"}
+  ]
+}
+```
+
+`IntroCardsUI`: ←/→ или клик по краям, точки прогресса, `Esc` — пропустить
+с подтверждением. Смена карточки — кроссфейд 0.35 с. Звук карточки гаснет за 0.25 с
+при досрочном листании.
 
 ---
 

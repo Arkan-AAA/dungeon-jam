@@ -5,8 +5,10 @@
 
 | Ассет | Автор / источник | Лицензия | Где используется | Ссылка на лицензию |
 |---|---|---|---|---|
-| `A_Voices` | ElevenLabs TTS | Free plan, требуется атрибуция elevenlabs.io | 16 реплик голоса Данияра, `_Project/Audio/Voices/` | скриншот тарифа — `docs/PROOF/` |
+| `A_Voices` | ElevenLabs TTS | Free plan, требуется атрибуция elevenlabs.io | 23 реплики голоса Архива и рассказчика, `_Project/Audio/Voices/` | скриншот тарифа — `docs/PROOF/` |
 | `A_Music` | Google Flow (Veo) | Google не претендует на владение, невидимый SynthID | 8 треков музыки и амбиента, `_Project/Audio/Music/` | `docs/AUDIO_MUSIC.md` §5 |
+| `A_Intro` | Тимур (иллюстрации), сборка AI-3 | собственная работа в джеме | 5 кадров пролога, `docs/ART/intro/` | запись в таблице «сделано в джеме» |
+| `A_Trailer` | Тимур (монтаж), Google Flow (музыка) | собственная работа + SynthID | трейлер `docs/trailer.mp4` | `docs/AUDIO_MUSIC.md` §5 |
 | | | | | |
 
 ## Сгенерировано ИИ
@@ -23,4 +25,7 @@
 
 | Ассет | Кто сделал | Время | Файл |
 |---|---|---|---|
-| | | | |
+| 5 кадров пролога | Тимур | 3–5 дек | `docs/ART/intro/` |
+| Трейлер | Тимур | 5 дек | `docs/trailer.mp4` |
+| Голос, 23 реплики | ElevenLabs, сборка Nurken11 | 4–5 дек | `_Project/Audio/Voices/` |
+| Музыка, 8 треков | Google Flow, сборка Nurken11 | 3–5 дек | `_Project/Audio/Music/` |

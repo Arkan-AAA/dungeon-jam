@@ -27,13 +27,14 @@ game/Assets/_Project/Scenes/SC_Boot.unity
 | Состояние | `Core/GameState.cs` | тир доверия, флаги, текущая зона |
 | События | `Core/GameEvents.cs` | единственный канал связи между системами |
 | Контент | `Core/ContentLoader.cs` | читает JSON из StreamingAssets |
-| Старт | `Core/BootLoader.cs` | загрузка контента, переход в зону 1 |
+| Старт | `Core/BootLoader.cs` | загрузка контента, переход в меню |
 | Игрок | `Gameplay/PlayerMotor.cs`, `PlayerLook.cs` | CharacterController, мышь |
 | Взаимодействие | `Gameplay/PlayerInteractor.cs`, `IInteractable.cs` | луч 3 м, клавиша E |
 | Фонарик | `Gameplay/Flashlight.cs` | F, клик как источник шума |
 | Головоломка | `Gameplay/PowerPuzzle.cs` | три предохранителя, питание |
 | Враг | `Enemy/ListenerAI.cs`, `Enemy/NoiseEmitter.cs` | NavMesh, слух, три состояния |
-| Чекпоинт | `Core/Checkpoint.cs` | возврат к началу зоны после поимки |
+| Чекпоинт | `Core/Checkpoint.cs` | возврат после поимки |
+| Сохранение | `Core/SaveSystem.cs` | `save.json`, «Продолжить», чекпоинты |
 
 ---
 
@@ -122,11 +123,12 @@ namespace DeepBelow.Gameplay
 | TASK-011 | `ContentLoader`, `BootLoader` | 1 |
 | TASK-012 | `PlayerMotor`, `PlayerLook`, `PlayerInteractor`, `Flashlight` | 1 |
 | TASK-013 | `IInteractable` + дверь, записка, щиток | 1 |
-| TASK-021 | Обвал, закрывающий путь назад | 2 |
+| TASK-018 | `SaveSystem`: `save.json`, загрузка из меню | 1 |
+| TASK-021 | Пробуждение в пещере, обвал | 2 |
 | TASK-031 | `PowerPuzzle`: предохранители, питание, гермозатвор | 3 |
 | TASK-040 | `NoiseEmitter` | 4 |
 | TASK-041 | `ListenerAI`: NavMesh, слух, три состояния | 4 |
-| TASK-044 | Чекпоинт и возврат после поимки | 4 |
+| TASK-044 | Чекпоинт после поимки, интеграция с `SaveSystem` | 4 |
 
 Порядок не случайный: сначала инфраструктура (001–011), потом игрок (012–013),
 потом механики в зонах (021, 031), последним враг (040–044). Враг — самая рискованная
@@ -148,7 +150,7 @@ namespace DeepBelow.Gameplay
 
 - Не пишешь тексты, реплики и записки — это AI-3.
 - Не расставляешь свет, туман и префабы зон — это AI-2.
-- Не делаешь интерфейс и сборку — это AI-4.
+- Не делаешь интерфейс — это AI-3. Не собираешь билд — это Архитектор.
 - Не правишь JSON в `StreamingAssets` — это AI-3.
 - Не переименовываешь префабы, которые уже стоят в сценах, — ссылки по GUID сломаются.
 

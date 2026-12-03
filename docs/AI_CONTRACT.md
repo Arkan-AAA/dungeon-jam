@@ -38,12 +38,13 @@
 
 Промт каждой роли — в `docs/prompts/`. Ниже — краткая карта; подробности в самом промте.
 
-| Роль | Пишет | Не пишет |
-|---|---|---|
-| **AI-1 «Каркас»** | `game/Assets/_Project/Core/**`, `Gameplay/**`, `Enemy/**`, `Scenes/SC_Boot.unity` | тексты, свет, `World/**`, `UI/**` |
-| **AI-2 «Мир»** | `game/Assets/_Project/World/**`, `Art/**`, `Scenes/SC_Zone*.unity` | `.cs`, `StreamingAssets`, `UI/**` |
-| **AI-3 «Голос»** | `game/Assets/_Project/Narrative/**`, `Audio/**`, `StreamingAssets/content/**`, `Scenes/SC_Ending.unity` | `.cs` геймплея, зоны, `UI/**` |
-| **AI-4 «Сдача»** | `game/Assets/_Project/UI/**`, `tools/**`, `docs/BACKLOG.md`, `docs/PROOF/`, сборка | геймплей, зоны, тексты, план |
+| Место | Человек | Пишет | Не пишет |
+|---|---|---|---|
+| **ARCH** | Arkan-AAA | план, API, задачи, `ProjectSettings/`, `Packages/`, `Assets/Settings/`, сборка, itch, PROOF | геймплей, зоны, тексты |
+| **AI-1 «Каркас»** | Smaulen17 | `Core/**`, `Gameplay/**`, `Enemy/**`, `SC_Boot` | тексты, свет, `World/**`, `UI/**` |
+| **AI-2 «Мир»** | Hansolo557 | `World/**`, `Art/**`, `Scenes/SC_Zone*.unity` | `.cs`, `StreamingAssets`, `UI/**` |
+| **AI-3 «Голос»** | Nurken11 | `Narrative/**`, `UI/**`, `Audio/**`, `StreamingAssets/content/**`, `SC_Menu`, `SC_Intro`, `SC_Ending` | `.cs` геймплея, зоны, план |
+| **AI-4 «Интро»** | Тимур | `docs/ART/**`, кадры и трейлер | Unity, `.cs`, JSON, сюжет |
 
 Общее, что не принадлежит никому: `ProjectSettings/`, `Packages/`, `Assets/Settings/`,
 `Assets/_ThirdParty/`. Это зона Архитектора. Остальные — только читают.
@@ -181,8 +182,8 @@ View, не в Scene.
 **AI-3 «Голос».** Тексты только в JSON. Каждая реплика короче 120 символов. Новый флаг — без
 записи в `GLOSSARY.md` не существует. Голосовые файлы называет строго по id реплики.
 
-**AI-4 «Сдача».** Не правит игру. Баг пишет форматом «шаг → ожидание → реальность».
-Билд собирает только через **Jam → Build Windows** или команду из `README.md`.
+**AI-4 «Интро».** Не заходит в Unity и не пишет код. Отдаёт PNG и MP4, на кадрах
+нет текста. Всё, что попадает в игру, принимает Архитектор и вставляет AI-3.
 
 ---
 

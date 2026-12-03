@@ -10,20 +10,24 @@
 
 ## Пять мест в проекте
 
-| Место | Кто | Промт | Зона |
-|---|---|---|---|
-| **ARCH** | Архитектор — ведущий агент | [`docs/prompts/00-BASE.md`](docs/prompts/00-BASE.md) | план, API, задачи, приёмка, интеграция |
-| **AI-1** | «Каркас» — техлид | [`docs/prompts/AI-1-CORE.md`](docs/prompts/AI-1-CORE.md) | `Core`, `Gameplay`, `Enemy`, `SC_Boot` |
-| **AI-2** | «Мир» — зоны и свет | [`docs/prompts/AI-2-WORLD.md`](docs/prompts/AI-2-WORLD.md) | `World`, `Art`, `SC_Zone*` |
-| **AI-3** | «Голос» — сюжет и звук | [`docs/prompts/AI-3-VOICE.md`](docs/prompts/AI-3-VOICE.md) | `Narrative`, `Audio`, `StreamingAssets/content` |
-| **AI-4** | «Сдача» — UI и упаковка | [`docs/prompts/AI-4-SHIP.md`](docs/prompts/AI-4-SHIP.md) | `UI`, `tools`, `docs/PROOF`, сборка |
+| Место | Человек | ИИ | Промт | Зона |
+|---|---|---|---|---|
+| **1** | Arkan-AAA | Архитектор | [`docs/prompts/00-BASE.md`](docs/prompts/00-BASE.md) + этот файл | план, API, задачи, приёмка, мержи, сборка, itch, PROOF, питч |
+| **2** | Тимур | AI-4 «Интро» | [`docs/prompts/AI-4-INTRO.md`](docs/prompts/AI-4-INTRO.md) | пять кадров пролога, трейлер, промо |
+| **3** | Smaulen17 | AI-1 «Каркас» | [`docs/prompts/AI-1-CORE.md`](docs/prompts/AI-1-CORE.md) | `Core`, `Gameplay`, `Enemy`, сохранение |
+| **4** | Hansolo557 | AI-2 «Мир» | [`docs/prompts/AI-2-WORLD.md`](docs/prompts/AI-2-WORLD.md) | `World`, `Art`, сцены, свет, инкубатор |
+| **5** | Nurken11 | AI-3 «Голос» | [`docs/prompts/AI-3-VOICE.md`](docs/prompts/AI-3-VOICE.md) | `Narrative`, `UI`, JSON, озвучка, музыка, пролог |
 
-Владелец — **Arkan-AAA** (github.com/Arkan-AAA). Он не исполнитель: утверждает,
-запрещает, репетирует питч. Слово последнее.
+Владелец — **Arkan-AAA** (github.com/Arkan-AAA). Он утверждает, запрещает, репетирует
+питч. Слово последнее. Технические споры решает Архитектор.
 
 Кто какую карточку делает — [`docs/AI_ASSIGNMENTS.md`](docs/AI_ASSIGNMENTS.md).
 
----
+### Что важно знать о проекте в двух строках
+
+3D-хоррор от первого лица. Шахта, в которой очень развитый алгоритм (**АРХИВ**)
+десять лет записывал смену и теперь говорит голосом погибшего брата **Алиби Ахметова**.
+Игра начинается прологом-карточками, затем герой приходит в себя в пещере.
 
 ## Как выдать промт исполнителю
 
@@ -73,12 +77,12 @@ python3 tools/build_prompts.py --check  # проверить, что не раз
 |---|---|---|
 | 1 | `AGENTS.md` | этот файл, места в команде и запреты |
 | 2 | `docs/prompts/<своя роль>.md` | полный контракт твоей роли |
+| 2.1 | `docs/MD/STORY.md` | АРХИВ, Алиби, реплики, записки, финалы |
 | 3 | `docs/GLOSSARY.md` | как называются вещи |
 | 4 | `docs/DECISIONS.md` | что уже решено и почему |
 | 5 | `docs/AI_ASSIGNMENTS.md` | чья карточка |
 | 6 | `docs/TECH.md` | API, события, структура |
-| 7 | `docs/MD/STORY.md` | сюжет, реплики, записки, финалы |
-| 8 | `docs/MD/DEEP_BELOW_PLAN.md` | игра целиком: этапы, резка, сдача |
+| 7 | `docs/MD/DEEP_BELOW_PLAN.md` | игра целиком: этапы, резка, сдача |
 
 ---
 
@@ -100,6 +104,7 @@ python3 tools/build_prompts.py --check  # проверить, что не раз
 - Сюжет: [`docs/MD/STORY.md`](docs/MD/STORY.md)
 - Озвучка: [`docs/AUDIO_ELEVENLABS.md`](docs/AUDIO_ELEVENLABS.md) · [`tools/voice/tts.py`](tools/voice/tts.py)
 - Музыка: [`docs/AUDIO_MUSIC.md`](docs/AUDIO_MUSIC.md) · [`tools/audio/music_plan.json`](tools/audio/music_plan.json)
+- Распределение: [`docs/AI_ASSIGNMENTS.md`](docs/AI_ASSIGNMENTS.md)
 - План игры: [`docs/MD/DEEP_BELOW_PLAN.md`](docs/MD/DEEP_BELOW_PLAN.md)
 - Контракт: [`docs/AI_CONTRACT.md`](docs/AI_CONTRACT.md)
 - Технические соглашения: [`docs/TECH.md`](docs/TECH.md)

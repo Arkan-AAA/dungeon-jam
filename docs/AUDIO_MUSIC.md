@@ -40,7 +40,7 @@
 | 5 | `mus_pursuit` | 20 с | да | Слухач активен | −24 |
 | 6 | `mus_ending_a` | 30 с | нет | концовка А | −24 |
 | 7 | `mus_ending_b` | 35 с | нет | концовка Б | −22 |
-| 8 | `mus_office` | 45 с | да | контора после света | −26 |
+| 8 | `mus_intro` | 45 с | нет | пролог, карточки | −24 |
 
 Если время горит, обязательный минимум — **1, 2, 3, 4**: трейлер, титул, Хор, Штольня.
 Остальное — слои, без них игра играется.
@@ -60,7 +60,7 @@
 | `mus_pursuit` | `Blind creature moving through darkness, only breath and stone visible. Sound: low pulsing sub, irregular metallic ticking, rising dissonant string cluster. No melody, no vocals, claustrophobic, quiet but relentless.` |
 | `mus_ending_a` | `Empty mine shaft at dawn, everything silent, one lamp still burning. Sound: sparse ambient outro, single low drone fading away, distant water drop, empty room reverb. No melody, no vocals, resignation.` |
 | `mus_ending_b` | `A man walking away from a mine entrance in cold morning light. Sound: fragile warm ambient outro, soft analogue pad, slow heartbeat-like pulse, faint tape hiss, almost a lullaby without melody. No vocals, instrumental, grief and tenderness.` |
-| `mus_office` | `Abandoned mine office, one flickering fluorescent lamp over a desk. Sound: warm electrical hum, old wooden creaks, faint buzz, soft low pad. No melody, no drums, no vocals, melancholy.` |
+| `mus_intro` | `Slow cinematic shot of a mine at dusk in winter, one lamp at the entrance. Sound: sparse melancholic piano over a low string drone, distant wind, a single deep sub swell at the end, no vocals, instrumental, restrained grief.` |
 
 Запрещённые слова в промпте: `epic`, `orchestral`, `trailer hit`, `drops`, `beat`,
 `drums`, `female vocal`, `choir singing words`. Всё это даёт кино, а не шахту.
@@ -122,6 +122,7 @@ ffmpeg -i render.wav -filter_complex "\
 | Голос | −18 LUFS | всегда главный, на 6 дБ выше амбиента |
 | Музыка (амбиент) | −26 LUFS | фон, не событие |
 | Музыка (трейлер) | −18 LUFS | единственное место, где музыка громкая |
+| Музыка (пролог) | −24 LUFS | приседает на 6 дБ под рассказчиком |
 | SFX | −20 LUFS | шаги, двери, кристалл |
 | Тишина | — | 8 секунд молчания в конторе — часть партитуры |
 

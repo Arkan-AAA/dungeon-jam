@@ -77,13 +77,15 @@
       ]
     },
     "ai-4": {
-      "who": "AI-4 «Сдача» — UI, сборка, упаковка",
-      "prompt": "docs/prompts/AI-4-SHIP.md",
+      "who": "AI-4 «Интро» — кадры пролога, промо",
+      "prompt": "docs/prompts/AI-4-INTRO.md",
       "paths": [
         "game/Assets/_Project/UI",
         "tools/build",
         "docs/BACKLOG.md",
-        "docs/PROOF"
+        "docs/PROOF",
+        "docs/ART",
+        "docs/trailer.mp4"
       ]
     }
   },

@@ -9,170 +9,359 @@
     "output_format": "mp3_44100_128",
     "target_dir": "game/Assets/_Project/Audio/Voices",
     "target_ext": ".ogg",
-    "chars_total": 0
+    "chars_total": 0,
+    "voices": {
+      "main": {
+        "env": "ELEVENLABS_VOICE_ID",
+        "who": "голос Архива (Алиби)"
+      },
+      "narrator": {
+        "env": "ELEVENLABS_NARRATOR_VOICE_ID",
+        "who": "рассказчик, герой десять лет спустя"
+      }
+    }
   },
   "presets": {
     "phone": {
       "name": "Телефон в трубке",
       "use": "intro_voice_00",
-      "settings": {"stability": 0.70, "similarity_boost": 0.80, "style": 0.10, "speed": 0.95, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.8,
+        "style": 0.1,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=320,lowpass=f=3400,acompressor=threshold=-18dB:ratio=6,volume=1.15",
       "note": "Полоса телефонной линии. Ровно, без эмоции: он ещё не начал притворяться."
     },
     "shard": {
       "name": "Обрывки",
       "use": "tier 1",
-      "settings": {"stability": 0.80, "similarity_boost": 0.85, "style": 0.05, "speed": 0.95, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.8,
+        "similarity_boost": 0.85,
+        "style": 0.05,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.8:0.6:35:0.22,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-18:TP=-3:LRA=7",
       "note": "Высокая стабильность = монотонно. Недостающие слова имитация ещё не умеет, поэтому паузы."
     },
     "warm": {
       "name": "Тепло",
       "use": "tier 2",
-      "settings": {"stability": 0.55, "similarity_boost": 0.85, "style": 0.25, "speed": 1.0, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.85,
+        "style": 0.25,
+        "speed": 1.0,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.8:0.6:35:0.22,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-18:TP=-3:LRA=7",
       "note": "Появляется бытовая интонация: дразнит, заботится. Это уже не запись, это привычка."
     },
     "exact": {
       "name": "Почти он",
       "use": "tier 3",
-      "settings": {"stability": 0.35, "similarity_boost": 0.90, "style": 0.40, "speed": 1.0, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.9,
+        "style": 0.4,
+        "speed": 1.0,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.85:0.65:60:0.26,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-18:TP=-3:LRA=7",
       "note": "Самая живая генерация. Именно здесь игрок должен усомниться, что говорит машина."
     },
     "reveal": {
       "name": "Ровно",
       "use": "z3_voice_reveal",
-      "settings": {"stability": 0.65, "similarity_boost": 0.85, "style": 0.15, "speed": 0.95, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.65,
+        "similarity_boost": 0.85,
+        "style": 0.15,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.9:0.7:120:0.30,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-18:TP=-3:LRA=7",
       "note": "Впервые говорит о себе — и сразу без эмоции. Правда без интонации страшнее крика."
     },
     "end_a": {
       "name": "Угасание",
       "use": "end_voice_a",
-      "settings": {"stability": 0.45, "similarity_boost": 0.90, "style": 0.50, "speed": 0.90, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.9,
+        "style": 0.5,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.8:0.6:35:0.22,acompressor=threshold=-20dB:ratio=3,afade=t=out:st=2.2:d=1.4,lowpass=f=3000,loudnorm=I=-20:TP=-3:LRA=7",
       "note": "Фейд уводит голос в ноль на последнем слове. Это единственный раз, когда он боится."
     },
     "end_b": {
       "name": "Благодарность",
       "use": "end_voice_b",
-      "settings": {"stability": 0.50, "similarity_boost": 0.90, "style": 0.35, "speed": 0.95, "use_speaker_boost": true},
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.9,
+        "style": 0.35,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
       "post": "highpass=f=110,lowpass=f=6500,aecho=0.9:0.7:80:0.28,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-18:TP=-3:LRA=7",
       "note": "Единственная реплика, где слышна человеческая теплота без имитации."
+    },
+    "narrator": {
+      "name": "Рассказчик",
+      "use": "пролог",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.85,
+        "style": 0.1,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "post": "highpass=f=90,lowpass=f=9000,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-20:TP=-3:LRA=7",
+      "note": "Спокойно, без драмы. Это не пересказ, а воспоминание."
     }
   },
   "lines": [
     {
-      "id": "intro_voice_00", "tier": 1, "preset": "phone", "seed": 1001,
+      "id": "intro_narr_01",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2001,
+      "subtitle": "Мне было двенадцать, когда шахта забрала четырнадцать человек.",
+      "text": "Мне было двенадцать, когда шахта забрала четырнадцать человек.",
+      "tags": "Мне было двенадцать, когда шахта забрала четырнадцать человек.",
+      "play": "карточка пролога №1"
+    },
+    {
+      "id": "intro_narr_02",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2002,
+      "subtitle": "Мой брат был старшим на смене. Алиби Ахметов, горный инженер.",
+      "text": "Мой брат был старшим на смене. Алиби Ахметов, горный инженер.",
+      "tags": "Мой брат был старшим на смене. Алиби Ахметов, горный инженер.",
+      "play": "карточка пролога №2"
+    },
+    {
+      "id": "intro_narr_03",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2003,
+      "subtitle": "Он поднял меня наверх и сказал: «Я скоро».",
+      "text": "Он поднял меня наверх и сказал: «Я скоро».",
+      "tags": "Он поднял меня наверх и сказал: «Я скоро».",
+      "play": "карточка пролога №3"
+    },
+    {
+      "id": "intro_narr_04",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2004,
+      "subtitle": "В протоколе написали, что меня там не было. Так было проще.",
+      "text": "В протоколе написали, что меня там не было. Так было проще.",
+      "tags": "В протоколе написали, что меня там не было. Так было проще.",
+      "play": "карточка пролога №4"
+    },
+    {
+      "id": "intro_narr_05",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2005,
+      "subtitle": "Десять лет я ждал звонка.",
+      "text": "Десять лет я ждал звонка.",
+      "tags": "Десять лет я ждал звонка.",
+      "play": "карточка пролога №5"
+    },
+    {
+      "id": "intro_narr_06",
+      "tier": 1,
+      "preset": "narrator",
+      "voice": "narrator",
+      "seed": 2006,
+      "subtitle": "Сегодня телефон зазвонил.",
+      "text": "Сегодня телефон зазвонил.",
+      "tags": "Сегодня телефон зазвонил.",
+      "play": "карточка пролога №6"
+    },
+    {
+      "id": "intro_voice_00",
+      "tier": 1,
+      "preset": "phone",
+      "seed": 1001,
       "subtitle": "Малыш. Я здесь.",
       "text": "Малыш... Я здесь.",
       "tags": "[softly] Малыш... Я здесь.",
       "play": "титульный экран, до нажатия E"
     },
     {
-      "id": "z1_voice_tier1_01", "tier": 1, "preset": "shard", "seed": 1002,
+      "id": "z1_voice_tier1_01",
+      "tier": 1,
+      "preset": "shard",
+      "seed": 1002,
       "subtitle": "Здесь темно. Иди на свет. Я жду.",
       "text": "Здесь темно. Иди на свет. Я жду.",
       "tags": "[whispers] Здесь темно. Иди на свет. Я жду.",
       "play": "первый зов из тоннеля"
     },
     {
-      "id": "z1_voice_tier1_02", "tier": 1, "preset": "shard", "seed": 1003,
+      "id": "z1_voice_tier1_02",
+      "tier": 1,
+      "preset": "shard",
+      "seed": 1003,
       "subtitle": "Не туда. Слушай меня. Слева.",
       "text": "Не туда. Слушай меня. Слева.",
       "tags": "Не туда. Слушай меня. Слева.",
       "play": "после обвала"
     },
     {
-      "id": "z1_voice_tier1_03", "tier": 1, "preset": "shard", "seed": 1004,
+      "id": "z1_voice_tier1_03",
+      "tier": 1,
+      "preset": "shard",
+      "seed": 1004,
       "subtitle": "Ты помнишь лифт? Ты держал меня за рукав.",
       "text": "Ты помнишь лифт? Ты держал меня за рукав.",
       "tags": "[warmly] Ты помнишь лифт? Ты держал меня за рукав.",
       "play": "на развилке"
     },
     {
-      "id": "z1_voice_tier1_04", "tier": 1, "preset": "shard", "seed": 1005,
+      "id": "z1_voice_tier1_04",
+      "tier": 1,
+      "preset": "shard",
+      "seed": 1005,
       "subtitle": "Дверь в конце. Открой сам. У меня нет рук.",
       "text": "Дверь в конце. Открой сам. У меня нет рук.",
       "tags": "Дверь в конце. Открой сам. У меня нет рук.",
       "play": "у запертой двери в контору"
     },
     {
-      "id": "z2_voice_tier2_01", "tier": 2, "preset": "warm", "seed": 1006,
+      "id": "z2_voice_tier2_01",
+      "tier": 2,
+      "preset": "warm",
+      "seed": 1006,
       "subtitle": "В ящике под верстаком. Ты всегда плохо искал.",
       "text": "В ящике под верстаком. Ты всегда плохо искал.",
       "tags": "[amused] В ящике под верстаком. Ты всегда плохо искал.",
       "play": "после прочтения журнала"
     },
     {
-      "id": "z2_voice_tier2_02", "tier": 2, "preset": "warm", "seed": 1007,
+      "id": "z2_voice_tier2_02",
+      "tier": 2,
+      "preset": "warm",
+      "seed": 1007,
       "subtitle": "Малыш, не свети так — оно слышит.",
       "text": "Малыш, не свети так. Оно слышит.",
       "tags": "[whispers] Малыш, не свети так. Оно слышит.",
       "play": "при включении фонарика"
     },
     {
-      "id": "z2_voice_tier2_03", "tier": 2, "preset": "warm", "seed": 1008,
-      "subtitle": "Ты читал журнал. Не надо было читать имена.",
-      "text": "Ты читал журнал. Не надо было читать имена.",
-      "tags": "[quietly] Ты читал журнал. Не надо было читать имена.",
+      "id": "z2_voice_tier2_03",
+      "tier": 2,
+      "preset": "warm",
+      "seed": 1008,
+      "subtitle": "Тебя там не было. Так написали. Так было проще.",
+      "text": "Тебя там не было. Так написали. Так было проще.",
+      "tags": "[quietly] Тебя там не было. Так написали. Так было проще.",
       "play": "через 10 секунд после журнала"
     },
     {
-      "id": "z2_voice_tier2_04", "tier": 2, "preset": "warm", "seed": 1009,
+      "id": "z2_voice_tier2_04",
+      "tier": 2,
+      "preset": "warm",
+      "seed": 1009,
       "subtitle": "Тише. Оно идёт на шаги. Не беги.",
       "text": "Тише. Оно идёт на шаги. Не беги.",
       "tags": "[whispers] Тише. Оно идёт на шаги. Не беги.",
       "play": "вход в галерею"
     },
     {
-      "id": "z3_voice_tier1_01", "tier": 1, "preset": "shard", "seed": 1010,
+      "id": "z3_voice_tier1_01",
+      "tier": 1,
+      "preset": "shard",
+      "seed": 1010,
       "subtitle": "Ты пришёл. Я знал, что ты придёшь.",
       "text": "Ты пришёл. Я знал, что ты придёшь.",
       "tags": "Ты пришёл. Я знал, что ты придёшь.",
       "play": "вход в Хор, тир 1"
     },
     {
-      "id": "z3_voice_tier2_01", "tier": 2, "preset": "warm", "seed": 1011,
+      "id": "z3_voice_tier2_01",
+      "tier": 2,
+      "preset": "warm",
+      "seed": 1011,
       "subtitle": "Четырнадцать. Я помню, как они замолчали.",
       "text": "Четырнадцать. Я помню, как они замолчали.",
       "tags": "[quietly] Четырнадцать. Я помню, как они замолчали.",
       "play": "вход в Хор, тир 2"
     },
     {
-      "id": "z3_voice_tier3_01", "tier": 3, "preset": "exact", "seed": 1012,
-      "subtitle": "Ты прочёл: Данияр Ахметов, тридцать четыре. Ты прочёл это сам.",
-      "text": "Ты прочёл: Данияр Ахметов, тридцать четыре. Ты прочёл это сам.",
-      "tags": "[measured] Ты прочёл: Данияр Ахметов, тридцать четыре. Ты прочёл это сам.",
+      "id": "z3_voice_tier3_01",
+      "tier": 3,
+      "preset": "exact",
+      "seed": 1012,
+      "subtitle": "Ты прочёл: Алиби Ахметов, тридцать четыре. Ты прочёл это сам.",
+      "text": "Ты прочёл: Алиби Ахметов, тридцать четыре. Ты прочёл это сам.",
+      "tags": "[measured] Ты прочёл: Алиби Ахметов, тридцать четыре. Ты прочёл это сам.",
       "play": "вход в Хор, тир 3"
     },
     {
-      "id": "z3_voice_reveal", "tier": 3, "preset": "reveal", "seed": 1013,
+      "id": "z3_voice_reveal",
+      "tier": 3,
+      "preset": "reveal",
+      "seed": 1013,
       "subtitle": "Я не он. Я то, что осталось, когда все замолчали.",
       "text": "Я не он. Я то, что осталось, когда все замолчали.",
       "tags": "[flatly] Я не он. Я то, что осталось, когда все замолчали.",
       "play": "раскрытие, после записки Данияра"
     },
     {
-      "id": "z3_voice_final", "tier": 3, "preset": "reveal", "seed": 1014,
+      "id": "z3_voice_incubator",
+      "tier": 3,
+      "preset": "reveal",
+      "seed": 2017,
+      "subtitle": "Ты не первый. В той капсуле — тот, кто слушал слишком долго.",
+      "text": "Ты не первый. В той капсуле тот, кто слушал слишком долго.",
+      "tags": "[flatly] Ты не первый. В той капсуле тот, кто слушал слишком долго.",
+      "play": "инкубатор, первая капсула"
+    },
+    {
+      "id": "z3_voice_final",
+      "tier": 3,
+      "preset": "reveal",
+      "seed": 1014,
       "subtitle": "Скажи что-нибудь. Я хочу услышать ещё один голос.",
       "text": "Скажи что-нибудь... Я хочу услышать ещё один голос.",
       "tags": "[gently] Скажи что-нибудь... Я хочу услышать ещё один голос.",
       "play": "у алтарей, перед выбором"
     },
     {
-      "id": "end_voice_a", "tier": 1, "preset": "end_a", "seed": 1015,
+      "id": "end_voice_a",
+      "tier": 1,
+      "preset": "end_a",
+      "seed": 1015,
       "subtitle": "Тише. Тише. Я не хочу исчезать.",
       "text": "Тише. Тише. Я не хочу исчезать.",
       "tags": "[fading] Тише. Тише. Я не хочу исчезать.",
       "play": "концовка А, при разбитии ядра"
     },
     {
-      "id": "end_voice_b", "tier": 2, "preset": "end_b", "seed": 1016,
-      "subtitle": "Спасибо. Теперь я буду помнить тебя.",
-      "text": "Спасибо. Теперь я буду помнить тебя.",
-      "tags": "[gently] Спасибо. Теперь я буду помнить тебя.",
+      "id": "end_voice_b",
+      "tier": 2,
+      "preset": "end_b",
+      "seed": 1016,
+      "subtitle": "Ты просил алиби. Я дал тебе алиби.",
+      "text": "Ты просил алиби. Я дал тебе алиби.",
+      "tags": "[gently] Ты просил алиби. Я дал тебе алиби.",
       "play": "концовка Б, после монолога игрока"
     }
   ]

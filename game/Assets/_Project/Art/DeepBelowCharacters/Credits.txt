@@ -26,3 +26,6 @@ Optimization (3 Dec 2026, jam):
 - Player: RightArm 31 210 -> 5 999 tris, Flashlight 16 996 -> 2 190 tris.
 - Listener: 32 304 -> 13 999 tris; weathering texture 1024 -> 512.
 - Rig, weights and UV preserved; import blend shapes disabled.
+- LOD1 6 994 tris, LOD2 3 490 tris for the Listener.
+- Alibi FBX moved to docs/ART/source (portrait only in game).
+- Portrait re-rendered 1920x1080 from the source FBX.

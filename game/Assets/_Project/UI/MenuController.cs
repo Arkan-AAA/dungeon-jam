@@ -7,16 +7,26 @@ using UnityEngine.UI;
 
 namespace DeepBelow.UI
 {
-    /// <summary>Главное меню: плавное появление, затемнение при старте игры.</summary>
+    /// <summary>Главное меню: плавное появление, старт игры, настройки, выход.</summary>
     public class MenuController : MonoBehaviour
     {
         [SerializeField] private CanvasGroup group;
-        [SerializeField] private float fadeTime = 0.6f;
+        [SerializeField] private float fadeTime = 0.7f;
         [SerializeField] private string firstScene = "SC_Intro";
         [SerializeField] private string fallbackScene = "SC_Zone1_Mine";
+        [SerializeField] private GameObject settingsPanel;
+        [SerializeField] private Slider volumeSlider;
+
+        private bool busy;
 
         private void Start()
         {
+            if (volumeSlider != null)
+            {
+                volumeSlider.SetValueWithoutNotify(AudioListener.volume);
+                volumeSlider.onValueChanged.AddListener(SetVolume);
+            }
+            if (settingsPanel != null) settingsPanel.SetActive(false);
             if (group != null)
             {
                 group.alpha = 0f;
@@ -27,12 +37,31 @@ namespace DeepBelow.UI
         private void Update()
         {
             var kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame) Quit();
+            if (kb == null) return;
+            if (kb.escapeKey.wasPressedThisFrame && settingsPanel != null && settingsPanel.activeSelf)
+                CloseSettings();
         }
 
         public void NewGame()
         {
+            if (busy) return;
+            busy = true;
             StartCoroutine(StartGame());
+        }
+
+        public void OpenSettings()
+        {
+            if (settingsPanel != null) settingsPanel.SetActive(true);
+        }
+
+        public void CloseSettings()
+        {
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+        }
+
+        public void SetVolume(float value)
+        {
+            AudioListener.volume = value;
         }
 
         public void Quit()

@@ -37,3 +37,17 @@
 | Трейлер | Тимур | 5 дек | `docs/trailer.mp4` |
 | Голос, 23 реплики | ElevenLabs, сборка Nurken11 | 4–5 дек | `_Project/Audio/Voices/` |
 | Музыка, 8 треков | Google Flow, сборка Nurken11 | 3–5 дек | `_Project/Audio/Music/` |
+
+## Процедурные ассеты Архитектора (3 дек)
+
+Сгенерированы кодом в ходе джема, сторонних лицензий нет.
+
+| Ассет | Инструмент | Файл |
+|---|---|---|
+| Штрек: камень, крепи, рельсы, вагонетка, провода, валуны | Blender Python (`make_mine3.py`), 11k tris | `_Project/World/Z1/PF_Cave_Tunnel.fbx` |
+| Путь штрека для коллизий | тот же скрипт | `_Project/World/Z1/mine_path.json` |
+| Текстуры камня (albedo+normal) | numpy/PIL, бесшовный fBm | `_Project/Art/T_Rock_Cave_*.png` |
+| Текстуры дерева и ржавого металла | numpy/PIL | `_Project/Art/T_Wood_Beam_*.png`, `T_Metal_Rust_Albedo.png` |
+| Виньетка и градиент меню | numpy/PIL | `_Project/Art/UI/menu_vignette.png`, `menu_gradient.png` |
+| Фон главного меню | концепт-кадр команды (референс) | `_Project/Art/UI/menu_bg.jpg` ← `docs/REFERENCE/ref_01_tunnel_v5.jpg` |
+| Профиль пост-обработки | Unity Volume (ACES, виньетка, зерно) | `_Project/Art/PP_Mine.asset` |

@@ -1,4 +1,5 @@
 using System.Linq;
+using DeepBelow.Core;
 using DeepBelow.Gameplay;
 using DeepBelow.UI;
 using UnityEditor;
@@ -6,6 +7,8 @@ using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -85,6 +88,76 @@ namespace Jam.EditorTools
             return button;
         }
 
+        private static Sprite LoadSprite(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer != null && importer.textureType != TextureImporterType.Sprite)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.maxTextureSize = 2048;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        private static Image FullImage(Transform parent, string name, Sprite sprite, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.sprite = sprite;
+            img.color = color;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        private static Button MenuButton(Transform parent, string label, Vector2 pos,
+            UnityEngine.Events.UnityAction action)
+        {
+            var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(440, 58);
+            rt.anchoredPosition = pos;
+
+            var image = go.GetComponent<Image>();
+            image.color = Color.white;
+
+            var text = MakeText(go.transform, "Label", label, 25, Vector2.zero,
+                new Vector2(440, 58), new Color(0.88f, 0.85f, 0.80f));
+            text.raycastTarget = false;
+
+            var accent = new GameObject("Accent", typeof(RectTransform), typeof(Image));
+            accent.transform.SetParent(go.transform, false);
+            var art = accent.GetComponent<RectTransform>();
+            art.anchorMin = new Vector2(0f, 0.5f);
+            art.anchorMax = new Vector2(0f, 0.5f);
+            art.pivot = new Vector2(0f, 0.5f);
+            art.anchoredPosition = new Vector2(14f, 0f);
+            art.sizeDelta = new Vector2(3f, 22f);
+            accent.GetComponent<Image>().color = new Color(0.85f, 0.62f, 0.34f, 0.9f);
+            accent.GetComponent<Image>().raycastTarget = false;
+
+            var button = go.GetComponent<Button>();
+            button.targetGraphic = image;
+            var colors = button.colors;
+            colors.normalColor = new Color(1f, 1f, 1f, 0.05f);
+            colors.highlightedColor = new Color(1f, 0.87f, 0.66f, 0.18f);
+            colors.pressedColor = new Color(1f, 0.87f, 0.66f, 0.30f);
+            colors.selectedColor = colors.highlightedColor;
+            colors.disabledColor = new Color(1f, 1f, 1f, 0.02f);
+            colors.fadeDuration = 0.12f;
+            button.colors = colors;
+            if (action != null) UnityEventTools.AddPersistentListener(button.onClick, action);
+            return button;
+        }
+
         public static void BuildMenu()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -92,7 +165,7 @@ namespace Jam.EditorTools
             var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             var cam = camGo.GetComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.03f, 0.025f, 0.035f);
+            cam.backgroundColor = Color.black;
             camGo.tag = "MainCamera";
 
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler),
@@ -107,52 +180,81 @@ namespace Jam.EditorTools
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             var eventSystem = Object.FindFirstObjectByType<EventSystem>();
 
-            // Фон — первый кадр пролога, притемнённый.
-            var bg = new GameObject("Background", typeof(RectTransform), typeof(Image));
-            bg.transform.SetParent(canvasGo.transform, false);
-            var bgRt = bg.GetComponent<RectTransform>();
-            bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one;
-            bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
-            var bgImg = bg.GetComponent<Image>();
-            bgImg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Intro/intro_01.png");
-            bgImg.color = new Color(0.30f, 0.30f, 0.34f);
+            FullImage(canvasGo.transform, "Background",
+                LoadSprite("Assets/_Project/Art/UI/menu_bg.jpg"), new Color(0.66f, 0.66f, 0.70f));
+            FullImage(canvasGo.transform, "Dim", null, new Color(0f, 0f, 0f, 0.35f));
+            FullImage(canvasGo.transform, "Vignette",
+                LoadSprite("Assets/_Project/Art/UI/menu_vignette.png"), Color.white);
 
-            var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
-            dim.transform.SetParent(canvasGo.transform, false);
-            var dimRt = dim.GetComponent<RectTransform>();
-            dimRt.anchorMin = Vector2.zero; dimRt.anchorMax = Vector2.one;
-            dimRt.offsetMin = Vector2.zero; dimRt.offsetMax = Vector2.zero;
-            var dimImg = dim.GetComponent<Image>();
-            dimImg.color = new Color(0f, 0f, 0f, 0.55f);
-            dimImg.sprite = null;
+            var gradient = FullImage(canvasGo.transform, "BottomGradient",
+                LoadSprite("Assets/_Project/Art/UI/menu_gradient.png"), Color.white);
+            var grt = gradient.GetComponent<RectTransform>();
+            grt.anchorMin = new Vector2(0f, 0f);
+            grt.anchorMax = new Vector2(1f, 0.62f);
+            grt.offsetMin = Vector2.zero;
+            grt.offsetMax = Vector2.zero;
 
-            var title = MakeText(canvasGo.transform, "Title", "ПОЮЩИЙ ПЛАСТ", 92, new Vector2(0, 320),
-                new Vector2(1400, 120), new Color(0.94f, 0.87f, 0.73f));
-            var ts = title.gameObject.AddComponent<Shadow>();
-            ts.effectColor = new Color(0f, 0f, 0f, 0.8f);
-            ts.effectDistance = new Vector2(3, -3);
+            var title = MakeText(canvasGo.transform, "Title", "D E E P   B E L O W", 86,
+                new Vector2(0, 300), new Vector2(1700, 130), new Color(0.93f, 0.89f, 0.82f));
+            var shadow = title.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            shadow.effectDistance = new Vector2(2f, -2f);
 
-            MakeText(canvasGo.transform, "Subtitle", "DEEP BELOW", 26, new Vector2(0, 238),
-                new Vector2(800, 40), new Color(0.62f, 0.56f, 0.50f));
+            var line = new GameObject("Rule", typeof(RectTransform), typeof(Image));
+            line.transform.SetParent(canvasGo.transform, false);
+            var lrt = line.GetComponent<RectTransform>();
+            lrt.sizeDelta = new Vector2(360, 2);
+            lrt.anchoredPosition = new Vector2(0, 232);
+            line.GetComponent<Image>().color = new Color(0.82f, 0.60f, 0.33f, 0.75f);
+
+            MakeText(canvasGo.transform, "Subtitle", "DUNGEON GAME JAM SU 2026", 19,
+                new Vector2(0, 196), new Vector2(900, 32), new Color(0.58f, 0.55f, 0.50f));
 
             var menu = canvasGo.AddComponent<MenuController>();
 
-            var start = MakeButton(canvasGo.transform, "Начать игру", new Vector2(0, 40));
-            var settings = MakeButton(canvasGo.transform, "Настройки", new Vector2(0, -40));
-            var quit = MakeButton(canvasGo.transform, "Выход", new Vector2(0, -120));
-            settings.interactable = false;
+            var start = MenuButton(canvasGo.transform, "START GAME", new Vector2(0, 60), menu.NewGame);
+            MenuButton(canvasGo.transform, "SETTINGS", new Vector2(0, -12), menu.OpenSettings);
+            MenuButton(canvasGo.transform, "QUIT", new Vector2(0, -84), menu.Quit);
 
-            UnityEventTools.AddPersistentListener(start.onClick, menu.NewGame);
-            UnityEventTools.AddPersistentListener(quit.onClick, menu.Quit);
+            // --- панель настроек ---
+            var panel = new GameObject("SettingsPanel", typeof(RectTransform), typeof(Image));
+            panel.transform.SetParent(canvasGo.transform, false);
+            var prt = panel.GetComponent<RectTransform>();
+            prt.sizeDelta = new Vector2(720, 380);
+            prt.anchoredPosition = Vector2.zero;
+            panel.GetComponent<Image>().color = new Color(0.02f, 0.02f, 0.025f, 0.95f);
+
+            MakeText(panel.transform, "SettingsTitle", "SETTINGS", 34, new Vector2(0, 130),
+                new Vector2(600, 60), new Color(0.92f, 0.88f, 0.82f));
+            MakeText(panel.transform, "VolumeLabel", "MASTER VOLUME", 20, new Vector2(0, 60),
+                new Vector2(600, 32), new Color(0.62f, 0.60f, 0.56f));
+
+            var sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            sliderGo.name = "VolumeSlider";
+            sliderGo.transform.SetParent(panel.transform, false);
+            var srt = sliderGo.GetComponent<RectTransform>();
+            srt.sizeDelta = new Vector2(460, 22);
+            srt.anchoredPosition = new Vector2(0, 10);
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 1f;
+            foreach (var img in sliderGo.GetComponentsInChildren<Image>())
+                if (img.name == "Fill") img.color = new Color(0.85f, 0.62f, 0.34f);
+
+            MenuButton(panel.transform, "BACK", new Vector2(0, -120), menu.CloseSettings);
 
             var so = new SerializedObject(menu);
             so.FindProperty("group").objectReferenceValue = canvasGo.GetComponent<CanvasGroup>();
+            so.FindProperty("settingsPanel").objectReferenceValue = panel;
+            so.FindProperty("volumeSlider").objectReferenceValue = slider;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             if (eventSystem != null) eventSystem.firstSelectedGameObject = start.gameObject;
 
-            MakeText(canvasGo.transform, "Footer", "WASD — идти · мышь — смотреть · F — фонарь · E — действие",
-                20, new Vector2(0, -440), new Vector2(1400, 40), new Color(0.45f, 0.43f, 0.40f));
+            MakeText(canvasGo.transform, "Footer",
+                "WASD  MOVE      MOUSE  LOOK      F  FLASHLIGHT      E  INTERACT",
+                18, new Vector2(0, -470), new Vector2(1600, 32), new Color(0.42f, 0.40f, 0.38f));
 
             EditorSceneManager.SaveScene(scene, $"{Scenes}/SC_Menu.unity");
         }
@@ -262,11 +364,12 @@ namespace Jam.EditorTools
         public static void FixZone1()
         {
             var scene = EditorSceneManager.OpenScene($"{Scenes}/SC_Zone1_Mine.unity", OpenSceneMode.Single);
+            CleanupGenerated();
 
             var player = GameObject.Find("Player");
             if (player == null) { Debug.LogError("[DemoSetup] нет Player"); return; }
 
-            player.transform.position = new Vector3(0f, 0.1f, 0f);
+            player.transform.position = new Vector3(0f, 0.1f, -6.5f);
             player.transform.rotation = Quaternion.identity;
 
             var cc = player.GetComponent<CharacterController>();
@@ -287,15 +390,16 @@ namespace Jam.EditorTools
             SetRef(player.GetComponent<PlayerLook>(), "cameraRoot", camRoot);
             SetRef(player.GetComponent<PlayerInteractor>(), "rayOrigin", camera);
             var flashlight = player.GetComponent<Flashlight>();
-            var lamp = camera != null ? camera.Find("Flashlight")?.GetComponent<Light>() : null;
+            var lamp = camRoot != null ? camRoot.Find("Flashlight")?.GetComponent<Light>() : null;
             SetRef(flashlight, "lamp", lamp);
             if (lamp != null)
             {
                 lamp.type = LightType.Spot;
-                lamp.range = 18f;
-                lamp.spotAngle = 50f;
-                lamp.intensity = 3.5f;
+                lamp.range = 30f;
+                lamp.spotAngle = 66f;
+                lamp.intensity = 13f;
                 lamp.color = new Color(1f, 0.82f, 0.62f);
+                lamp.innerSpotAngle = 34f;
                 lamp.enabled = true;
             }
             SetBool(flashlight, "startOn", true);
@@ -305,7 +409,8 @@ namespace Jam.EditorTools
 
             AddOverlay(player);
             AddFadeOverlay();
-            FixDoorAndEnd();
+            SetupCaveLayout();
+            AddPostProcessing();
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -319,32 +424,41 @@ namespace Jam.EditorTools
             };
         }
 
+        private static readonly string[] GeneratedRoots =
+        {
+            "CaveRock", "CaveWood", "CaveMetal", "CaveTunnel", "CaveProps", "CaveBeams",
+            "EndWall", "DemoEndTrigger", "Fade", "UI", "Prompt", "Subtitle",
+            "MineLamp", "Global Volume", "CaveCollision"
+        };
+
+        private static void CleanupGenerated()
+        {
+            foreach (var go in SceneManager.GetActiveScene().GetRootGameObjects())
+                if (GeneratedRoots.Contains(go.name)) Object.DestroyImmediate(go);
+        }
+
         private static void SetupCaveLayout()
         {
-            string[] hidePrefixes =
-            {
-                "Cave_Floor","Cave_Ceiling","Cave_Wall",
-                "Corr_A_Floor","Corr_A_Ceiling","Corr_A_Wall",
-                "Corr_B_Floor","Corr_B_Ceiling","Corr_B_Wall","Corr_Wall"
-            };
+            string[] hidePrefixes = { "Cave_", "Corr_" };
             foreach (var o in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
                 if (hidePrefixes.Any(p => o.name.StartsWith(p))) o.SetActive(false);
 
-            AddCaveTunnel();
+            AddCaveMeshes();
+            AddCaveCollision();
 
-            MoveByName("Door_Z1", new Vector3(6f, 0f, 24f), Quaternion.identity);
-            MoveByName("Note_Z1", new Vector3(-1.4f, 1.2f, 6f), Quaternion.Euler(0, 90, 0));
-            MoveByName("CollapseZone", new Vector3(0f, 1f, 9f), Quaternion.identity);
-            MoveByName("Rubble_Z1", new Vector3(0f, 0.5f, 9f), Quaternion.identity);
-            MoveByName("PointLight_Cave", new Vector3(0f, 2.8f, 2f), Quaternion.identity);
-            MoveByName("PointLight_Corridor", new Vector3(-6f, 2.8f, 16f), Quaternion.identity);
+            MoveByName("Door_Z1", new Vector3(10.55f, 0f, 30f), Quaternion.identity);
+            MoveByName("Note_Z1", new Vector3(-2.95f, 1.4f, -1f), Quaternion.Euler(0, -90, 0));
+            MoveByName("CollapseZone", new Vector3(0f, 1.2f, 2.5f), Quaternion.identity);
+            MoveByName("Rubble_Z1", new Vector3(0f, 1.2f, 0.6f), Quaternion.identity);
+            MoveByName("PointLight_Cave", new Vector3(0f, 3.1f, -1.5f), Quaternion.identity);
+            MoveByName("PointLight_Corridor", new Vector3(-8f, 2.3f, 14f), Quaternion.identity);
 
             Vector3[] lamps =
             {
-                new Vector3(0f, 2.5f, 2f), new Vector3(0f, 2.5f, 8f),
-                new Vector3(-5f, 2.5f, 12f), new Vector3(-10f, 2.5f, 16f),
-                new Vector3(-10f, 2.5f, 22f), new Vector3(2f, 2.5f, 24f),
-                new Vector3(5f, 2.5f, 24f)
+                new Vector3(-3.5f, 2.3f, 7f),
+                new Vector3(-10f, 2.3f, 21f),
+                new Vector3(-4f, 2.3f, 29f),
+                new Vector3(7.5f, 2.3f, 30f)
             };
             int k = 0;
             foreach (var pos in lamps)
@@ -353,45 +467,244 @@ namespace Jam.EditorTools
                 lg.transform.position = pos;
                 var light = lg.GetComponent<Light>();
                 light.type = LightType.Point;
-                light.intensity = 1.4f;
-                light.range = 10f;
-                light.color = new Color(1f, 0.82f, 0.62f);
+                light.intensity = 0.85f;
+                light.range = 6.5f;
+                light.color = new Color(1f, 0.74f, 0.48f);
                 if (light.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>() == null)
                     light.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
             }
 
-            var end = new GameObject("EndWall", typeof(BoxCollider));
-            end.transform.position = new Vector3(7.2f, 1.3f, 24f);
-            end.GetComponent<BoxCollider>().size = new Vector3(0.4f, 3f, 3f);
+            var lampPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/World/Z1/PF_MineLamp_Point.prefab");
+            if (lampPrefab != null)
+            {
+                Vector3[] lampSpots = { new Vector3(0f, 2.7f, 0f), new Vector3(-9.7f, 2.2f, 21f), new Vector3(9.2f, 2.2f, 30f) };
+                foreach (var spot in lampSpots)
+                {
+                    var instance = (GameObject)PrefabUtility.InstantiatePrefab(lampPrefab);
+                    instance.name = "MineLamp";
+                    instance.transform.position = spot;
+                }
+            }
+
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.19f, 0.185f, 0.20f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Exponential;
+            RenderSettings.fogDensity = 0.028f;
+            RenderSettings.fogColor = new Color(0.012f, 0.011f, 0.014f);
 
             var trigger = new GameObject("DemoEndTrigger", typeof(BoxCollider), typeof(DemoEndTrigger));
-            trigger.transform.position = new Vector3(9f, 1f, 24f);
+            trigger.transform.position = new Vector3(11.45f, 1f, 30f);
             var bc = trigger.GetComponent<BoxCollider>();
-            bc.size = new Vector3(2f, 2f, 3f);
+            bc.size = new Vector3(1.6f, 2.2f, 2.4f);
             bc.isTrigger = true;
+        }
+
+        private static void AddPostProcessing()
+        {
+            const string path = "Assets/_Project/Art/PP_Mine.asset";
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (profile == null)
+            {
+                profile = ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(profile, path);
+            }
+
+            var tone = GetOrAdd<Tonemapping>(profile);
+            tone.active = true;
+            tone.mode.Override(TonemappingMode.ACES);
+
+            var ca = GetOrAdd<ColorAdjustments>(profile);
+            ca.active = true;
+            ca.postExposure.Override(-0.45f);
+            ca.contrast.Override(22f);
+            ca.saturation.Override(-16f);
+            ca.colorFilter.Override(new Color(1f, 0.95f, 0.88f));
+
+            var vig = GetOrAdd<Vignette>(profile);
+            vig.active = true;
+            vig.intensity.Override(0.42f);
+            vig.smoothness.Override(0.35f);
+
+            var grain = GetOrAdd<FilmGrain>(profile);
+            grain.active = true;
+            grain.type.Override(FilmGrainLookup.Medium1);
+            grain.intensity.Override(0.28f);
+
+            var bloom = GetOrAdd<Bloom>(profile);
+            bloom.active = true;
+            bloom.threshold.Override(0.9f);
+            bloom.intensity.Override(0.4f);
+            bloom.scatter.Override(0.6f);
+
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+
+            var camera = Object.FindFirstObjectByType<Camera>();
+            if (camera != null)
+            {
+                var data = camera.GetUniversalAdditionalCameraData();
+                data.renderPostProcessing = true;
+                EditorUtility.SetDirty(data);
+            }
+
+            var volumeGo = new GameObject("Global Volume", typeof(Volume));
+            var volume = volumeGo.GetComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 1f;
+            volume.sharedProfile = profile;
+        }
+
+        private static T GetOrAdd<T>(VolumeProfile profile) where T : VolumeComponent
+        {
+            if (!profile.TryGet<T>(out var component))
+                component = profile.Add<T>(true);
+            return component;
         }
 
         private static void MoveByName(string name, Vector3 position, Quaternion rotation)
         {
             var go = GameObject.Find(name);
+            if (go == null)
+            {
+                var found = Resources.FindObjectsOfTypeAll<Transform>()
+                    .FirstOrDefault(t => t.name == name && t.gameObject.scene == SceneManager.GetActiveScene());
+                if (found != null) go = found.gameObject;
+            }
             if (go == null) { Debug.LogWarning($"[DemoSetup] нет {name}"); return; }
             go.transform.position = position;
             go.transform.rotation = rotation;
         }
 
-        private static void AddCaveTunnel()
+        private static void AddCaveMeshes()
         {
             const string fbx = "Assets/_Project/World/Z1/PF_Cave_Tunnel.fbx";
             AssetDatabase.ImportAsset(fbx, ImportAssetOptions.ForceUpdate);
             var meshes = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Mesh>().ToArray();
-            var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/M_Stone_Dark.mat");
-            if (meshes.Length == 0) { Debug.LogError("[DemoSetup] нет меша пещеры"); return; }
+            if (meshes.Length == 0) { Debug.LogError("[DemoSetup] нет мешей шахты"); return; }
 
-            var go = new GameObject("CaveTunnel", typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
-            go.GetComponent<MeshFilter>().sharedMesh = meshes[0];
-            if (mat != null) go.GetComponent<MeshRenderer>().sharedMaterial = mat;
-            go.GetComponent<MeshCollider>().sharedMesh = meshes[0];
+            var rockMat = MakeMaterial("Assets/_Project/Art/M_Rock_Cave.mat",
+                "Assets/_Project/Art/T_Rock_Cave_Albedo.png",
+                "Assets/_Project/Art/T_Rock_Cave_Normal.png", 0.3f);
+            var woodMat = MakeMaterial("Assets/_Project/Art/M_Wood_Beam.mat",
+                "Assets/_Project/Art/T_Wood_Beam_Albedo.png",
+                "Assets/_Project/Art/T_Wood_Beam_Normal.png", 0.22f);
+            var metalMat = MakeMaterial("Assets/_Project/Art/M_Metal_Rust.mat",
+                "Assets/_Project/Art/T_Metal_Rust_Albedo.png", null, 0.42f);
+
+            if (rockMat != null) rockMat.SetColor("_BaseColor", new Color(0.82f, 0.82f, 0.84f));
+            if (woodMat != null) woodMat.SetColor("_BaseColor", new Color(0.55f, 0.52f, 0.47f));
+            SpawnMesh("CaveRock", FindMesh(meshes, "CaveRock"), rockMat, true);
+            SpawnMesh("CaveWood", FindMesh(meshes, "CaveWood"), woodMat, true);
+            SpawnMesh("CaveMetal", FindMesh(meshes, "CaveMetal"), metalMat, true);
+        }
+
+        [System.Serializable] private class PathSample { public float d, x, z, angle, r, h; }
+        [System.Serializable] private class PathData { public PathSample[] samples; }
+
+        private static void AddCaveCollision()
+        {
+            const string path = "Assets/_Project/World/Z1/mine_path.json";
+            var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+            if (asset == null) { Debug.LogWarning("[DemoSetup] нет mine_path.json"); return; }
+            var data = JsonUtility.FromJson<PathData>(asset.text);
+            if (data?.samples == null || data.samples.Length == 0) return;
+
+            var root = new GameObject("CaveCollision");
+            foreach (var sm in data.samples)
+            {
+                var rot = Quaternion.Euler(0f, sm.angle, 0f);
+                CollisionBox(root.transform, new Vector3(sm.x, -0.25f, sm.z), rot,
+                    new Vector3(2.4f, 0.5f, sm.r * 2f + 1.2f));
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var pos = new Vector3(sm.x, 1.5f, sm.z) + rot * new Vector3(0f, 0f, side * (sm.r + 0.45f));
+                    CollisionBox(root.transform, pos, rot, new Vector3(2.4f, 3.4f, 0.6f));
+                }
+            }
+
+            var first = data.samples[0];
+            var last = data.samples[data.samples.Length - 1];
+            var rf = Quaternion.Euler(0f, first.angle, 0f);
+            var rl = Quaternion.Euler(0f, last.angle, 0f);
+            CollisionBox(root.transform, new Vector3(first.x, 1.5f, first.z) + rf * new Vector3(-0.8f, 0f, 0f),
+                rf, new Vector3(0.6f, 4f, first.r * 2f));
+            CollisionBox(root.transform, new Vector3(last.x, 1.5f, last.z) + rl * new Vector3(0.8f, 0f, 0f),
+                rl, new Vector3(0.6f, 4f, last.r * 2f));
+        }
+
+        private static void CollisionBox(Transform parent, Vector3 pos, Quaternion rot, Vector3 size)
+        {
+            var go = new GameObject("Box", typeof(BoxCollider));
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            go.transform.rotation = rot;
+            go.GetComponent<BoxCollider>().size = size;
+        }
+
+        private static Mesh FindMesh(Mesh[] meshes, string name)
+        {
+            var mesh = meshes.FirstOrDefault(m => m.name.Replace("_", "").IndexOf(name, System.StringComparison.OrdinalIgnoreCase) >= 0);
+            if (mesh == null) Debug.LogWarning($"[DemoSetup] нет меша {name}");
+            return mesh;
+        }
+
+        private static void SpawnMesh(string name, Mesh mesh, Material material, bool collider)
+        {
+            if (mesh == null) return;
+            var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            go.GetComponent<MeshFilter>().sharedMesh = mesh;
+            go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            if (collider) go.AddComponent<MeshCollider>().sharedMesh = mesh;
             go.transform.position = Vector3.zero;
+            Debug.Log($"[DemoSetup] {name}: verts {mesh.vertexCount}, bounds {mesh.bounds.size}");
+        }
+
+        private static Material MakeMaterial(string matPath, string albedoPath, string normalPath, float smoothness)
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            else mat.shader = shader;
+
+            SetupTexture(albedoPath, false);
+            var albedo = AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath);
+            if (albedo != null) mat.SetTexture("_BaseMap", albedo);
+
+            if (!string.IsNullOrEmpty(normalPath))
+            {
+                SetupTexture(normalPath, true);
+                var normal = AssetDatabase.LoadAssetAtPath<Texture2D>(normalPath);
+                if (normal != null)
+                {
+                    mat.SetTexture("_BumpMap", normal);
+                    mat.EnableKeyword("_NORMALMAP");
+                    mat.SetFloat("_BumpScale", 1f);
+                }
+            }
+
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Smoothness", smoothness);
+            mat.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        private static void SetupTexture(string path, bool normal)
+        {
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return;
+            bool dirty = false;
+            var wantType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            if (ti.textureType != wantType) { ti.textureType = wantType; dirty = true; }
+            if (!normal && !ti.sRGBTexture) { ti.sRGBTexture = true; dirty = true; }
+            if (ti.wrapMode != TextureWrapMode.Repeat) { ti.wrapMode = TextureWrapMode.Repeat; dirty = true; }
+            if (ti.maxTextureSize < 1024) { ti.maxTextureSize = 1024; dirty = true; }
+            if (dirty) ti.SaveAndReimport();
         }
 
         private static void FixDoorAndEnd()

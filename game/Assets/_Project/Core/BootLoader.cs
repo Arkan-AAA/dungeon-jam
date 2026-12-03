@@ -14,6 +14,7 @@ namespace DeepBelow.Core
         {
             ContentLoader.LoadAll();
 
+
             // SC_Menu делает AI-3 (TASK-015); пока её нет в Build Settings, остаёмся в SC_Boot без падения.
             if (!Application.CanStreamedLevelBeLoaded(menuScene))
             {

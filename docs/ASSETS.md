@@ -19,7 +19,12 @@
 
 | Ассет | Инструмент | Промпт / параметры | Файл |
 |---|---|---|---|
-| | | | |
+| A_Intro_01 | ChatGPT | `PROMPTS_INTRO.md`, кадр 1 | `docs/ART/intro/intro_01.png` |
+| A_Intro_02 | ChatGPT | `PROMPTS_INTRO.md`, кадр 2 | `docs/ART/intro/intro_02.png` |
+| A_Intro_03 | ChatGPT | `PROMPTS_INTRO.md`, кадр 3 | `docs/ART/intro/intro_03.png` |
+| A_Intro_04 | ChatGPT | `PROMPTS_INTRO.md`, кадр 4 | `docs/ART/intro/intro_04.png` |
+| A_Intro_05 | ChatGPT | `PROMPTS_INTRO.md`, кадр 5 | `docs/ART/intro/intro_05.png` |
+| A_Cover | ChatGPT | `PROMPTS_INTRO.md`, обложка | `docs/ART/cover_630x500.png` |
 
 ## Сделано в течение 48 часов
 
@@ -28,6 +33,7 @@
 | Ассет | Кто сделал | Время | Файл |
 |---|---|---|---|
 | 5 кадров пролога | Тимур | 3–5 дек | `docs/ART/intro/` |
+| Обложка itch.io | Тимур | 3–5 дек | `docs/ART/cover_630x500.png` |
 | Трейлер | Тимур | 5 дек | `docs/trailer.mp4` |
 | Голос, 23 реплики | ElevenLabs, сборка Nurken11 | 4–5 дек | `_Project/Audio/Voices/` |
 | Музыка, 8 треков | Google Flow, сборка Nurken11 | 3–5 дек | `_Project/Audio/Music/` |

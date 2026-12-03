@@ -19,6 +19,12 @@ namespace DeepBelow.Gameplay
 
         public float NoiseLevel => Time.time < impulseUntil ? clickNoise : 0f;
 
+        /// <summary>Включить или выключить без шума — для подбора и катсцен.</summary>
+        public void SetOn(bool on)
+        {
+            if (lamp != null) lamp.enabled = on;
+        }
+
         private void Awake()
         {
             if (lamp != null) lamp.enabled = startOn;

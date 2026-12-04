@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace DeepBelow.Narrative
+{
+    /// <summary>Пара id → текст для подсказок интерфейса (ui.json).</summary>
+    [Serializable]
+    public class UiTextEntry
+    {
+        public string id;
+        public string text;
+    }
+
+    [Serializable]
+    public class UiTextList
+    {
+        public UiTextEntry[] items;
+    }
+
+    [Serializable]
+    public class EndingTierText
+    {
+        public int tier;
+        public string text;
+    }
+
+    [Serializable]
+    public class EndingEntry
+    {
+        public string id;
+        public string text;
+        public EndingTierText[] tiers;
+    }
+
+    [Serializable]
+    public class EndingEntryList
+    {
+        public EndingEntry[] lines;
+    }
+
+    /// <summary>
+    /// ВРЕМЕННО (до REQ-001/002/004/009): локальное чтение JSON из StreamingAssets,
+    /// чтобы VoiceDirector/PromptUI/EndingUI работали без расширения ContentLoader.
+    /// Когда ContentLoader научится отдавать эти данные — отключить autoLoad и звать Load().
+    /// </summary>
+    public static class LocalContent
+    {
+        private const string Folder = "content";
+
+        public static List<VoiceLine> LoadVoice()
+        {
+            var result = new List<VoiceLine>();
+            foreach (string file in new[] { "voice_z1.json", "voice_z2.json", "voice_z3.json" })
+            {
+                var data = ReadJson<VoiceLineList>(file, "lines");
+                if (data?.lines == null) continue;
+                foreach (VoiceLine line in data.lines)
+                {
+                    if (line != null && !string.IsNullOrEmpty(line.id)) result.Add(line);
+                }
+            }
+            return result;
+        }
+
+        public static Dictionary<string, string> LoadUi()
+        {
+            var result = new Dictionary<string, string>();
+            var data = ReadJson<UiTextList>("ui.json", "items");
+            if (data?.items == null) return result;
+            foreach (UiTextEntry entry in data.items)
+            {
+                if (entry != null && !string.IsNullOrEmpty(entry.id)) result[entry.id] = entry.text;
+            }
+            return result;
+        }
+
+        public static Dictionary<string, EndingEntry> LoadEndings()
+        {
+            var result = new Dictionary<string, EndingEntry>();
+            var data = ReadJson<EndingEntryList>("endings.json", "lines");
+            if (data?.lines == null) return result;
+            foreach (EndingEntry entry in data.lines)
+            {
+                if (entry != null && !string.IsNullOrEmpty(entry.id)) result[entry.id] = entry;
+            }
+            return result;
+        }
+
+        private static T ReadJson<T>(string fileName, string arrayField) where T : class
+        {
+            string path = Path.Combine(Application.streamingAssetsPath, Folder, fileName);
+            if (!File.Exists(path)) return null;
+            try
+            {
+                string json = File.ReadAllText(path).TrimStart();
+                // JsonUtility не читает массив верхнего уровня — оборачиваем в поле.
+                if (json.StartsWith("[")) json = "{\"" + arrayField + "\":" + json + "}";
+                return JsonUtility.FromJson<T>(json);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[LocalContent] {fileName}: {e.Message}");
+                return null;
+            }
+        }
+    }
+}

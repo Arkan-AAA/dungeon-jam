@@ -1,0 +1,38 @@
+[
+  {
+    "id": "z1_voice_tier1_01",
+    "tier": 1,
+    "text": "Здесь темно. Иди на свет. Я жду.",
+    "clip": "z1_voice_tier1_01.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z1_voice_tier1_02",
+    "tier": 1,
+    "text": "Не туда. Слушай меня. Слева.",
+    "clip": "z1_voice_tier1_02.ogg",
+    "requires": ["heard_first_call"],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z1_voice_tier1_03",
+    "tier": 1,
+    "text": "Ты помнишь лифт? Ты держал меня за рукав.",
+    "clip": "z1_voice_tier1_03.ogg",
+    "requires": ["heard_first_call"],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z1_voice_tier1_04",
+    "tier": 1,
+    "text": "Дверь в конце. Открой сам. У меня нет рук.",
+    "clip": "z1_voice_tier1_04.ogg",
+    "requires": ["heard_first_call"],
+    "once": true,
+    "priority": 5
+  }
+]

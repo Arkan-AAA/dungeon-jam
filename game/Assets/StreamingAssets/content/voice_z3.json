@@ -1,0 +1,56 @@
+[
+  {
+    "id": "z3_voice_tier1_01",
+    "tier": 1,
+    "text": "Ты пришёл. Я знал, что ты придёшь.",
+    "clip": "z3_voice_tier1_01.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z3_voice_tier2_01",
+    "tier": 2,
+    "text": "Четырнадцать. Я помню, как они замолчали.",
+    "clip": "z3_voice_tier2_01.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z3_voice_tier3_01",
+    "tier": 3,
+    "text": "Ты прочёл: Алиби Ахметов, тридцать четыре. Ты прочёл это сам.",
+    "clip": "z3_voice_tier3_01.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z3_voice_reveal",
+    "tier": 3,
+    "text": "Я не он. Я то, что осталось, когда все замолчали.",
+    "clip": "z3_voice_reveal.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 7
+  },
+  {
+    "id": "z3_voice_incubator",
+    "tier": 3,
+    "text": "Ты не первый. В той капсуле — тот, кто слушал слишком долго.",
+    "clip": "z3_voice_incubator.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 6
+  },
+  {
+    "id": "z3_voice_final",
+    "tier": 3,
+    "text": "Скажи что-нибудь. Я хочу услышать ещё один голос.",
+    "clip": "z3_voice_final.ogg",
+    "requires": [],
+    "once": true,
+    "priority": 8
+  }
+]

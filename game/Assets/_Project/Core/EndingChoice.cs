@@ -24,7 +24,12 @@ namespace DeepBelow.Core
         [SerializeField] private UnityEvent onHoldStarted;
         [SerializeField] private UnityEvent onHoldCanceled;
 
+        [Tooltip("Свет алтаря/капсулы, который разгорается при удержании. Пусто — ищется в детях.")]
+        [SerializeField] private Light[] holdLights;
+        [SerializeField] private float holdLightBoost = 3f;
+
         private InputAction interact;
+        private float[] baseIntensity;
         private PlayerInteractor holder;
         private float held;
 
@@ -36,6 +41,9 @@ namespace DeepBelow.Core
         {
             interact = interactAction != null ? interactAction.action : InputSystem.actions?.FindAction("Player/Interact");
             if (manager == null) Debug.LogError("[EndingChoice] не назначен EndingManager", this);
+            if (holdLights == null || holdLights.Length == 0) holdLights = GetComponentsInChildren<Light>(true);
+            baseIntensity = new float[holdLights.Length];
+            for (int i = 0; i < holdLights.Length; i++) baseIntensity[i] = holdLights[i] != null ? holdLights[i].intensity : 0f;
         }
 
         public void Interact(GameObject actor)
@@ -45,7 +53,7 @@ namespace DeepBelow.Core
             if (holder == null) return;
             held = 0f;
             onHoldStarted?.Invoke();
-            onHoldProgress?.Invoke(0f);
+            Progress(0f);
         }
 
         private void Update()
@@ -58,18 +66,29 @@ namespace DeepBelow.Core
             {
                 holder = null;
                 held = 0f;
-                onHoldProgress?.Invoke(0f);
+                Progress(0f);
                 onHoldCanceled?.Invoke();
                 return;
             }
 
             held += Time.deltaTime;
-            onHoldProgress?.Invoke(Mathf.Clamp01(held / holdSeconds));
+            Progress(Mathf.Clamp01(held / holdSeconds));
             if (held >= holdSeconds)
             {
                 holder = null;
+                DeepBelow.UI.HoldRingUI.Show(1f);
                 manager.Choose(endingId);
             }
+        }
+
+        /// <summary>Видимое удержание: кольцо у прицела (HoldRingUI) и разгорающийся свет у точки выбора.</summary>
+        private void Progress(float p)
+        {
+            onHoldProgress?.Invoke(p);
+            if (p < 1f) DeepBelow.UI.HoldRingUI.Show(p);
+            if (holdLights == null) return;
+            for (int i = 0; i < holdLights.Length; i++)
+                if (holdLights[i] != null) holdLights[i].intensity = baseIntensity[i] * (1f + p * p * holdLightBoost);
         }
     }
 }

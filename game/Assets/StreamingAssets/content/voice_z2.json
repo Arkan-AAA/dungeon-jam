@@ -1,0 +1,38 @@
+[
+  {
+    "id": "z2_voice_tier2_01",
+    "tier": 2,
+    "text": "В ящике под верстаком. Ты всегда плохо искал.",
+    "clip": "z2_voice_tier2_01.ogg",
+    "requires": ["read_journal"],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z2_voice_tier2_02",
+    "tier": 2,
+    "text": "Малыш, не свети так. Оно слышит.",
+    "clip": "z2_voice_tier2_02.ogg",
+    "requires": ["picked_flashlight"],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z2_voice_tier2_03",
+    "tier": 2,
+    "text": "Тебя там не было. Так написали. Так было проще.",
+    "clip": "z2_voice_tier2_03.ogg",
+    "requires": ["read_protocol"],
+    "once": true,
+    "priority": 5
+  },
+  {
+    "id": "z2_voice_tier2_04",
+    "tier": 2,
+    "text": "Тише. Оно идёт на шаги. Не беги.",
+    "clip": "z2_voice_tier2_04.ogg",
+    "requires": ["power_on"],
+    "once": true,
+    "priority": 5
+  }
+]

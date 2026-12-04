@@ -18,8 +18,10 @@ namespace DeepBelow.Audio
         [SerializeField] private string[] startLines;
         [Tooltip("Варианты приветствия по возрастанию доверия: произнести только старший доступный.")]
         [SerializeField] private bool chooseHighestTier;
+        [Tooltip("Пауза перед первой репликой, сек: игрок сначала осматривается (nikto, 5 дек).")]
+        [SerializeField] private float startLineDelay = 3f;
 
-        private void Start()
+        private System.Collections.IEnumerator Start()
         {
             if (music != null && !string.IsNullOrEmpty(startTrack)) music.Play(startTrack);
             if (startFlags != null)
@@ -29,11 +31,12 @@ namespace DeepBelow.Audio
             }
             if (voice != null && startLines != null)
             {
+                if (startLineDelay > 0f) yield return new WaitForSeconds(startLineDelay);
                 if (chooseHighestTier)
                 {
                     for (int i = startLines.Length - 1; i >= 0; i--)
                         if (voice.TryPlay(startLines[i])) break;
-                    return;
+                    yield break;
                 }
                 foreach (string line in startLines)
                     if (!string.IsNullOrEmpty(line)) voice.TryPlay(line);

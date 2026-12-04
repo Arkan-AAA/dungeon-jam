@@ -177,6 +177,9 @@
 **Критический путь:** FIX-001 + FIX-009 → FIX-004 + FIX-005 → FIX-003 + FIX-007 →
 FIX-006 → FIX-002. Остальное — по остатку времени.
 
+Issues: FIX-001…009 — [#79–#87](https://github.com/Arkan-AAA/dungeon-jam/issues?q=FIX-),
+P2/P3 — [#88](https://github.com/Arkan-AAA/dungeon-jam/issues/88).
+
 ---
 
 ## Правила доски

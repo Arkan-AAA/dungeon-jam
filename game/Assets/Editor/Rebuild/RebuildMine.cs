@@ -575,16 +575,20 @@ namespace Jam.EditorTools.Rebuild
             FlagZone(logic, "DoorTrigger", "reached_door_z1", new Vector3(0f, 1f, 40.3f), new Vector3(6f, 2f, 1.6f));
             Checkpoint(logic, "cp_mine_door", "z1", new Vector3(0f, 0.05f, 39.4f), 0f, cc);
 
-            var portalGo = new GameObject("Portal_ToOffice", typeof(BoxCollider));
-            portalGo.transform.SetParent(logic, true);
-            portalGo.transform.position = new Vector3(0f, 1.1f, 44.4f);
-            var pbox = portalGo.GetComponent<BoxCollider>();
-            pbox.isTrigger = true;
-            pbox.size = new Vector3(3f, 2.2f, 1.6f);
-            var portal = portalGo.AddComponent<ScenePortal>();
-            Set(portal, "sceneName", "SC_Zone2_Office");
-            Set(portal, "requireFlag", "");
-            Set(portal, "fadeSeconds", 0.8f);
+            // Переход в Контору — через дверь: [E] у двери, дверь не открывается, экран уходит в темноту.
+            if (door != null)
+            {
+                foreach (var d in door.GetComponentsInChildren<Door>(true)) Object.DestroyImmediate(d);
+                var td = door.AddComponent<TransitionDoor>();
+                Set(td, "sceneName", "SC_Zone2_Office");
+                Set(td, "requireFlag", "");
+                Set(td, "fadeSeconds", 1.1f);
+                if (door.GetComponentInChildren<Collider>(true) == null)
+                {
+                    var leafR = door.GetComponentsInChildren<Renderer>(true).FirstOrDefault();
+                    if (leafR != null) leafR.gameObject.AddComponent<BoxCollider>();
+                }
+            }
 
             // Пробуждение: лежит, кашляет в темноте, поднимает голову (STORY §8.2, 0:50).
             if (player != null)

@@ -37,7 +37,7 @@ namespace Jam.EditorTools
                 ("z2_voice_tier2_01", "Fuse_Workbench"),
                 ("z2_voice_tier2_02", "BlastDoor_Hinge"),
                 ("z2_voice_tier2_03", (string)null),
-                ("z2_voice_tier2_04", "Portal_ToChoir"),
+                ("z2_voice_tier2_04", "IncubatorDoor"),
             },
             ["SC_Zone3_Choir"] = new[]
             {

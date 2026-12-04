@@ -39,6 +39,13 @@ namespace DeepBelow.Enemy
         [Tooltip("Повторный звук игрока раньше этого срока после начала проверки погоню не запускает: один шаг — ещё не цель.")]
         [SerializeField] private float chaseConfirmTime = 1.5f;
 
+        [Header("Патруль (необязательно)")]
+        [Tooltip("Точки обхода в покое. Пусто — стоит на месте, как раньше.")]
+        [SerializeField] private Transform[] patrolPoints;
+        [SerializeField] private float patrolSpeed = 1.2f;
+        [Tooltip("Сколько стоит и слушает на каждой точке обхода.")]
+        [SerializeField] private float patrolPause = 2.5f;
+
         private NavMeshAgent agent;
         private Vector3 home;
         private Vector3 target;
@@ -47,6 +54,8 @@ namespace DeepBelow.Enemy
         private float arrivedAt = -1f;
         private float investigateStartedAt;
         private bool caught;
+        private int patrolIndex = -1;
+        private float patrolWaitUntil;
 
         public ListenerState State { get; private set; } = ListenerState.Idle;
 
@@ -77,6 +86,9 @@ namespace DeepBelow.Enemy
                     break;
                 case ListenerState.Investigate:
                     UpdateInvestigate();
+                    break;
+                case ListenerState.Idle:
+                    UpdatePatrol();
                     break;
             }
 
@@ -127,10 +139,46 @@ namespace DeepBelow.Enemy
             if (Time.time - arrivedAt >= listenAtPointTime) SetState(ListenerState.Idle, home);
         }
 
+        private bool HasPatrol => patrolPoints != null && patrolPoints.Length > 0;
+
+        /// <summary>Покой с патрулём: медленно обходит точки, на каждой останавливается послушать.</summary>
+        private void UpdatePatrol()
+        {
+            if (!HasPatrol || agent.pathPending) return;
+            if (patrolIndex >= 0 && agent.remainingDistance > agent.stoppingDistance + 0.1f) return;
+            if (patrolWaitUntil <= 0f) { patrolWaitUntil = Time.time + patrolPause; return; }
+            if (Time.time < patrolWaitUntil) return;
+            patrolWaitUntil = 0f;
+            patrolIndex = patrolIndex < 0 ? Nearest() : (patrolIndex + 1) % patrolPoints.Length;
+            if (patrolPoints[patrolIndex] == null) return;
+            agent.speed = patrolSpeed;
+            agent.SetDestination(patrolPoints[patrolIndex].position);
+        }
+
+        private int Nearest()
+        {
+            int best = 0;
+            float bestD = float.MaxValue;
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                if (patrolPoints[i] == null) continue;
+                float d = (patrolPoints[i].position - transform.position).sqrMagnitude;
+                if (d < bestD) { bestD = d; best = i; }
+            }
+            return best;
+        }
+
         private void SetState(ListenerState next, Vector3 destination)
         {
+            // Вернулся в покой с патрулём — к ближайшей точке обхода, а не «домой».
+            if (next == ListenerState.Idle && HasPatrol)
+            {
+                patrolIndex = Nearest();
+                patrolWaitUntil = 0f;
+                if (patrolPoints[patrolIndex] != null) destination = patrolPoints[patrolIndex].position;
+            }
             target = destination;
-            agent.speed = next == ListenerState.Chase ? chaseSpeed : investigateSpeed;
+            agent.speed = next == ListenerState.Chase ? chaseSpeed : next == ListenerState.Idle && HasPatrol ? patrolSpeed : investigateSpeed;
             agent.SetDestination(destination);
             if (next != ListenerState.Investigate) arrivedAt = -1f;
             if (next == State) return;

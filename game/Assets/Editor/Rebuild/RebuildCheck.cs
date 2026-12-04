@@ -46,66 +46,44 @@ namespace Jam.EditorTools.Rebuild
             ("10_door", new Vector3(0f, 1.7f, 38.6f), new Vector3(0f, 1.3f, 43f)),
         };
 
-        // Контора: ламповая → вокруг стола → гермозатвор → галерея → арка в Хор; ветка в щитовую.
+        // Контора: ламповая → центральный проход исследовательского сектора → гермозатвор → центр галереи к двери инкубатора;
+        // ветки: в щитовую и боковой обход Слухача вдоль западной стены.
         private static readonly Vector3[] OfficeMain =
         {
-            new Vector3(0f, 0f, 1.5f), new Vector3(0f, 0f, 5f), new Vector3(0f, 0f, 9f), new Vector3(-2.6f, 0f, 11f),
-            new Vector3(-2.6f, 0f, 17f), new Vector3(0f, 0f, 19.5f), new Vector3(0f, 0f, 23f), new Vector3(0f, 0f, 28f),
-            new Vector3(0f, 0f, 36f), new Vector3(0f, 0f, 44f), new Vector3(0f, 0f, 52f), new Vector3(0f, 0f, 58f), new Vector3(0f, 0f, 62f),
+            new Vector3(0f, 0f, 1.5f), new Vector3(0f, 0f, 5f), new Vector3(0f, 0f, 9f), new Vector3(0f, 0f, 13f),
+            new Vector3(0f, 0f, 19.5f), new Vector3(0f, 0f, 23f), new Vector3(0f, 0f, 28f), new Vector3(0f, 0f, 36f),
+            new Vector3(0f, 0f, 44f), new Vector3(0f, 0f, 52f), new Vector3(0f, 0f, 57.6f),
         };
         private static readonly Vector3[] OfficeSide =
         {
-            new Vector3(0f, 0f, 9f), new Vector3(6f, 0f, 12f), new Vector3(9f, 0f, 12f), new Vector3(13.5f, 0f, 12f),
+            new Vector3(0f, 0f, 9f), new Vector3(0f, 0f, 12f), new Vector3(9f, 0f, 12f), new Vector3(13.5f, 0f, 12f),
+        };
+        private static readonly Vector3[] OfficeBypass =
+        {
+            new Vector3(0f, 0f, 25f), new Vector3(-4.9f, 0f, 26.3f), new Vector3(-4.9f, 0f, 40f), new Vector3(-4.9f, 0f, 57f),
+            new Vector3(0f, 0f, 57.8f),
         };
         private static readonly (string name, Vector3 pos, Vector3 look)[] OfficeShots =
         {
             ("01_lamproom", new Vector3(0f, 1.7f, 1.3f), new Vector3(-2.5f, 1.3f, 4f)),
-            ("02_office_overview", new Vector3(0f, 1.7f, 6.8f), new Vector3(0f, 1.0f, 16f)),
-            ("03_desk", new Vector3(1.6f, 1.7f, 11.8f), new Vector3(0f, 0.9f, 14f)),
+            ("02_office_overview", new Vector3(0f, 1.7f, 6.8f), new Vector3(0f, 1.3f, 20f)),
+            ("03_desk_foreman", new Vector3(-4.2f, 1.7f, 7.6f), new Vector3(-6.2f, 0.9f, 9.6f)),
             ("04_safe_tally", new Vector3(-6.8f, 1.7f, 18.4f), new Vector3(-9.6f, 1.4f, 18.6f)),
-            ("05_aigul_workbench", new Vector3(3f, 1.7f, 12f), new Vector3(8f, 1.0f, 17f)),
+            ("05_aigul_research", new Vector3(-5.6f, 1.6f, 8.6f), new Vector3(-7.4f, 0.9f, 7.0f)),
             ("06_electrical", new Vector3(11f, 1.7f, 12f), new Vector3(16.5f, 1.4f, 12.5f)),
-            ("07_blast_door", new Vector3(0f, 1.7f, 18f), new Vector3(0f, 1.3f, 23f)),
-            ("08_gallery", new Vector3(0f, 1.7f, 25f), new Vector3(0f, 1.3f, 40f)),
-            ("09_gallery_end", new Vector3(0f, 1.7f, 48f), new Vector3(0f, 1.6f, 60f)),
+            ("07_anomaly_door", new Vector3(0.6f, 1.7f, 15f), new Vector3(0f, 1.5f, 21f)),
+            ("08_east_side", new Vector3(-1f, 1.7f, 10f), new Vector3(6f, 1.2f, 16f)),
+            ("09_gallery", new Vector3(0f, 1.7f, 25f), new Vector3(0f, 1.3f, 40f)),
+            ("10_gallery_bypass", new Vector3(-4.9f, 1.7f, 26.5f), new Vector3(-4.6f, 1.3f, 40f)),
+            ("11_gallery_end", new Vector3(0f, 1.7f, 46f), new Vector3(0f, 1.5f, 59f)),
+            ("12_gallery_back", new Vector3(0f, 1.8f, 56f), new Vector3(0f, 1.2f, 30f)),
         };
-
-        // Хор: тамбур → неф → инкубатор (слева) → шкаф АРХИВ (справа) → к алтарям.
-        private static readonly Vector3[] ChoirMain =
-        {
-            new Vector3(0f, 0f, -18.6f), new Vector3(0f, 0f, -16f), new Vector3(0f, 0f, -12f), new Vector3(0f, 0f, -6f),
-            new Vector3(0f, 0f, 0f), new Vector3(-10f, 0f, 0f), new Vector3(-16.5f, 0f, 1f), new Vector3(-10f, 0f, 0f),
-            new Vector3(10f, 0f, 0f), new Vector3(16.5f, 0f, 1f), new Vector3(10f, 0f, 0f), new Vector3(4f, 0f, 0f), new Vector3(0f, 0f, 4f),
-            new Vector3(-4.8f, 0f, 6.2f), new Vector3(0f, 0f, 4f), new Vector3(4.8f, 0f, 6.2f),
-        };
-        private static readonly (string name, Vector3 pos, Vector3 look)[] ChoirShots =
-        {
-            ("01_entry_seal", new Vector3(0f, 1.7f, -18.6f), new Vector3(0f, 1.8f, -12f)),
-            ("02_nave", new Vector3(0f, 1.7f, -13f), new Vector3(0f, 4f, 8f)),
-            ("03_nave_up", new Vector3(0f, 1.7f, -6f), new Vector3(0f, 12f, 4f)),
-            ("04_incubator", new Vector3(-12f, 1.7f, 0.5f), new Vector3(-19f, 1.2f, 1f)),
-            ("05_archive_stencil", new Vector3(13f, 1.7f, 0.5f), new Vector3(18.8f, 1.5f, 1f)),
-            ("06_core_altars", new Vector3(0f, 1.7f, 1f), new Vector3(0f, 2.2f, 11f)),
-            ("07_alibi_note", new Vector3(0f, 1.7f, -17f), new Vector3(0.9f, 0.1f, -14.4f)),
-        };
-
-        [MenuItem("Jam/Rebuild Zones/Проверить Хор")]
-        public static void Choir()
-        {
-            EditorSceneManager.OpenScene(RebuildChoir.ScenePath, OpenSceneMode.Single);
-            int problems = Route("Хор", ChoirMain);
-            Shots("choir", ChoirShots);
-            Ghost("choir", new Vector3(-2f, 0f, -7f), new Vector3(0f, 1.7f, -13f), GameObject.Find("Trigger_FoundIncubator"));
-            Debug.Log(problems == 0
-                ? "[RebuildCheck] Хор: маршрут чистый"
-                : $"[RebuildCheck] Хор: проблем на маршруте — {problems}");
-        }
 
         [MenuItem("Jam/Rebuild Zones/Проверить Контору")]
         public static void Office()
         {
             EditorSceneManager.OpenScene(RebuildOffice.ScenePath, OpenSceneMode.Single);
-            int problems = Route("Контора/основной", OfficeMain) + Route("Контора/щитовая", OfficeSide);
+            int problems = Route("Контора/основной", OfficeMain) + Route("Контора/щитовая", OfficeSide) + Route("Контора/обход", OfficeBypass);
             Shots("office", OfficeShots);
             Ghost("office", new Vector3(-1.4f, 0f, 18.8f), new Vector3(1.8f, 1.7f, 13.2f), GameObject.Find("BlastDoor_Hinge"));
             Debug.Log(problems == 0

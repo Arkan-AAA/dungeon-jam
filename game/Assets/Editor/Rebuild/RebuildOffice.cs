@@ -46,6 +46,7 @@ namespace Jam.EditorTools.Rebuild
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             ClearWorld(scene, null);
             UnityEditor.AI.NavMeshBuilder.ClearAllNavMeshes();
+            StripOldGallery();
 
             LoadMaterials();
             Fuses.Clear();
@@ -72,6 +73,25 @@ namespace Jam.EditorTools.Rebuild
             Save(scene);
             Debug.Log($"[RebuildOffice] Контора пересобрана: {Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length} источников света, "
                       + $"{Fuses.Count} предохранителя");
+        }
+
+        /// <summary>
+        /// Корень Слухача (Gallery_35x12) переживает ClearWorld целиком, а с ним — старая галерея: стены, потолок 2.9 м,
+        /// северная стена на z 55, рельсы, вагонетка. Она стоит внутри новой и перекрывает обход. Оставляем только
+        /// самого Слухача и CatchRespawner; чекпоинт и флаг «met_listener» генератор ставит заново.
+        /// </summary>
+        private static void StripOldGallery()
+        {
+            var listener = Object.FindFirstObjectByType<ListenerAI>(FindObjectsInactive.Include);
+            if (listener == null) return;
+            var root = listener.transform.root;
+            for (int i = root.childCount - 1; i >= 0; i--)
+            {
+                var child = root.GetChild(i);
+                if (listener.transform.IsChildOf(child)) continue;
+                if (child.GetComponentInChildren<DeepBelow.Core.CatchRespawner>(true) != null) continue;
+                Object.DestroyImmediate(child.gameObject);
+            }
         }
 
         private static void LoadMaterials()

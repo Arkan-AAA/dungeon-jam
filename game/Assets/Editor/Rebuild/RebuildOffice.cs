@@ -710,7 +710,7 @@ namespace Jam.EditorTools.Rebuild
             Point(lights, "DeskLamp", new Vector3(0.6f, 1.05f, 13.95f), new Color(0.75f, 1f, 0.6f), 1.6f, 4.5f, true);
             Point(lights, "Aigul_Core_Glow", new Vector3(-7.5f, 1.1f, 7.3f), violet, 0.5f, 2f);
             Point(lights, "Office_Crack_Glow", new Vector3(-2.2f, 1f, 20.3f), violet, 0.9f, 3.5f);
-            CeilingLamp(lights, "Electrical_Dying", new Vector3(13.5f, 2.6f, 12.5f), 0.7f, 6f, true);
+            CeilingLamp(lights, "Electrical_Dying", new Vector3(13.5f, 2.6f, 12.5f), 2.0f, 8f, true);
 
             // С питанием (power_on): потолочные лампы конторы, щитовой, ламповой.
             CeilingLamp(powered, "Office_Lamp_A", new Vector3(-5f, 2.6f, 10f), 1.4f, 8f);
@@ -721,10 +721,10 @@ namespace Jam.EditorTools.Rebuild
             Point(powered, "Blast_Warning", new Vector3(0f, 2.3f, 20.6f), new Color(1f, 0.6f, 0.15f), 1.2f, 4f);
 
             // Галерея: фонари на крепи — редкие и тусклые, середина тёмная (там Слухач).
-            MineLamp(lights, "Gallery_Lamp_Entry", new Vector3(-5.2f, 2.4f, 27f), 1.0f, 6f, false);
-            MineLamp(lights, "Gallery_Lamp_Cart", new Vector3(-5.2f, 2.4f, 32f), 0.6f, 5f, true);
-            MineLamp(lights, "Gallery_Lamp_Niche", new Vector3(5.2f, 2.3f, 42f), 0.5f, 4.5f, false);
-            MineLamp(lights, "Gallery_Lamp_Bench", new Vector3(5.2f, 2.4f, 52f), 0.9f, 5.5f, true);
+            MineLamp(lights, "Gallery_Lamp_Entry", new Vector3(-5.2f, 2.4f, 27f), 1.8f, 8f, false);
+            MineLamp(lights, "Gallery_Lamp_Cart", new Vector3(-5.2f, 2.4f, 32f), 0.9f, 6f, true);
+            MineLamp(lights, "Gallery_Lamp_Niche", new Vector3(5.2f, 2.3f, 42f), 0.8f, 5.5f, false);
+            MineLamp(lights, "Gallery_Lamp_Bench", new Vector3(5.2f, 2.4f, 52f), 1.5f, 7f, true);
             Point(lights, "Gallery_Vein_A", new Vector3(-5.5f, 1.6f, 39f), violet, 0.8f, 4f);
             Point(lights, "Gallery_Vein_B", new Vector3(-5.5f, 1.6f, 49f), violet, 0.8f, 4f);
             Point(lights, "Arch_Glow", new Vector3(0f, 2f, 58f), violet, 2.2f, 8f, true);

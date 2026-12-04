@@ -76,7 +76,7 @@ namespace Jam.EditorTools.Rebuild
             EditorSceneManager.OpenScene(RebuildOffice.ScenePath, OpenSceneMode.Single);
             int problems = Route("Контора/основной", OfficeMain) + Route("Контора/щитовая", OfficeSide);
             Shots("office", OfficeShots);
-            Ghost("office", new Vector3(-1.2f, 0f, 23.5f), new Vector3(0f, 1.7f, 18f), GameObject.Find("BlastDoor_Hinge"));
+            Ghost("office", new Vector3(-1.4f, 0f, 18.8f), new Vector3(1.8f, 1.7f, 13.2f), GameObject.Find("BlastDoor_Hinge"));
             Debug.Log(problems == 0
                 ? "[RebuildCheck] Контора: маршрут чистый"
                 : $"[RebuildCheck] Контора: проблем на маршруте — {problems}");

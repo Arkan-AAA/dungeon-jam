@@ -34,7 +34,7 @@ namespace Jam.EditorTools
 
             EditorSceneManager.OpenScene(Choir, OpenSceneMode.Single);
             EnsureHud();
-            WireAudio("mus_choir", new[] { "z3_voice_tier1_01" });
+            WireAudio("mus_choir", new[] { "z3_voice_tier1_01", "z3_voice_tier2_01", "z3_voice_tier3_01" });
 
             AssetDatabase.SaveAssets();
             Debug.Log("[WireZones2And3] Контора и Хор готовы");
@@ -73,7 +73,7 @@ namespace Jam.EditorTools
             var primary = musicGo.GetComponent<AudioSource>();
             primary.playOnAwake = false;
             primary.loop = true;
-            primary.volume = 0.45f;
+            primary.volume = 0.95f;
             primary.spatialBlend = 0f;
             var secondaryGo = new GameObject("MusicB", typeof(AudioSource));
             secondaryGo.transform.SetParent(musicGo.transform, false);
@@ -120,12 +120,17 @@ namespace Jam.EditorTools
             var flagsCue = audioRoot.AddComponent<FlagVoiceCue>();
             var flagsSo = new SerializedObject(flagsCue);
             flagsSo.FindProperty("voice").objectReferenceValue = voice;
-            var pairs = new[]
+            var pairs = new[] // wired voices
             {
                 ("read_journal", "z2_voice_tier2_01"),
                 ("picked_flashlight", "z2_voice_tier2_02"),
                 ("read_protocol", "z2_voice_tier2_03"),
                 ("power_on", "z2_voice_tier2_04"),
+                ("heard_truth", "z3_voice_reveal"),
+                ("found_incubator", "z3_voice_incubator"),
+                ("end_a", "end_voice_a"),
+                ("end_b", "end_voice_b"),
+                ("reached_altars", "z3_voice_final"),
             };
             flagsSo.FindProperty("entries").arraySize = pairs.Length;
             for (int i = 0; i < pairs.Length; i++)
@@ -146,8 +151,19 @@ namespace Jam.EditorTools
                 rect.anchoredPosition = new Vector2(0f, 300f);
             }
 
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
+            // Триггер у алтарей — реплика z3_voice_final.
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "SC_Zone3_Choir")
+            {
+                var altarTrigger = new GameObject("AltarTrigger", typeof(BoxCollider), typeof(FlagTrigger));
+                altarTrigger.transform.position = new Vector3(0f, 1f, 13.5f);
+                var ac = altarTrigger.GetComponent<BoxCollider>();
+                ac.isTrigger = true;
+                ac.size = new Vector3(6f, 2f, 2f);
+                var ft = altarTrigger.GetComponent<FlagTrigger>();
+                var ftSo = new SerializedObject(ft);
+                ftSo.FindProperty("flagId").stringValue = "reached_altars";
+                ftSo.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
     }
 }

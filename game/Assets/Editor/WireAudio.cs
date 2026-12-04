@@ -51,7 +51,7 @@ namespace Jam.EditorTools
             var primary = music.GetComponent<AudioSource>();
             primary.playOnAwake = false;
             primary.loop = true;
-            primary.volume = 0.5f;
+            primary.volume = 0.95f;
             primary.spatialBlend = 0f;
 
             var second = new GameObject("MusicB", typeof(AudioSource));
@@ -143,7 +143,7 @@ namespace Jam.EditorTools
             var source = go.GetComponent<AudioSource>();
             source.playOnAwake = false;
             source.loop = true;
-            source.volume = 0.4f;
+            source.volume = 0.5f;
             source.spatialBlend = 0f;
 
             var second = new GameObject("MusicB", typeof(AudioSource));

@@ -563,7 +563,7 @@ namespace Jam.EditorTools
             {
                 var so = new SerializedObject(music);
                 var primary = so.FindProperty("primary").objectReferenceValue as AudioSource;
-                if (primary != null) primary.volume = 0.8f;
+                if (primary != null) primary.volume = 0.95f;
                 so.FindProperty("defaultFade").floatValue = 2.5f;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }

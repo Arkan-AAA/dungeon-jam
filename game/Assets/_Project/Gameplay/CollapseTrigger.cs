@@ -18,6 +18,8 @@ namespace DeepBelow.Gameplay
         [SerializeField] private AudioSource rumble;
         [SerializeField] private float delay = 0.3f;
         [SerializeField] private UnityEvent onCollapse;
+        [Tooltip("Каменный обвал: глыбы падают и перекрывают проход.")]
+        [SerializeField] private Rockfall rockfall;
         [Tooltip("Камера для тряски (CameraRoot).")]
         [SerializeField] private Transform cameraRoot;
         [Tooltip("Длительность тряски, сек.")]
@@ -40,7 +42,8 @@ namespace DeepBelow.Gameplay
 
         private void Awake()
         {
-            if (rubble != null) rubble.SetActive(false);
+            // Камни обвала прячет сам Rockfall; старый куб-заглушка — только если обвала нет.
+            if (rubble != null && rockfall == null) rubble.SetActive(false);
         }
 
         private void OnTriggerEnter(Collider other)
@@ -55,7 +58,8 @@ namespace DeepBelow.Gameplay
 
         private void Collapse()
         {
-            if (rubble != null) rubble.SetActive(true);
+            if (rockfall != null) rockfall.Play();
+            else if (rubble != null) rubble.SetActive(true);
             HasCollapsed = true;
             GameState.SetFlag("mine_collapsed");
             onCollapse?.Invoke();

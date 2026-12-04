@@ -56,8 +56,8 @@ namespace Jam.EditorTools
             hand.name = "ART_PlayerHand";
             hand.transform.SetParent(cameraRoot.transform, false);
             // Правая рука в нижней части экрана, фонарь направлен вперёд.
-            hand.transform.localPosition = new Vector3(0.32f, -0.55f, 0.55f);
-            hand.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            hand.transform.localPosition = new Vector3(0.30f, -0.40f, 0.60f);
+            hand.transform.localRotation = Quaternion.Euler(348f, 1f, 250f);
             hand.transform.localScale = Vector3.one;
 
             // Скрываем служебные объекты из FBX (камера/свет превью).

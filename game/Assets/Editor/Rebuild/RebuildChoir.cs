@@ -558,7 +558,7 @@ namespace Jam.EditorTools.Rebuild
             var choice = go.AddComponent<EndingChoice>();
             Set(choice, "manager", manager);
             Set(choice, "endingId", endingId);
-            Set(choice, "prompt", "ui_prompt_hold");
+            Set(choice, "prompt", "ui_prompt_hold");   // EndingChoice подменит на ui_prompt_end_a / ui_prompt_end_b
             Set(choice, "holdSeconds", 3f);
             if (holdBar != null)
             {

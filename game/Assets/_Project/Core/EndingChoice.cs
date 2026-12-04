@@ -33,7 +33,8 @@ namespace DeepBelow.Core
         private PlayerInteractor holder;
         private float held;
 
-        public string Prompt => prompt;
+        /// <summary>Вместо общего «[E] держать» — название самого выбора (ui_prompt_end_a / ui_prompt_end_b).</summary>
+        public string Prompt => prompt == "ui_prompt_hold" && !string.IsNullOrEmpty(endingId) ? "ui_prompt_" + endingId : prompt;
 
         public bool CanInteract(GameObject actor) => manager != null && !manager.IsChosen;
 

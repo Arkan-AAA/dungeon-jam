@@ -37,6 +37,14 @@
       "text": "[E] держать"
     },
     {
+      "id": "ui_prompt_end_a",
+      "text": "[E] разбить ядро"
+    },
+    {
+      "id": "ui_prompt_end_b",
+      "text": "[E] войти в капсулу"
+    },
+    {
       "id": "ui_prompt_turn",
       "text": "[E] повернуть диск"
     },

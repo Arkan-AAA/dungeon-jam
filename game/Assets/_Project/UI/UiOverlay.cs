@@ -59,6 +59,18 @@ namespace DeepBelow.UI
             }
         }
 
+        private float promptAlpha = -1f;
+
+        private void LateUpdate()
+        {
+            // Пока на экране кольцо удержания E — подсказка не перекрывает его.
+            if (promptText == null) return;
+            if (promptAlpha < 0f) promptAlpha = promptText.color.a;
+            var c = promptText.color;
+            c.a = promptAlpha * (1f - HoldRingUI.Visibility);
+            promptText.color = c;
+        }
+
         private void OnPromptChanged(string promptId)
         {
             if (promptText == null) return;

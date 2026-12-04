@@ -76,16 +76,24 @@ namespace DeepBelow.Core
             if (held >= holdSeconds)
             {
                 holder = null;
-                DeepBelow.UI.HoldRingUI.Show(1f);
+                DeepBelow.UI.HoldRingUI.Show(1f, ChoiceColor());
                 manager.Choose(endingId);
             }
+        }
+
+        /// <summary>Цвет выбора для экрана удержания: цвет света точки (фиолетовый у ядра, зелёный у капсулы).</summary>
+        private Color ChoiceColor()
+        {
+            if (holdLights != null)
+                foreach (var l in holdLights) if (l != null) return l.color;
+            return endingId == EndingManager.EndA ? new Color(0.49f, 0.30f, 1f) : new Color(0.35f, 0.95f, 0.55f);
         }
 
         /// <summary>Видимое удержание: кольцо у прицела (HoldRingUI) и разгорающийся свет у точки выбора.</summary>
         private void Progress(float p)
         {
             onHoldProgress?.Invoke(p);
-            if (p < 1f) DeepBelow.UI.HoldRingUI.Show(p);
+            if (p < 1f) DeepBelow.UI.HoldRingUI.Show(p, ChoiceColor());
             if (holdLights == null) return;
             for (int i = 0; i < holdLights.Length; i++)
                 if (holdLights[i] != null) holdLights[i].intensity = baseIntensity[i] * (1f + p * p * holdLightBoost);

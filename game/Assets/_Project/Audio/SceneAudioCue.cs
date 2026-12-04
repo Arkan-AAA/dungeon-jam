@@ -31,6 +31,11 @@ namespace DeepBelow.Audio
             }
             if (voice != null && startLines != null)
             {
+                // Пробуждение в пещере (темнота, подъём головы) — не «начало игры»: 3 с отсчитываем
+                // с момента, когда игрок получил управление (nikto, 5 дек).
+                yield return null;
+                var wake = Object.FindFirstObjectByType<DeepBelow.Gameplay.WakeUpSequence>();
+                while (wake != null && wake.IsWaking) yield return null;
                 if (startLineDelay > 0f) yield return new WaitForSeconds(startLineDelay);
                 if (chooseHighestTier)
                 {

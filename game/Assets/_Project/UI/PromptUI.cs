@@ -20,10 +20,12 @@ namespace DeepBelow.UI
         [SerializeField] private bool autoLoadFromStreamingAssets = true;
 
         private IDictionary<string, string> catalog;
+        private float labelAlpha = 1f;
 
         private void Awake()
         {
             if (panel == null) panel = gameObject;
+            if (label != null) labelAlpha = label.color.a;
             if (autoLoadFromStreamingAssets && catalog == null) catalog = LocalContent.LoadUi();
             Hide();
         }
@@ -49,6 +51,17 @@ namespace DeepBelow.UI
                 return;
             }
             Show(text);
+        }
+
+        private void LateUpdate()
+        {
+            // Пока на экране кольцо удержания E — подсказка не перекрывает его.
+            if (label != null)
+            {
+                var c = label.color;
+                c.a = labelAlpha * (1f - HoldRingUI.Visibility);
+                label.color = c;
+            }
         }
 
         public void Show(string text)

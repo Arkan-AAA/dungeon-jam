@@ -105,13 +105,43 @@ namespace Jam.EditorTools
             return mat;
         }
 
+        /// <summary>Прозрачная копия родного материала Алиби (URP Lit, Transparent, ZWrite вкл — без «просвечивания» внутренних частей).</summary>
+        private static Material GhostCopy(Material orig)
+        {
+            if (orig == null) return null;
+            string path = Dir + "Ghost/" + orig.name + "_Ghost.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null) { mat = new Material(orig); AssetDatabase.CreateAsset(mat, path); }
+            else mat.CopyPropertiesFromMaterial(orig);
+            mat.shader = orig.shader;
+            mat.SetFloat("_Surface", 1f);
+            mat.SetFloat("_Blend", 0f);
+            mat.SetFloat("_AlphaClip", 0f);
+            mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+            mat.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_ZWrite", 1f);
+            mat.SetOverrideTag("RenderType", "Transparent");
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.DisableKeyword("_ALPHATEST_ON");
+            mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            mat.SetShaderPassEnabled("DepthOnly", false);
+            mat.SetShaderPassEnabled("ShadowCaster", false);
+            // Чуть холоднее и бледнее живого, но цвета и текстуры свои.
+            Color c = orig.HasProperty("_BaseColor") ? orig.GetColor("_BaseColor") : Color.white;
+            c = Color.Lerp(c, new Color(0.8f, 0.86f, 0.95f) * c.maxColorComponent, 0.18f);
+            c.a = 0.72f;
+            mat.SetColor("_BaseColor", c);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
         private static GameObject BuildPrefab()
         {
             var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
             if (fbx == null) { Debug.LogError("[AlibiGhostPass] нет " + Fbx); return null; }
-            Material ghost = Mat(GhostMat, new Color(0.55f, 0.78f, 1f), 0.07f, 1.6f, 2.4f);
-            Material lampGlass = Mat(LampMat, new Color(1f, 0.85f, 0.55f), 0.9f, 2.5f, 1f);
-            if (ghost == null) return null;
 
             var root = new GameObject("AlibiGhost");
             var model = (GameObject)PrefabUtility.InstantiatePrefab(fbx, root.transform);
@@ -121,21 +151,15 @@ namespace Jam.EditorTools
             var anim = model.GetComponent<Animator>();
             if (anim != null) anim.enabled = false;
 
+            // Призрак — сам Алиби: родные материалы модели, только полупрозрачные (nikto, 5 дек). Не голограмма.
             Vector3 lensPos = Vector3.zero;
             foreach (var smr in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                bool lens = smr.name == "Lamp_lens";
-                if (lens) lensPos = smr.bounds.center;
-                smr.sharedMaterials = Enumerable.Repeat(lens ? lampGlass : ghost, smr.sharedMaterials.Length).ToArray();
+                if (smr.name == "Lamp_lens") lensPos = smr.bounds.center;
+                smr.sharedMaterials = smr.sharedMaterials.Select(GhostCopy).ToArray();
                 smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                smr.receiveShadows = false;
+                smr.receiveShadows = true;
                 smr.localBounds = new Bounds(smr.localBounds.center, smr.localBounds.size * 1.5f);
-            }
-            // Брови и глаза у призрака не нужны: светятся точками.
-            foreach (var n in new[] { "Brows", "Eyes" })
-            {
-                var t = model.transform.Find(n);
-                if (t != null) t.gameObject.SetActive(false);
             }
 
             Transform head = model.GetComponentsInChildren<Transform>(true).First(t => t.name == "head");

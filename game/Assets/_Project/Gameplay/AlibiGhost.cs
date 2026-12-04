@@ -36,6 +36,8 @@ namespace DeepBelow.Gameplay
         private Renderer[] renderers;
         private MaterialPropertyBlock block;
         private static readonly int FadeId = Shader.PropertyToID("_Fade");
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private Color[][] baseColors;   // родные цвета материалов (полупрозрачные копии), по рендереру и слоту
         private float lampBase;
         private Vector3 modelBindLocal;
 
@@ -59,6 +61,14 @@ namespace DeepBelow.Gameplay
             if (model == null) model = transform;
             renderers = GetComponentsInChildren<Renderer>(true);
             block = new MaterialPropertyBlock();
+            baseColors = new Color[renderers.Length][];
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                var mats = renderers[i].sharedMaterials;
+                baseColors[i] = new Color[mats.Length];
+                for (int k = 0; k < mats.Length; k++)
+                    baseColors[i][k] = mats[k] != null && mats[k].HasProperty(BaseColorId) ? mats[k].GetColor(BaseColorId) : Color.white;
+            }
             if (lamp != null) lampBase = lamp.intensity;
             bound = Bind();
             ApplyFade(0f);
@@ -195,6 +205,12 @@ namespace DeepBelow.Gameplay
             // Сутулый, голова опущена — пока не поднимет её на игрока.
             Rotate(spine1, transform.right, 6f + Mathf.Sin(Time.time * 0.7f) * 1.5f);
             Rotate(spine3, transform.forward, Mathf.Sin(Time.time * 0.45f) * 2f);
+            // Дыхание и лёгкий перенос веса — живой человек, а не статуя.
+            float breath = Mathf.Sin(Time.time * 1.6f);
+            Rotate(spine3, transform.right, -breath * 1.2f);
+            Rotate(armL1, transform.forward, -breath * 1.5f);
+            Rotate(armR1, transform.forward, breath * 1.5f);
+            Rotate(spine1, transform.forward, Mathf.Sin(Time.time * 0.3f) * 1.5f);
 
             // Голова — на игрока, до 70° от корпуса.
             Vector3 face = head.t.rotation * headFaceLocal * Vector3.forward;
@@ -243,12 +259,29 @@ namespace DeepBelow.Gameplay
             if (renderers == null) return;
             // Неровное проявление: свечение «подрагивает», пока не набрало силу.
             float shown = f * (f < 0.95f ? Mathf.Lerp(0.6f, 1f, Mathf.PerlinNoise(Time.time * 18f, 0.5f)) : 1f);
-            block.SetFloat(FadeId, shown);
-            foreach (Renderer r in renderers)
+            for (int i = 0; i < renderers.Length; i++)
             {
+                Renderer r = renderers[i];
                 if (r == null || r is ParticleSystemRenderer) continue;
                 r.enabled = f > 0.001f;
-                r.SetPropertyBlock(block);
+                // Проявление — альфой родного цвета каждого материала (модель как есть, только полупрозрачная).
+                Color[] cols = baseColors != null && i < baseColors.Length ? baseColors[i] : null;
+                if (cols == null || cols.Length == 0)
+                {
+                    block.Clear();
+                    block.SetFloat(FadeId, shown);
+                    r.SetPropertyBlock(block);
+                    continue;
+                }
+                for (int k = 0; k < cols.Length; k++)
+                {
+                    block.Clear();
+                    Color c = cols[k];
+                    c.a *= shown;
+                    block.SetColor(BaseColorId, c);
+                    block.SetFloat(FadeId, shown);
+                    r.SetPropertyBlock(block, k);
+                }
             }
             if (lamp != null)
             {

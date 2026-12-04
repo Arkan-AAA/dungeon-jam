@@ -20,12 +20,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/SC_Zone2_Office.unity
     guid: d4e6f8a0b2c44d79a1e3f5b7c9d1e3f5
-  - enabled: 1
-    path: Assets/_Project/Scenes/SC_Zone3_Choir.unity
-    guid: e5f7a9b1c3d54e80b2f4a6c8d0e2f4a6
-  - enabled: 1
-    path: Assets/_Project/Scenes/SC_Ending.unity
-    guid: 5683711b66442ac2f84abd034bb1cab3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

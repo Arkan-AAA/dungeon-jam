@@ -1,6 +1,4 @@
 using System.Collections;
-using DeepBelow.Audio;
-using DeepBelow.Narrative;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,7 +6,7 @@ using UnityEngine.UI;
 
 namespace DeepBelow.UI
 {
-    /// <summary>Пролог: пять карточек с кроссфейдом, Esc — пропустить. Озвучка по страницам + финальная реплика.</summary>
+    /// <summary>Пролог: пять карточек с кроссфейдом, Esc — пропустить.</summary>
     public class IntroCardsUI : MonoBehaviour
     {
         [SerializeField] private CanvasGroup group;
@@ -20,28 +18,13 @@ namespace DeepBelow.UI
         [SerializeField] private string[] pages;
         [SerializeField] private float crossfade = 0.35f;
 
-        [Tooltip("Голос рассказчика (VoiceDirector). Если не задан — ищется в сцене.")]
-        [SerializeField] private VoiceDirector voice;
-        [Tooltip("Id реплик по страницам. Пусто — intro_narr_01..N.")]
-        [SerializeField] private string[] voiceIds;
-        [Tooltip("Id финальной реплики после пролога.")]
-        [SerializeField] private string finalVoiceId = "intro_voice_00";
-        [Tooltip("Пауза тишины перед финальной репликой, сек.")]
-        [SerializeField] private float silenceBeforeFinal = 3f;
-
         private int index;
         private Coroutine fadeRoutine;
 
         private void Awake()
         {
             if (pages == null || pages.Length == 0)
-                pages = new[] { "Пролог не заполнен." };
-            if (voice == null) voice = FindFirstObjectByType<VoiceDirector>();
-            if (voiceIds == null || voiceIds.Length != pages.Length)
-            {
-                voiceIds = new string[pages.Length];
-                for (int i = 0; i < pages.Length; i++) voiceIds[i] = "intro_narr_" + (i + 1).ToString("00");
-            }
+                pages = new[] { UiStrings.Get("ui_intro_empty") };
             index = 0;
             Apply();
             if (group != null)
@@ -49,7 +32,6 @@ namespace DeepBelow.UI
                 group.alpha = 0f;
                 StartCoroutine(FadeTo(1f, 1.2f));
             }
-            PlayVoiceForPage(index);
         }
 
         private void Update()
@@ -64,7 +46,7 @@ namespace DeepBelow.UI
 
         public void Next()
         {
-            if (index >= pages.Length - 1) { Finish(); return; }
+            if (index >= pages.Length - 1) { Skip(); return; }
             CrossfadeTo(index + 1);
         }
 
@@ -77,31 +59,6 @@ namespace DeepBelow.UI
         {
             if (fadeRoutine != null) StopCoroutine(fadeRoutine);
             StartCoroutine(SkipRoutine());
-        }
-
-        private void Finish()
-        {
-            if (fadeRoutine != null) StopCoroutine(fadeRoutine);
-            StartCoroutine(FinishRoutine());
-        }
-
-        private IEnumerator FinishRoutine()
-        {
-            yield return FadeTo(0f, crossfade);
-            if (voice != null && !string.IsNullOrEmpty(finalVoiceId))
-            {
-                if (silenceBeforeFinal > 0f) yield return new WaitForSecondsRealtime(silenceBeforeFinal);
-                voice.TryPlay(finalVoiceId);
-                // Ждём окончания реплики (или таймаут).
-                float waited = 0f;
-                while (voice.IsPlaying && waited < 12f)
-                {
-                    waited += Time.unscaledDeltaTime;
-                    yield return null;
-                }
-            }
-            if (Application.CanStreamedLevelBeLoaded(nextScene)) SceneManager.LoadScene(nextScene);
-            else Debug.LogError($"[Intro] сцена {nextScene} не в Build Settings");
         }
 
         private IEnumerator SkipRoutine()
@@ -124,7 +81,6 @@ namespace DeepBelow.UI
             Apply();
             yield return FadeTo(1f, crossfade * 0.5f);
             fadeRoutine = null;
-            PlayVoiceForPage(index);
         }
 
         private void Apply()
@@ -136,13 +92,6 @@ namespace DeepBelow.UI
                 background.sprite = backgrounds[index];
                 background.color = Color.white;
             }
-        }
-
-        private void PlayVoiceForPage(int i)
-        {
-            if (voice == null || voiceIds == null || i < 0 || i >= voiceIds.Length) return;
-            string id = voiceIds[i];
-            if (!string.IsNullOrEmpty(id)) voice.TryPlay(id);
         }
 
         private IEnumerator FadeTo(float target, float duration)

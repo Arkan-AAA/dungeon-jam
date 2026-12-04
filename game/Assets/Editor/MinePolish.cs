@@ -71,7 +71,8 @@ namespace Jam.EditorTools
                 {
                     var so = new SerializedObject(flc);
                     var prop = so.FindProperty("startOn");
-                    if (prop != null) { prop.boolValue = true; so.ApplyModifiedPropertiesWithoutUndo(); }
+                    // B-05: фонарь не горит со старта, его включает подбор у камня.
+                    if (prop != null) { prop.boolValue = false; so.ApplyModifiedPropertiesWithoutUndo(); }
                 }
             }
 

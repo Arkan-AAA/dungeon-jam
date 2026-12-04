@@ -1,5 +1,14 @@
 {
   "strings": [
+    { "id": "ui_prompt_default", "text": "[E]" },
+    { "id": "ui_prompt_read", "text": "[E] прочитать" },
+    { "id": "ui_prompt_open", "text": "[E] открыть" },
+    { "id": "ui_prompt_use", "text": "[E] использовать" },
+    { "id": "ui_prompt_take", "text": "[E] взять" },
+    { "id": "ui_prompt_insert", "text": "[E] вставить" },
+    { "id": "ui_prompt_hold", "text": "[E] держать" },
+    { "id": "ui_demo_end", "text": "КОНЕЦ ДЕМО\nEsc — в главное меню" },
+    { "id": "ui_intro_empty", "text": "Пролог не заполнен." },
     { "id": "ui_menu_new_game", "text": "НОВАЯ ИГРА" },
     { "id": "ui_menu_settings", "text": "НАСТРОЙКИ" },
     { "id": "ui_menu_quit", "text": "ВЫХОД" },

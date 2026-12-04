@@ -54,6 +54,7 @@ namespace DeepBelow.UI
         private void Update()
         {
             if (cancel == null || !cancel.WasPressedThisFrame()) return;
+            if (DemoEndUI.IsShown && !IsPaused) { ToMenu(); return; }   // B-18: «Esc — в главное меню»
             if (!IsPaused) Pause();
             else if (settingsPanel != null && settingsPanel.activeSelf) CloseSettings();
             else Resume();

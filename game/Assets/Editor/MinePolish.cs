@@ -48,7 +48,7 @@ namespace Jam.EditorTools
                 if (l.type != LightType.Point) continue;
                 l.intensity = 1.6f;
                 l.range = 4.5f;
-                l.color = new Color(1f, 0.66f, 0.36f);
+                l.color = new Color(1f, 0.82f, 0.62f);
             }
 
             var player = GameObject.Find("Player");
@@ -90,8 +90,10 @@ namespace Jam.EditorTools
             foreach (var pair in new[] { ("CaveRock", "CaveRock"), ("CaveWood", "CaveWood"), ("CaveMetal", "CaveMetal") })
             {
                 var go = GameObject.Find(pair.Item1);
-                var mesh = meshes.FirstOrDefault(m => m.name.Replace("_", "").IndexOf(pair.Item2, System.StringComparison.OrdinalIgnoreCase) >= 0);
+                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>($"Assets/_Project/World/Z1/{pair.Item1}_Route.asset")
+                    ?? meshes.FirstOrDefault(m => m.name.Replace("_", "").IndexOf(pair.Item2, System.StringComparison.OrdinalIgnoreCase) >= 0);
                 if (go == null || mesh == null) continue;
+                if (pair.Item1 == "CaveWood") go.transform.localScale = new Vector3(1f, 1.25f, 1f);
                 go.GetComponent<MeshFilter>().sharedMesh = mesh;
                 var mc = go.GetComponent<MeshCollider>();
                 if (mc != null) mc.sharedMesh = mesh;

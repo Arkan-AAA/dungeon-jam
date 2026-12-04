@@ -32,6 +32,9 @@ namespace Jam.EditorTools
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 var player = GameObject.Find("Player");
                 if (player == null) continue;
+                if (Object.FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>() == null)
+                    new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem),
+                        typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
 
                 foreach (var root in scene.GetRootGameObjects())
                     if (root.name == "Pause") Object.DestroyImmediate(root);

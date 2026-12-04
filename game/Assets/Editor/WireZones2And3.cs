@@ -28,22 +28,21 @@ namespace Jam.EditorTools
             var hud = mine.GetRootGameObjects().FirstOrDefault(r => r.name == "UI");
             if (hud != null) PrefabUtility.SaveAsPrefabAsset(hud, HudPrefab);
 
-            var office = EditorSceneManager.OpenScene(Office, OpenSceneMode.Single);
-            EnsureHud(hud);
+            EditorSceneManager.OpenScene(Office, OpenSceneMode.Single);
+            EnsureHud();
             WireAudio("mus_mine", new string[0]);
 
-            var choir = EditorSceneManager.OpenScene(Choir, OpenSceneMode.Single);
-            EnsureHud(hud);
+            EditorSceneManager.OpenScene(Choir, OpenSceneMode.Single);
+            EnsureHud();
             WireAudio("mus_choir", new[] { "z3_voice_tier1_01" });
 
             AssetDatabase.SaveAssets();
             Debug.Log("[WireZones2And3] Контора и Хор готовы");
         }
 
-        private static void EnsureHud(GameObject template)
+        private static void EnsureHud()
         {
             if (Object.FindFirstObjectByType<UiOverlay>() != null) return;
-            if (template == null) { Debug.LogError("[WireZones2And3] нет HUD в Штольне"); return; }
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(HudPrefab);
             if (prefab == null) { Debug.LogError("[WireZones2And3] нет префаба HUD"); return; }

@@ -2546,6 +2546,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  cameraRoot: {fileID: 0}
+  shakeDuration: 1.2
+  shakeMagnitude: 0.35
+  music: {fileID: 0}
+  pursuitTrack: mus_pursuit
 --- !u!1 &5111
 GameObject:
   m_ObjectHideFlags: 0
@@ -3288,6 +3293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lamp: {fileID: 5137}
   startOn: 0
+  flagOnSwitchOn: 
   toggleAction:
     m_Name: Flashlight
     m_Type: 1
@@ -3393,6 +3399,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16130be794fb7e8be848eecf69353cf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Core.SceneProbe
+--- !u!1 &203364
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 203365}
+  m_Layer: 0
+  m_Name: AlibiHint_z1_voice_tier1_04
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &203365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203364}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.55, y: 0, z: 30}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1143993538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &21606674
 GameObject:
   m_ObjectHideFlags: 0
@@ -7575,6 +7612,69 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6, y: 0.6, z: 5.202}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1143993536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1143993538}
+  - component: {fileID: 1143993537}
+  m_Layer: 0
+  m_Name: AlibiGhostDirector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1143993537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143993536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a118acd6ea6449b8986ea99423779f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Gameplay.AlibiGhostDirector
+  ghost: {fileID: 1927098612}
+  voiceSource: {fileID: 0}
+  hints:
+  - voiceId: z1_voice_tier1_01
+    target: {fileID: 0}
+  - voiceId: z1_voice_tier1_02
+    target: {fileID: 0}
+  - voiceId: z1_voice_tier1_03
+    target: {fileID: 0}
+  - voiceId: z1_voice_tier1_04
+    target: {fileID: 203365}
+  hintMinSeconds: 2.5
+  hintMaxSeconds: 4.5
+  hintDistance: 6
+  scares: 1
+  minScareInterval: 40
+  maxScareInterval: 75
+  firstScareDelay: 35
+--- !u!4 &1143993538
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143993536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 203365}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1149216419
 GameObject:
   m_ObjectHideFlags: 0
@@ -10032,6 +10132,74 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6, y: 3.6, z: 0.7}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &1927098611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 92548372943333359, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2969711298756335116, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+      propertyPath: m_Name
+      value: AlibiGhost
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+--- !u!114 &1927098612 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7979463637795520833, guid: c91f55ffe9e7b4c7facc66e1d8dc4c1f, type: 3}
+  m_PrefabInstance: {fileID: 1927098611}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a526a0ad6a0434d7381adb9ec8f2362d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Gameplay.AlibiGhost
 --- !u!1 &1936729251
 GameObject:
   m_ObjectHideFlags: 0
@@ -10836,3 +11004,5 @@ SceneRoots:
   - {fileID: 1194457367}
   - {fileID: 332582800}
   - {fileID: 1442613738}
+  - {fileID: 1927098611}
+  - {fileID: 1143993538}

@@ -27,6 +27,7 @@ namespace Jam.EditorTools.Rebuild
     public static class RebuildChoir
     {
         public const string ScenePath = "Assets/_Project/Scenes/SC_Zone3_Choir.unity";
+        public static bool Enabled = false;
         private const string PrefabDir = "Assets/_Project/World/Z3";
 
         private static Material floorMat, wallMat, stone, niche, alloy, crystal, crystalBright, crystalDim, seam, gold, rune,
@@ -39,6 +40,8 @@ namespace Jam.EditorTools.Rebuild
         public static void Run()
         {
             if (EditorApplication.isPlaying) { Debug.LogError("[RebuildChoir] выйди из Play Mode"); return; }
+            // Хор теперь собран AI-3 руками (feat/ai-3-zone3-incubator, PR #96) — генератор его не перезаписывает.
+            if (!Enabled) { Debug.LogWarning("[RebuildChoir] выключен: сцена Хора от AI-3. Призрак — Jam → Alibi Ghost Pass (только Хор)"); return; }
             Rng = new System.Random(4040);
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             ClearWorld(scene, null);

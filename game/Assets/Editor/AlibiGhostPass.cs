@@ -45,7 +45,7 @@ namespace Jam.EditorTools
                 ("z3_voice_tier2_01", (string)null),
                 ("z3_voice_tier3_01", "Note_Alibi_Z3"),
                 ("z3_voice_reveal", (string)null),
-                ("z3_voice_incubator", "Trigger_FoundIncubator"),
+                ("z3_voice_incubator", "Incubator \u2022 Reactor workshop"),
                 ("z3_voice_final", (string)null),
             },
         };
@@ -74,6 +74,19 @@ namespace Jam.EditorTools
             if (prefab == null) prefab = BuildPrefab();
             if (prefab == null) return;
             Place(scene, hints, prefab);
+        }
+
+        /// <summary>Только Хор: сцену Хора собирает AI-3 руками, генератор её не трогает — призрак ставится поверх.</summary>
+        [MenuItem("Jam/Alibi Ghost Pass (только Хор)")]
+        public static void RunChoir()
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefab) ?? BuildPrefab();
+            if (prefab == null) return;
+            var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/SC_Zone3_Choir.unity", OpenSceneMode.Single);
+            Place(scene, Hints["SC_Zone3_Choir"], prefab);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[AlibiGhostPass] Хор: призрак поставлен");
         }
 
         private static Material Mat(string path, Color color, float core, float glow, float rim)

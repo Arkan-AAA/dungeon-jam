@@ -88,7 +88,7 @@ namespace DeepBelow.UI
 
         public void ShowSubtitle(string text, float seconds = 3f)
         {
-            if (subtitleText == null || string.IsNullOrEmpty(text)) return;
+            if (subtitleText == null || string.IsNullOrEmpty(text) || !DeepBelow.Core.GameSettings.Subtitles) return;
             if (subtitleRoutine != null) StopCoroutine(subtitleRoutine);
             subtitleRoutine = StartCoroutine(SubtitleRoutine(text, seconds));
         }

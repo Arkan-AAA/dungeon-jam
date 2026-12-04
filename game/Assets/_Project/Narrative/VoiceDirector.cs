@@ -106,6 +106,7 @@ namespace DeepBelow.Narrative
                 if (voiceSource != null && clip != null)
                 {
                     voiceSource.clip = clip;
+                    voiceSource.volume = GameSettings.VoiceVolume;   // ползунок «Голоса»
                     voiceSource.Play();
                 }
                 if (current.once) played.Add(current.id);

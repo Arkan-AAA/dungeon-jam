@@ -82,7 +82,7 @@
     },
     {
       "id": "ui_settings_volume",
-      "text": "ГРОМКОСТЬ"
+      "text": "ОБЩАЯ ГРОМКОСТЬ"
     },
     {
       "id": "ui_settings_sensitivity",
@@ -95,6 +95,62 @@
     {
       "id": "ui_settings_back",
       "text": "НАЗАД"
+    },
+    {
+      "id": "ui_menu_title",
+      "text": "ПОЮЩИЙ ПЛАСТ"
+    },
+    {
+      "id": "ui_menu_subtitle",
+      "text": "DEEP BELOW"
+    },
+    {
+      "id": "ui_menu_continue",
+      "text": "ПРОДОЛЖИТЬ"
+    },
+    {
+      "id": "ui_menu_credits",
+      "text": "ТИТРЫ"
+    },
+    {
+      "id": "ui_menu_footer",
+      "text": "Beyond Human · Dungeon Game Jam SU 2026"
+    },
+    {
+      "id": "ui_settings_music",
+      "text": "МУЗЫКА"
+    },
+    {
+      "id": "ui_settings_voice",
+      "text": "ГОЛОСА"
+    },
+    {
+      "id": "ui_settings_brightness",
+      "text": "ЯРКОСТЬ"
+    },
+    {
+      "id": "ui_settings_subtitles",
+      "text": "СУБТИТРЫ"
+    },
+    {
+      "id": "ui_credits_title",
+      "text": "ТИТРЫ"
+    },
+    {
+      "id": "ui_intro_skip",
+      "text": "Удерживайте ПРОБЕЛ, чтобы пропустить"
+    },
+    {
+      "id": "ui_zone_SC_Zone1_Mine",
+      "text": "Штольня"
+    },
+    {
+      "id": "ui_zone_SC_Zone2_Office",
+      "text": "Контора"
+    },
+    {
+      "id": "ui_zone_SC_Zone3_Choir",
+      "text": "Хор"
     }
   ]
 }

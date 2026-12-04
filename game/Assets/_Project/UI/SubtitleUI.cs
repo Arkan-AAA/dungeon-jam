@@ -1,3 +1,4 @@
+using DeepBelow.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,7 +32,7 @@ namespace DeepBelow.UI
         /// <summary>Показать субтитр. Пустая строка прячет его.</summary>
         public void Show(string text)
         {
-            if (label == null || string.IsNullOrEmpty(text))
+            if (label == null || string.IsNullOrEmpty(text) || !GameSettings.Subtitles)
             {
                 Hide();
                 return;

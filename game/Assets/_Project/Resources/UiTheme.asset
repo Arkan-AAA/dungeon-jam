@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9314829dd1b408cb31105b97ae53641, type: 3}
+  m_Name: UiTheme
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.UiTheme
+  sans: {fileID: 12800000, guid: 309b4fb9d3c0e09c892e9fa44ca89909, type: 3}
+  serifLight: {fileID: 12800000, guid: 5750b9eaf7b9d471ca0532296c720bec, type: 3}
+  serif: {fileID: 12800000, guid: 8c32678bad1cb93c5bd47bb42ddd6740, type: 3}
+  menuBackground: {fileID: 2800000, guid: 81d3e94dd5750eb9681928e922e5d260, type: 3}
+  settingsBackground: {fileID: 2800000, guid: 29a0f535c2d12b9fd875c6a8a6e2a3b9, type: 3}
+  menuMusic: {fileID: 8300000, guid: 62714a81cca034540b3443f3c188505f, type: 3}
+  hover: {fileID: 8300000, guid: 16b8decc6adf4e04ad979d918e704407, type: 3}
+  click: {fileID: 8300000, guid: bc7907d792d44c3083e667635b0b4794, type: 3}

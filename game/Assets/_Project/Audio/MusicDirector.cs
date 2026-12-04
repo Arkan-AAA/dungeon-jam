@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DeepBelow.Core;
 using UnityEngine;
 
 namespace DeepBelow.Audio
@@ -31,7 +32,16 @@ namespace DeepBelow.Audio
         public bool HasTrack(string id) => !string.IsNullOrEmpty(id) && byId.ContainsKey(id);
 
         private float DuckFactor => Mathf.Pow(10f, -duckDb * (ducked ? 1f : 0f) / 20f);
-        private float TargetVolume => baseVolume * DuckFactor;
+        private float TargetVolume => baseVolume * DuckFactor * GameSettings.MusicVolume;
+
+        private void OnEnable() => GameSettings.Changed += ApplySettings;
+        private void OnDisable() => GameSettings.Changed -= ApplySettings;
+
+        /// <summary>Ползунок «Музыка» в настройках: применить сразу, если нет кроссфейда.</summary>
+        private void ApplySettings()
+        {
+            if (primary != null && fadeRoutine == null) primary.volume = TargetVolume;
+        }
 
         private void Awake()
         {

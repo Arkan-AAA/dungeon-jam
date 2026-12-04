@@ -98,8 +98,13 @@ namespace DeepBelow.UI
 
             var title = UiKit.Label("Title", panel, UiKit.Spaced(UiStrings.Get("ui_menu_title"), true), theme.serifLight, 92, UiTheme.Bone);
             UiKit.PlaceTopLeft(title.rectTransform, UiKit.LeftMargin, 236f, 1400f, 130f);
-            var sub = UiKit.Label("Subtitle", panel, UiKit.Spaced(UiStrings.Get("ui_menu_subtitle"), true), theme.sans, 26, UiTheme.Amber);
-            UiKit.PlaceTopLeft(sub.rectTransform, UiKit.LeftMargin + 4f, 366f, 800f, 40f);
+            // Подзаголовок совпадает с названием — второй раз не пишем.
+            string subText = UiStrings.Get("ui_menu_subtitle");
+            if (!string.IsNullOrEmpty(subText) && subText != UiStrings.Get("ui_menu_title"))
+            {
+                var sub = UiKit.Label("Subtitle", panel, UiKit.Spaced(subText, true), theme.sans, 26, UiTheme.Amber);
+                UiKit.PlaceTopLeft(sub.rectTransform, UiKit.LeftMargin + 4f, 366f, 800f, 40f);
+            }
             UiKit.Rule(panel, UiKit.LeftMargin + 4f, 424f);
 
             float y = 490f;

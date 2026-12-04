@@ -725,6 +725,7 @@ namespace Jam.EditorTools.Rebuild
                 if (bc != null) bc.size = new Vector3(3.4f, 2.8f, bc.size.z);
                 var box = collapse.GetComponent<BoxCollider>();
                 if (box != null) box.size = new Vector3(3.2f, 2.6f, 1f);
+                SetupCollapseRumble(collapse, rockfall);
             }
 
             var door = Get("Door_Z1");
@@ -818,6 +819,67 @@ namespace Jam.EditorTools.Rebuild
             var profile = Profile($"{ArtDir}/PP_Mine.asset");
             Tune(profile, 0.35f, 14f, -12f, new Color(1f, 0.95f, 0.88f), 0.35f, 0.38f, 0.16f);
             AssignVolume(profile);
+        }
+
+        /// <summary>
+        /// Обвал должен грохотать: свой 2D-источник гула на всю громкость, удар камней 3D на завале,
+        /// тряска CameraRoot сильнее и дольше. Раньше оба поля смотрели на один источник без клипа.
+        /// </summary>
+        private static void SetupCollapseRumble(GameObject collapse, GameObject rockfall)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/mine_collapse.ogg");
+            var trigger = collapse.GetComponent<CollapseTrigger>();
+            if (trigger == null) return;
+
+            var rumbleT = collapse.transform.Find("Rumble_2D");
+            var rumbleGo = rumbleT != null ? rumbleT.gameObject : null;
+            if (rumbleGo == null)
+            {
+                rumbleGo = new GameObject("Rumble_2D");
+                rumbleGo.transform.SetParent(collapse.transform, false);
+            }
+            var rumble = rumbleGo.GetComponent<AudioSource>();
+            if (rumble == null) rumble = rumbleGo.AddComponent<AudioSource>();
+            rumble.clip = clip;
+            rumble.playOnAwake = false;
+            rumble.loop = false;
+            rumble.volume = 1f;
+            rumble.spatialBlend = 0f;
+            rumble.priority = 0;
+
+            var cameraRoot = Object.FindObjectsByType<PlayerLook>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Select(l => new SerializedObject(l).FindProperty("cameraRoot").objectReferenceValue as Transform)
+                .FirstOrDefault(t => t != null);
+
+            var so = new SerializedObject(trigger);
+            so.FindProperty("rumble").objectReferenceValue = rumble;
+            so.FindProperty("cameraRoot").objectReferenceValue = cameraRoot;
+            so.FindProperty("shakeDuration").floatValue = 3f;
+            so.FindProperty("shakeMagnitude").floatValue = 0.22f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            if (cameraRoot != null && cameraRoot.GetComponent<CameraShake>() == null)
+                cameraRoot.gameObject.AddComponent<CameraShake>();
+
+            var fall = rockfall != null ? rockfall.GetComponent<Rockfall>() : null;
+            if (fall != null)
+            {
+                var fso = new SerializedObject(fall);
+                var impact = fso.FindProperty("impact").objectReferenceValue as AudioSource;
+                if (impact == null || impact == rumble)
+                {
+                    impact = rockfall.GetComponent<AudioSource>();
+                    if (impact == null) impact = rockfall.AddComponent<AudioSource>();
+                    fso.FindProperty("impact").objectReferenceValue = impact;
+                    fso.ApplyModifiedPropertiesWithoutUndo();
+                }
+                impact.clip = clip;
+                impact.playOnAwake = false;
+                impact.volume = 1f;
+                impact.spatialBlend = 0.6f;
+                impact.minDistance = 4f;
+                impact.maxDistance = 40f;
+            }
         }
     }
 }

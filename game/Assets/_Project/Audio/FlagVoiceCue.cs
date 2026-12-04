@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DeepBelow.Core;
+using DeepBelow.Enemy;
 using DeepBelow.Narrative;
 using UnityEngine;
 
@@ -9,6 +10,9 @@ namespace DeepBelow.Audio
     /// <summary>
     /// Реплика по флагу: как только сцена ставит флаг, VoiceDirector получает id.
     /// Тексты и клипы живут в JSON, здесь только пары «флаг → реплика».
+    /// Реплика ждёт, пока договорит предыдущая и пока Слухач не гонится за игроком.
+    /// Если за окно ожидания её так и не взяли (не тот тир доверия, нет requires) — она пропадает,
+    /// а не вылетает потом пачкой посреди другой сцены.
     /// </summary>
     public class FlagVoiceCue : MonoBehaviour
     {
@@ -21,19 +25,46 @@ namespace DeepBelow.Audio
 
         [SerializeField] private VoiceDirector voice;
         [SerializeField] private Entry[] entries;
+        [Tooltip("Сколько секунд (без погони и без чужой реплики) реплика пытается сыграть после флага.")]
+        [SerializeField] private float window = 6f;
 
-        private readonly HashSet<string> played = new HashSet<string>();
+        private readonly HashSet<string> done = new HashSet<string>();
+        private readonly Dictionary<string, float> waited = new Dictionary<string, float>();
+        private ListenerAI[] listeners;
+        private float nextListenerScan;
 
         private void Update()
         {
             if (voice == null || entries == null || EndingManager.ChosenEnding != null) return;
+            if (voice.IsPlaying || ListenerChasing()) return;
+
             foreach (Entry entry in entries)
             {
                 if (entry == null || string.IsNullOrEmpty(entry.flag) || string.IsNullOrEmpty(entry.voiceId)) continue;
-                if (played.Contains(entry.flag) || !GameState.HasFlag(entry.flag)) continue;
-                if (!voice.TryPlay(entry.voiceId)) continue;
-                played.Add(entry.flag);
+                if (done.Contains(entry.flag) || !GameState.HasFlag(entry.flag)) continue;
+
+                if (voice.TryPlay(entry.voiceId))
+                {
+                    done.Add(entry.flag);
+                    return;   // одна реплика за раз: следующая — когда эта договорит
+                }
+                waited.TryGetValue(entry.flag, out float t);
+                t += Time.deltaTime;
+                waited[entry.flag] = t;
+                if (t >= window) done.Add(entry.flag);
             }
+        }
+
+        private bool ListenerChasing()
+        {
+            if (listeners == null || Time.time >= nextListenerScan)
+            {
+                listeners = FindObjectsByType<ListenerAI>(FindObjectsSortMode.None);
+                nextListenerScan = Time.time + 2f;
+            }
+            foreach (ListenerAI l in listeners)
+                if (l != null && l.isActiveAndEnabled && l.State == ListenerState.Chase) return true;
+            return false;
         }
     }
 }

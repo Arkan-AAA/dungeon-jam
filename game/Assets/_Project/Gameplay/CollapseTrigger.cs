@@ -23,9 +23,9 @@ namespace DeepBelow.Gameplay
         [Tooltip("Камера для тряски (CameraRoot).")]
         [SerializeField] private Transform cameraRoot;
         [Tooltip("Длительность тряски, сек.")]
-        [SerializeField] private float shakeDuration = 1.2f;
-        [Tooltip("Амплитуда тряски.")]
-        [SerializeField] private float shakeMagnitude = 0.35f;
+        [SerializeField] private float shakeDuration = 3f;
+        [Tooltip("Амплитуда тряски, м.")]
+        [SerializeField] private float shakeMagnitude = 0.22f;
         [Tooltip("Музыка для погони (mus_pursuit).")]
         [SerializeField] private MusicDirector music;
         [Tooltip("Id трека погони.")]
@@ -52,7 +52,7 @@ namespace DeepBelow.Gameplay
             triggered = true;
             if (rumble != null) rumble.Play();
             if (music != null && !string.IsNullOrEmpty(pursuitTrack)) music.Play(pursuitTrack);
-            if (cameraRoot != null) StartCoroutine(ShakeCamera());
+            StartCoroutine(Rumble());
             Invoke(nameof(Collapse), delay);
         }
 
@@ -65,22 +65,27 @@ namespace DeepBelow.Gameplay
             onCollapse?.Invoke();
         }
 
-        private IEnumerator ShakeCamera()
+        /// <summary>
+        /// Грохот: короткий толчок сразу, главный удар в момент обвала, затем затухающие афтершоки.
+        /// Идёт через CameraShake на CameraRoot; если его нет — трясёт cameraRoot (или камеру) сам.
+        /// </summary>
+        private IEnumerator Rumble()
         {
-            if (cameraRoot == null) yield break;
-            Vector3 origin = cameraRoot.localPosition;
-            float elapsed = 0f;
-            while (elapsed < shakeDuration)
+            CameraShake shake = CameraShake.Instance;
+            if (shake == null)
             {
-                elapsed += Time.deltaTime;
-                float k = 1f - (elapsed / shakeDuration);
-                cameraRoot.localPosition = origin + new Vector3(
-                    (Random.value * 2f - 1f) * shakeMagnitude * k,
-                    (Random.value * 2f - 1f) * shakeMagnitude * k,
-                    0f);
-                yield return null;
+                Transform target = cameraRoot;
+                if (target == null && Camera.main != null)
+                    target = Camera.main.transform.parent != null ? Camera.main.transform.parent : Camera.main.transform;
+                if (target != null) shake = target.gameObject.AddComponent<CameraShake>();
             }
-            cameraRoot.localPosition = origin;
+            if (shake == null) yield break;
+
+            shake.Shake(0.5f, shakeMagnitude * 0.35f);              // первый толчок
+            yield return new WaitForSeconds(delay);
+            shake.Shake(shakeDuration, shakeMagnitude);             // обвал
+            yield return new WaitForSeconds(shakeDuration * 0.75f);
+            shake.Shake(1.2f, shakeMagnitude * 0.3f);               // афтершок
         }
     }
 }

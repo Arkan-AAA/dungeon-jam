@@ -72,6 +72,7 @@ namespace Jam.EditorTools.Rebuild
             }
 
             AlibiGhostPass.SetupOpenScene(scene);
+            WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
             Save(scene);
             Debug.Log("[ChoirLinks] Хор: found_incubator, табличка АРХИВ (read_stencil), призрак Алиби");
         }

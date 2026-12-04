@@ -29,7 +29,9 @@ namespace Jam.EditorTools.Rebuild
             var inc = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true))
                 .FirstOrDefault(t => t.name.StartsWith("Incubator") && t.name.Contains("Reactor"));
             bool hasIncTrigger = Object.FindObjectsByType<DeepBelow.Gameplay.FlagTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(f => f != null && f.transform.root.name != Root)   // свои прошлые объекты не считаем: корень пересоздаётся
                 .Any(f => new SerializedObject(f).FindProperty("flagId").stringValue == "found_incubator");
+            Debug.Log($"[ChoirLinks] инкубатор: {(inc != null ? inc.name : "нет")}, готовый триггер found_incubator: {hasIncTrigger}");
             if (inc != null && !hasIncTrigger)
             {
                 var b = Bounds(inc);
@@ -40,6 +42,7 @@ namespace Jam.EditorTools.Rebuild
 
             // Табличка АРХИВ: на постаменте у прохода, между входом и алтарями, ближе к алтарям.
             bool hasStencil = Object.FindObjectsByType<DeepBelow.Gameplay.Note>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(n => n != null && n.transform.root.name != Root)
                 .Any(n => new SerializedObject(n).FindProperty("noteId").stringValue == "z3_note_03");
             if (!hasStencil)
             {

@@ -42,13 +42,6 @@ namespace DeepBelow.UI
                 CloseSettings();
         }
 
-        public void NewGame()
-        {
-            if (busy) return;
-            busy = true;
-            StartCoroutine(StartGame());
-        }
-
         public void OpenSettings()
         {
             if (settingsPanel != null) settingsPanel.SetActive(true);
@@ -67,6 +60,29 @@ namespace DeepBelow.UI
         public void Quit()
         {
             Application.Quit();
+        }
+
+        public void NewGame()
+        {
+            if (busy) return;
+            busy = true;
+            StartCoroutine(StartGame());
+        }
+
+        public void ContinueGame()
+        {
+            if (busy || !SaveSystem.HasSave()) return;
+            busy = true;
+            StartCoroutine(ContinueRoutine());
+        }
+
+        private IEnumerator ContinueRoutine()
+        {
+            if (group != null) yield return Fade(1f, 0f, fadeTime);
+            if (!SaveSystem.Load()) { NewGame(); yield break; }
+            string scene = SaveSystem.SceneForZone(GameState.Zone);
+            if (Application.CanStreamedLevelBeLoaded(scene)) SceneManager.LoadScene(scene);
+            else if (Application.CanStreamedLevelBeLoaded(fallbackScene)) SceneManager.LoadScene(fallbackScene);
         }
 
         private IEnumerator StartGame()

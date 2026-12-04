@@ -44,7 +44,6 @@ namespace DeepBelow.Core
             }
             chosen = true;
             GameState.SetFlag(endingId);
-            SaveSystem.MarkFinished();
             onEndingChosen?.Invoke(endingId);
             StartCoroutine(LoadEnding());
         }
@@ -52,6 +51,7 @@ namespace DeepBelow.Core
         private IEnumerator LoadEnding()
         {
             if (loadDelay > 0f) yield return new WaitForSeconds(loadDelay);
+            SaveSystem.MarkFinished();
             if (Application.CanStreamedLevelBeLoaded(endingScene))
                 SceneManager.LoadScene(endingScene);
             else

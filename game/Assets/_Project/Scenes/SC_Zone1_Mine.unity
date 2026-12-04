@@ -5253,7 +5253,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b05eb4d8765baff48b207c63ff4109ad, type: 3}
   - {fileID: 8300000, guid: 62714a81cca034540b3443f3c188505f, type: 3}
   - {fileID: 8300000, guid: 9514a90916749a143aa36c6a407f0bca, type: 3}
-  defaultFade: 2
+  defaultFade: 2.5
   duckDb: 6
 --- !u!4 &500799368
 Transform:
@@ -5284,7 +5284,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -6151,6 +6151,7 @@ GameObject:
   - component: {fileID: 596412006}
   - component: {fileID: 596412005}
   - component: {fileID: 596412004}
+  - component: {fileID: 596412010}
   m_Layer: 0
   m_Name: Fade
   m_TagString: Untagged
@@ -6267,6 +6268,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &596412010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596412003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d168fcb2c8d34a06a42367a83ce33f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.UI.FadeUI
+  group: {fileID: 596412005}
+  defaultSeconds: 0.8
+  startOpaque: 0
 --- !u!1 &611145790
 GameObject:
   m_ObjectHideFlags: 0
@@ -7222,6 +7238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Core.ScenePortal
   sceneName: SC_Zone2_Office
   requireFlag: 
+  fadeSeconds: 0.8
 --- !u!65 &872268667
 BoxCollider:
   m_ObjectHideFlags: 0

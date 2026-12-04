@@ -128,7 +128,9 @@ namespace DeepBelow.UI
             var body = UiKit.Label("Body", panel, UiStrings.Get("ui_credits"), theme.serif, 30, UiTheme.Bone, TextAnchor.UpperLeft);
             body.lineSpacing = 1.25f;
             body.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiKit.PlaceTopLeft(body.rectTransform, UiKit.LeftMargin, 350f, 1100f, 480f);
+            // Девять строк титров при 30 pt и межстрочном 1.25 — ~485 px: 480 обрезало последнюю строку.
+            body.verticalOverflow = VerticalWrapMode.Overflow;
+            UiKit.PlaceTopLeft(body.rectTransform, UiKit.LeftMargin, 340f, 1100f, 505f);
             creditsBack = UiKit.MenuItem(panel, theme, UiStrings.Get("ui_settings_back"), 860f, ShowMain, sfx);
             UiKit.ChainNavigation(creditsBack);
             creditsPanel.SetActive(false);

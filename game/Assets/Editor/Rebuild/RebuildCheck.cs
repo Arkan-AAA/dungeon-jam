@@ -70,6 +70,37 @@ namespace Jam.EditorTools.Rebuild
             ("09_gallery_end", new Vector3(0f, 1.7f, 48f), new Vector3(0f, 1.6f, 60f)),
         };
 
+        // Хор: тамбур → неф → инкубатор (слева) → шкаф АРХИВ (справа) → к алтарям.
+        private static readonly Vector3[] ChoirMain =
+        {
+            new Vector3(0f, 0f, -18.6f), new Vector3(0f, 0f, -16f), new Vector3(0f, 0f, -12f), new Vector3(0f, 0f, -6f),
+            new Vector3(0f, 0f, 0f), new Vector3(-10f, 0f, 0f), new Vector3(-16.5f, 0f, 1f), new Vector3(-10f, 0f, 0f),
+            new Vector3(10f, 0f, 0f), new Vector3(16.5f, 0f, 1f), new Vector3(10f, 0f, 0f), new Vector3(0f, 0f, 4f),
+            new Vector3(-4.8f, 0f, 6.2f), new Vector3(0f, 0f, 4f), new Vector3(4.8f, 0f, 6.2f),
+        };
+        private static readonly (string name, Vector3 pos, Vector3 look)[] ChoirShots =
+        {
+            ("01_entry_seal", new Vector3(0f, 1.7f, -18.6f), new Vector3(0f, 1.8f, -12f)),
+            ("02_nave", new Vector3(0f, 1.7f, -13f), new Vector3(0f, 4f, 8f)),
+            ("03_nave_up", new Vector3(0f, 1.7f, -6f), new Vector3(0f, 12f, 4f)),
+            ("04_incubator", new Vector3(-12f, 1.7f, 0.5f), new Vector3(-19f, 1.2f, 1f)),
+            ("05_archive_stencil", new Vector3(13f, 1.7f, 0.5f), new Vector3(18.8f, 1.5f, 1f)),
+            ("06_core_altars", new Vector3(0f, 1.7f, 1f), new Vector3(0f, 2.2f, 11f)),
+            ("07_alibi_note", new Vector3(0f, 1.7f, -17f), new Vector3(0.9f, 0.1f, -14.4f)),
+        };
+
+        [MenuItem("Jam/Rebuild Zones/Проверить Хор")]
+        public static void Choir()
+        {
+            EditorSceneManager.OpenScene(RebuildChoir.ScenePath, OpenSceneMode.Single);
+            int problems = Route("Хор", ChoirMain);
+            Shots("choir", ChoirShots);
+            Ghost("choir", new Vector3(-2f, 0f, -7f), new Vector3(0f, 1.7f, -13f), GameObject.Find("Trigger_FoundIncubator"));
+            Debug.Log(problems == 0
+                ? "[RebuildCheck] Хор: маршрут чистый"
+                : $"[RebuildCheck] Хор: проблем на маршруте — {problems}");
+        }
+
         [MenuItem("Jam/Rebuild Zones/Проверить Контору")]
         public static void Office()
         {

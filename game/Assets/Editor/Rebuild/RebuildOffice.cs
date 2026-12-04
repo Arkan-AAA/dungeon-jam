@@ -740,6 +740,11 @@ namespace Jam.EditorTools.Rebuild
 
         private static void BakeNavMesh()
         {
+            // Старая поверхность из Gallery_35x12 (корень сохраняется ради Слухача) держит навмеш прямо в сцене:
+            // NavMeshData вне ассета пишется только бинарно, и из-за неё вся сцена сохранялась бинарной.
+            // Навмеш Слухачу теперь даёт только Gallery_Nav.
+            foreach (var old in Object.FindObjectsByType<NavMeshSurface>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Object.DestroyImmediate(old);
             var surface = gallery.gameObject.AddComponent<NavMeshSurface>();
             surface.collectObjects = CollectObjects.Children;
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;

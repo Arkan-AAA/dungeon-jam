@@ -46,12 +46,70 @@ namespace Jam.EditorTools.Rebuild
             ("10_door", new Vector3(0f, 1.7f, 38.6f), new Vector3(0f, 1.3f, 43f)),
         };
 
+        // Контора: ламповая → вокруг стола → гермозатвор → галерея → арка в Хор; ветка в щитовую.
+        private static readonly Vector3[] OfficeMain =
+        {
+            new Vector3(0f, 0f, 1.5f), new Vector3(0f, 0f, 5f), new Vector3(0f, 0f, 9f), new Vector3(-2.6f, 0f, 11f),
+            new Vector3(-2.6f, 0f, 17f), new Vector3(0f, 0f, 19.5f), new Vector3(0f, 0f, 23f), new Vector3(0f, 0f, 28f),
+            new Vector3(0f, 0f, 36f), new Vector3(0f, 0f, 44f), new Vector3(0f, 0f, 52f), new Vector3(0f, 0f, 58f), new Vector3(0f, 0f, 62f),
+        };
+        private static readonly Vector3[] OfficeSide =
+        {
+            new Vector3(0f, 0f, 9f), new Vector3(6f, 0f, 12f), new Vector3(9f, 0f, 12f), new Vector3(13.5f, 0f, 12f),
+        };
+        private static readonly (string name, Vector3 pos, Vector3 look)[] OfficeShots =
+        {
+            ("01_lamproom", new Vector3(0f, 1.7f, 1.3f), new Vector3(-2.5f, 1.3f, 4f)),
+            ("02_office_overview", new Vector3(0f, 1.7f, 6.8f), new Vector3(0f, 1.0f, 16f)),
+            ("03_desk", new Vector3(1.6f, 1.7f, 11.8f), new Vector3(0f, 0.9f, 14f)),
+            ("04_safe_tally", new Vector3(-6.8f, 1.7f, 18.4f), new Vector3(-9.6f, 1.4f, 18.6f)),
+            ("05_aigul_workbench", new Vector3(3f, 1.7f, 12f), new Vector3(8f, 1.0f, 17f)),
+            ("06_electrical", new Vector3(11f, 1.7f, 12f), new Vector3(16.5f, 1.4f, 12.5f)),
+            ("07_blast_door", new Vector3(0f, 1.7f, 18f), new Vector3(0f, 1.3f, 23f)),
+            ("08_gallery", new Vector3(0f, 1.7f, 25f), new Vector3(0f, 1.3f, 40f)),
+            ("09_gallery_end", new Vector3(0f, 1.7f, 48f), new Vector3(0f, 1.6f, 60f)),
+        };
+
+        [MenuItem("Jam/Rebuild Zones/Проверить Контору")]
+        public static void Office()
+        {
+            EditorSceneManager.OpenScene(RebuildOffice.ScenePath, OpenSceneMode.Single);
+            int problems = Route("Контора/основной", OfficeMain) + Route("Контора/щитовая", OfficeSide);
+            Shots("office", OfficeShots);
+            Ghost("office", new Vector3(-1.2f, 0f, 23.5f), new Vector3(0f, 1.7f, 18f), GameObject.Find("BlastDoor_Hinge"));
+            Debug.Log(problems == 0
+                ? "[RebuildCheck] Контора: маршрут чистый"
+                : $"[RebuildCheck] Контора: проблем на маршруте — {problems}");
+        }
+
+        /// <summary>Кадр с призраком Алиби: поставить его в позу подсказки (как в игре) и снять с точки игрока.</summary>
+        public static void Ghost(string prefix, Vector3 at, Vector3 eye, GameObject target)
+        {
+            var g = Object.FindFirstObjectByType<DeepBelow.Gameplay.AlibiGhost>(FindObjectsInactive.Include);
+            if (g == null) { Debug.LogError("[RebuildCheck] нет AlibiGhost в сцене"); return; }
+            var t = g.transform;
+            Vector3 oldPos = t.position; Quaternion oldRot = t.rotation;
+            Vector3 d = eye - at; d.y = 0f;
+            t.SetPositionAndRotation(at, Quaternion.LookRotation(d.normalized));
+            var rends = g.GetComponentsInChildren<Renderer>(true);
+            var block = new MaterialPropertyBlock();
+            block.SetFloat("_Fade", 1f);
+            foreach (var r in rends) { r.enabled = true; r.SetPropertyBlock(block); }
+            var lamp = g.GetComponentInChildren<Light>(true);
+            if (lamp != null) lamp.enabled = true;
+            if (g.Bind()) g.Pose(eye, target != null ? target.transform.position : (Vector3?)null, 1f, Vector3.zero);
+            Shots(prefix, new[] { ("99_alibi_ghost", eye, at + Vector3.up * 1.3f) });
+            // Сцену не сохраняем — поза только для кадра.
+            t.SetPositionAndRotation(oldPos, oldRot);
+        }
+
         [MenuItem("Jam/Rebuild Zones/Проверить Штольню")]
         public static void Mine()
         {
             var scene = EditorSceneManager.OpenScene(RebuildMine.ScenePath, OpenSceneMode.Single);
             int problems = Route("Штольня/левая", MineLeft) + Route("Штольня/правая", MineRight);
             Shots("mine", MineShots);
+            Ghost("mine", new Vector3(0f, 0f, 8f), new Vector3(0f, 1.7f, 2f), GameObject.Find("Lamp_Tunnel_Deep"));
             Debug.Log(problems == 0
                 ? "[RebuildCheck] Штольня: маршрут чистый"
                 : $"[RebuildCheck] Штольня: проблем на маршруте — {problems}");
@@ -66,6 +124,11 @@ namespace Jam.EditorTools.Rebuild
             // Завал до обвала в редакторе включён (выключается в Awake) — не считаем его преградой.
             foreach (var rf in Object.FindObjectsByType<DeepBelow.Gameplay.Rockfall>(FindObjectsSortMode.None))
                 foreach (var c in rf.GetComponentsInChildren<Collider>(true)) ignore.Add(c);
+            // Двери (гермозатвор, сейф) открываются в игре; Слухач ходит сам.
+            foreach (var dr in Object.FindObjectsByType<DeepBelow.Gameplay.Door>(FindObjectsSortMode.None))
+                foreach (var c in dr.GetComponentsInChildren<Collider>(true)) ignore.Add(c);
+            foreach (var l in Object.FindObjectsByType<DeepBelow.Enemy.ListenerAI>(FindObjectsSortMode.None))
+                foreach (var c in l.GetComponentsInChildren<Collider>(true)) ignore.Add(c);
             const float r = 0.35f;
             int problems = 0;
             for (int i = 0; i < points.Count; i++)

@@ -64,6 +64,7 @@ namespace Jam.EditorTools.Rebuild
             BuildGameplay(kept);
             BuildLightAndPost();
 
+            AlibiGhostPass.SetupOpenScene(scene);   // призрак Алиби на репликах Голоса
             Save(scene);
             Debug.Log($"[RebuildMine] Штольня пересобрана: {world.GetComponentsInChildren<Transform>().Length} объектов мира, "
                       + $"{Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length} источников света");

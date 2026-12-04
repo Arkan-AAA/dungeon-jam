@@ -32,11 +32,15 @@ namespace DeepBelow.Audio
         private readonly Dictionary<string, float> waited = new Dictionary<string, float>();
         private ListenerAI[] listeners;
         private float nextListenerScan;
+        private bool wasChasing;
 
         private void Update()
         {
             if (voice == null || entries == null || EndingManager.ChosenEnding != null) return;
-            if (voice.IsPlaying || ListenerChasing()) return;
+            bool chasing = ListenerChasing();
+            if (wasChasing && !chasing) KeepOnlyLatestPending();
+            wasChasing = chasing;
+            if (voice.IsPlaying || chasing) return;
 
             foreach (Entry entry in entries)
             {
@@ -53,6 +57,18 @@ namespace DeepBelow.Audio
                 waited[entry.flag] = t;
                 if (t >= window) done.Add(entry.flag);
             }
+        }
+
+        /// <summary>После погони — не пачка: из накопившихся реплик остаётся одна, последняя по маршруту.</summary>
+        private void KeepOnlyLatestPending()
+        {
+            Entry keep = null;
+            foreach (Entry entry in entries)
+                if (entry != null && !string.IsNullOrEmpty(entry.flag) && !done.Contains(entry.flag) && GameState.HasFlag(entry.flag))
+                {
+                    if (keep != null) done.Add(keep.flag);
+                    keep = entry;
+                }
         }
 
         private bool ListenerChasing()

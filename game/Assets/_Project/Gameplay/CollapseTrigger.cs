@@ -1,3 +1,6 @@
+using System.Collections;
+using DeepBelow.Audio;
+using DeepBelow.Core;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -15,8 +18,19 @@ namespace DeepBelow.Gameplay
         [SerializeField] private AudioSource rumble;
         [SerializeField] private float delay = 0.3f;
         [SerializeField] private UnityEvent onCollapse;
+        [Tooltip("Камера для тряски (CameraRoot).")]
+        [SerializeField] private Transform cameraRoot;
+        [Tooltip("Длительность тряски, сек.")]
+        [SerializeField] private float shakeDuration = 1.2f;
+        [Tooltip("Амплитуда тряски.")]
+        [SerializeField] private float shakeMagnitude = 0.35f;
+        [Tooltip("Музыка для погони (mus_pursuit).")]
+        [SerializeField] private MusicDirector music;
+        [Tooltip("Id трека погони.")]
+        [SerializeField] private string pursuitTrack = "mus_pursuit";
 
         private bool triggered;
+        private Vector3 originalCamPos;
 
         public bool HasCollapsed { get; private set; }
 
@@ -35,6 +49,8 @@ namespace DeepBelow.Gameplay
             if (triggered || other.GetComponentInParent<PlayerMotor>() == null) return;
             triggered = true;
             if (rumble != null) rumble.Play();
+            if (music != null && !string.IsNullOrEmpty(pursuitTrack)) music.Play(pursuitTrack);
+            if (cameraRoot != null) StartCoroutine(ShakeCamera());
             Invoke(nameof(Collapse), delay);
         }
 
@@ -44,5 +60,24 @@ namespace DeepBelow.Gameplay
             HasCollapsed = true;
             onCollapse?.Invoke();
         }
+
+        private IEnumerator ShakeCamera()
+        {
+            if (cameraRoot == null) yield break;
+            Vector3 origin = cameraRoot.localPosition;
+            float elapsed = 0f;
+            while (elapsed < shakeDuration)
+            {
+                elapsed += Time.deltaTime;
+                float k = 1f - (elapsed / shakeDuration);
+                cameraRoot.localPosition = origin + new Vector3(
+                    (Random.value * 2f - 1f) * shakeMagnitude * k,
+                    (Random.value * 2f - 1f) * shakeMagnitude * k,
+                    0f);
+                yield return null;
+            }
+            cameraRoot.localPosition = origin;
+        }
     }
 }
+

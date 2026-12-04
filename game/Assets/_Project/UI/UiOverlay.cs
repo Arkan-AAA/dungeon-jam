@@ -40,24 +40,39 @@ namespace DeepBelow.UI
             if (Current == this) Current = null;
         }
 
+        private Dictionary<string, string> uiTexts = new Dictionary<string, string>();
+
         private void LoadNotes()
         {
             string path = Path.Combine(Application.streamingAssetsPath, "content", "notes.json");
-            if (!File.Exists(path)) return;
-            try
+            if (File.Exists(path)) try
             {
                 string json = File.ReadAllText(path).TrimStart();
                 if (json.StartsWith("[")) json = "{\"notes\":" + json + "}";
                 var data = JsonUtility.FromJson<NotesFile>(json);
-                if (data?.notes == null) return;
-                foreach (var entry in data.notes)
-                    if (!string.IsNullOrEmpty(entry.id)) notes[entry.id] = entry.body;
+                if (data?.notes != null)
+                    foreach (var entry in data.notes)
+                        if (!string.IsNullOrEmpty(entry.id)) notes[entry.id] = entry.body;
             }
-            catch (System.Exception e)
+            catch (System.Exception e) { Debug.LogError($"[UiOverlay] notes.json: {e.Message}"); }
+
+            // ui.json — подсказки и подписи интерфейса.
+            string uiPath = Path.Combine(Application.streamingAssetsPath, "content", "ui.json");
+            if (!File.Exists(uiPath)) return;
+            try
             {
-                Debug.LogError($"[UiOverlay] notes.json: {e.Message}");
+                string json = File.ReadAllText(uiPath).TrimStart();
+                if (json.StartsWith("[")) json = "{\"entries\":" + json + "}";
+                var data = JsonUtility.FromJson<UiFile>(json);
+                if (data?.entries == null) return;
+                foreach (var entry in data.entries)
+                    if (!string.IsNullOrEmpty(entry.id)) uiTexts[entry.id] = entry.text;
             }
+            catch (System.Exception e) { Debug.LogError($"[UiOverlay] ui.json: {e.Message}"); }
         }
+
+        [System.Serializable] private class UiEntry { public string id; public string text; }
+        [System.Serializable] private class UiFile { public UiEntry[] entries; }
 
         private void OnPromptChanged(string promptId)
         {
@@ -67,6 +82,7 @@ namespace DeepBelow.UI
 
         private static string PromptText(string id)
         {
+            if (Current != null && Current.uiTexts.TryGetValue(id, out var t)) return t;
             switch (id)
             {
                 case "ui_prompt_read": return "[E] прочитать";

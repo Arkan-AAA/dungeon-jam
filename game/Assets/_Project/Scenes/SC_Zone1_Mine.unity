@@ -2472,8 +2472,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5108}
   - component: {fileID: 5109}
-  - component: {fileID: 5110}
   - component: {fileID: 1619364314}
+  - component: {fileID: 1619364315}
   m_Layer: 0
   m_Name: CollapseZone
   m_TagString: Untagged
@@ -2517,24 +2517,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3, y: 2.6, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5110
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4652c164e29a468c9ed0f1c50633c045, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rubble: {fileID: 5102}
-  rumble: {fileID: 1619364314}
-  delay: 0.3
-  onCollapse:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &5111
 GameObject:
   m_ObjectHideFlags: 0
@@ -13331,6 +13313,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1619364315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4652c164e29a468c9ed0f1c50633c045, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Gameplay.CollapseTrigger
+  rubble: {fileID: 0}
+  rumble: {fileID: 1619364314}
+  delay: 0.3
+  onCollapse:
+    m_PersistentCalls:
+      m_Calls: []
+  cameraRoot: {fileID: 5128}
+  shakeDuration: 1.2
+  shakeMagnitude: 0.35
+  music: {fileID: 2105066374}
+  pursuitTrack: mus_pursuit
 --- !u!1 &1626029184
 GameObject:
   m_ObjectHideFlags: 0

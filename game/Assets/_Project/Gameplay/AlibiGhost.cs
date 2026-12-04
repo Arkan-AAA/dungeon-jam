@@ -15,6 +15,11 @@ namespace DeepBelow.Gameplay
         [SerializeField] private AudioSource voice3D;
         [SerializeField] private AudioClip whisper;
         [SerializeField] private AudioClip hit;
+        [Tooltip("Резкий удар, когда призрак проявляется на реплике (пугает, но не каждый раз подряд).")]
+        [SerializeField] private AudioClip appearSting;
+        [SerializeField] private float stingVolume = 0.85f;
+        [Tooltip("Не чаще раза в столько секунд.")]
+        [SerializeField] private float stingCooldown = 6f;
 
         [Header("Появление")]
         [SerializeField] private float fadeIn = 0.6f;
@@ -55,6 +60,7 @@ namespace DeepBelow.Gameplay
         private AudioSource speech;          // реплика Голоса: по её громкости «говорит» (без своего звука)
         private readonly float[] speechSamples = new float[256];
         private float mouth;
+        private float nextSting;
 
         private void Awake()
         {
@@ -88,8 +94,10 @@ namespace DeepBelow.Gameplay
         /// <summary>Подсказка: стоит, смотрит на игрока, показывает на цель (если задана).</summary>
         public void ShowHint(Vector3 position, Vector3? target, float seconds, Transform player, AudioSource speaking = null)
         {
+            bool appearing = !showing && fade < 0.05f;
             speech = speaking;
             Place(position, player);
+            if (appearing) Sting(appearSting, position);
             mode = Mode.Hint;
             IsScare = false;
             pointAt = target;
@@ -110,11 +118,28 @@ namespace DeepBelow.Gameplay
             showing = true;
             fade = 0.85f;   // без плавного проявления
             seenFor = 0f;
-            if (hit != null) AudioSource.PlayClipAtPoint(hit, position + Vector3.up * 1.5f, 1f);   // отдельный источник: удар не обрывается, когда призрак тает
+            Sting(hit != null ? hit : appearSting, position);   // отдельный источник: удар не обрывается, когда призрак тает
             PlayLoop(whisper, 0.8f);
         }
 
         public void Hide() => showing = false;
+
+        /// <summary>Резкий звук появления: почти 2D, чтобы бил по ушам, а не терялся в глубине штольни.</summary>
+        private void Sting(AudioClip clip, Vector3 position)
+        {
+            if (clip == null || Time.time < nextSting) return;
+            nextSting = Time.time + stingCooldown;
+            var go = new GameObject("AlibiSting");
+            go.transform.position = position + Vector3.up * 1.5f;
+            var src = go.AddComponent<AudioSource>();
+            src.clip = clip;
+            src.volume = stingVolume;
+            src.spatialBlend = 0.25f;
+            src.priority = 16;
+            src.pitch = Random.Range(0.94f, 1.06f);
+            src.Play();
+            Destroy(go, clip.length / src.pitch + 0.2f);
+        }
 
         private void Place(Vector3 position, Transform player)
         {

@@ -190,6 +190,10 @@ namespace Jam.EditorTools
             var g = root.AddComponent<AlibiGhost>();
             Set(g, "model", model.transform);
             Set(g, "lamp", lamp);
+            // Шёпота нет (призрак молчит), но появление — резкий удар (nikto, 5 дек).
+            var sting = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/SFX/Alibi/ghost_hit.wav");
+            Set(g, "appearSting", sting);
+            Set(g, "hit", sting);
 
             var saved = PrefabUtility.SaveAsPrefabAsset(root, Prefab);
             Object.DestroyImmediate(root);

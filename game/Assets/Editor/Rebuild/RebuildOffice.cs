@@ -71,6 +71,7 @@ namespace Jam.EditorTools.Rebuild
             powered.gameObject.SetActive(false);
             AlibiGhostPass.SetupOpenScene(scene);   // призрак Алиби на репликах Голоса
             WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
+            MovingPartsPass.SetupOpenScene();     // двери, сейф, диски и обвал должны двигаться
             Save(scene);
             Debug.Log($"[RebuildOffice] Контора пересобрана: {Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length} источников света, "
                       + $"{Fuses.Count} предохранителя");

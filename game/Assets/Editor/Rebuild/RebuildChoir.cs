@@ -66,6 +66,7 @@ namespace Jam.EditorTools.Rebuild
 
             AlibiGhostPass.SetupOpenScene(scene);   // призрак Алиби на репликах Голоса
             WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
+            MovingPartsPass.SetupOpenScene();     // двери, сейф, диски и обвал должны двигаться
             Save(scene);
             Debug.Log($"[RebuildChoir] Хор пересобран: {Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length} источников света");
         }

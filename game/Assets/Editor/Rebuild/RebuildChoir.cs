@@ -357,9 +357,11 @@ namespace Jam.EditorTools.Rebuild
             Box(props, "Incubator_Pier_S", new Vector3(-15.1f, 2.5f, -3.9f), new Vector3(0.5f, 5f, 0.3f), wallMat);
             Box(props, "Incubator_Pier_N", new Vector3(-15.1f, 2.5f, 5.9f), new Vector3(0.5f, 5f, 0.3f), wallMat);
             // Трубы-корни: кристалл питает капсулы.
-            for (int i = 0; i < 5; i++)
-                Beam(props, "Root_Pipe", new Vector3(-21.8f, R(3.5f, 4.8f), R(-3.5f, 5.5f)), new Vector3(-19.2f, 0.4f, -2.2f + (i % 3) * 3f),
-                    R(0.08f, 0.16f), crystalDim, false, true);
+            // Идут от задней стены под потолком к крышкам капсул — не пересекают их спереди.
+            foreach (float cz in new[] { -2.2f, 0.8f, 3.8f })
+            for (int i = 0; i < 2; i++)
+                Beam(props, "Root_Pipe", new Vector3(-21.9f, R(3.9f, 4.8f), cz + (i == 0 ? -0.5f : 0.5f)), new Vector3(-19.6f, 3.05f, cz + (i == 0 ? -0.12f : 0.12f)),
+                    R(0.07f, 0.12f), crystalDim, false, true);
 
             // Три капсулы: разбитая, занятая (Слухач — пятое имя), пустая — с табличкой младшего.
             Prefab("PF_Capsule_Broken", new Vector3(-19.5f, 0f, -2.2f), 90f, props);
@@ -367,12 +369,43 @@ namespace Jam.EditorTools.Rebuild
             var empty = Prefab("PF_Capsule_Empty", new Vector3(-19.5f, 0f, 3.8f), 90f, props);
             Box(props, "Plaque_Empty", new Vector3(-18.7f, 0.42f, 3.8f), new Vector3(0.02f, 0.18f, 0.5f), M("M_Plaque_Akhmetov"),
                 new Vector3(0f, 0f, 0f));
-            Label(props, "Capsule_Number_15", "15", new Vector3(-18.72f, 2.75f, 3.8f), new Vector3(0f, -90f, 0f), 0.22f,
-                new Color(0.75f, 1f, 0.8f));
-            Label(props, "Capsule_Number_5", "5", new Vector3(-18.72f, 2.75f, 0.8f), new Vector3(0f, -90f, 0f), 0.22f,
-                new Color(0.75f, 1f, 0.8f));
+            SegNumber(props, "Capsule_Number_15", "15", new Vector3(-18.72f, 2.75f, 3.8f), greenGlow);
+            SegNumber(props, "Capsule_Number_5", "5", new Vector3(-18.72f, 2.75f, 0.8f), greenGlow);
             Crystals(props, "Crystal_Incubator", new Vector3(-21.8f, 0f, 5.2f), new Vector3(1f, 1f, -0.4f), 8, 0.9f, crystal);
             Box(props, "Incubator_Console", new Vector3(-16.4f, 0.55f, 5.2f), new Vector3(0.6f, 1.1f, 0.8f), alloy, new Vector3(0f, -20f, 0f), true);
+        }
+
+        /// <summary>
+        /// Число из семисегментных цифр на плоскости X = pos.x, лицом к +X (к нефу).
+        /// TextMesh со встроенным шрифтом рисуется поверх стен, поэтому здесь не годится.
+        /// </summary>
+        private static void SegNumber(Transform p, string n, string text, Vector3 pos, Material m)
+        {
+            var g = Group(p, n);
+            const float h = 0.24f, w = 0.13f, t = 0.028f, step = 0.19f;
+            // сегменты a b c d e f g: (смещение по Z, смещение по Y, вертикальный?)
+            var seg = new (float z, float y, bool v)[]
+            {
+                (0f, h / 2f, false), (w / 2f, h / 4f, true), (w / 2f, -h / 4f, true), (0f, -h / 2f, false),
+                (-w / 2f, -h / 4f, true), (-w / 2f, h / 4f, true), (0f, 0f, false),
+            };
+            var map = new Dictionary<char, string>
+            {
+                ['0'] = "abcdef", ['1'] = "bc", ['2'] = "abged", ['3'] = "abgcd", ['4'] = "fgbc",
+                ['5'] = "afgcd", ['6'] = "afgedc", ['7'] = "abc", ['8'] = "abcdefg", ['9'] = "abcdfg",
+            };
+            float z0 = -(text.Length - 1) * step * 0.5f;
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (!map.TryGetValue(text[i], out var on)) continue;
+                foreach (char c in on)
+                {
+                    var s = seg[c - 'a'];
+                    var size = s.v ? new Vector3(0.012f, h / 2f, t) : new Vector3(0.012f, t, w);
+                    Box(g, "Seg", pos + new Vector3(0f, s.y, z0 + i * step + s.z), size, m);
+                }
+            }
+            NoShadows(g.gameObject);
         }
 
         // ------------------------------------------------------------ шкаф АРХИВ
@@ -382,9 +415,10 @@ namespace Jam.EditorTools.Rebuild
             const float h = 4.5f;
             Floor(geo, "Archive_Floor", 15f, 21f, -2f, 4f, floorMat);
             Ceil(geo, "Archive_Ceiling", 15f, 21f, -2f, 4f, h, niche);
-            WallX(geo, "Archive_S", -2f, 15f, 21f, h, +1, alloy);
-            WallX(geo, "Archive_N", 4f, 15f, 21f, h, -1, alloy);
-            WallZ(geo, "Archive_E", 21f, -2f, 4f, h, -1, alloy);
+            // Стены ниши — камень нефа: металлический сплав без отражений уходит в чёрное.
+            WallX(geo, "Archive_S", -2f, 15f, 21f, h, +1, wallMat);
+            WallX(geo, "Archive_N", 4f, 15f, 21f, h, -1, wallMat);
+            WallZ(geo, "Archive_E", 21f, -2f, 4f, h, -1, wallMat);
 
             var cab = Prefab("PF_Archive_Cabinet", new Vector3(19.6f, 0f, 1f), -90f, props);
             if (cab != null)
@@ -440,8 +474,8 @@ namespace Jam.EditorTools.Rebuild
             // Жаровни-лампы смены по бокам лестницы (тёплый свет — люди здесь были).
             foreach (int side in new[] { -1, 1 })
             {
-                Cyl(props, "Brazier", new Vector3(side * 4.2f, 0.45f, 6.4f), new Vector3(0.6f, 0.45f, 0.6f), M("M_Z3_Brazier"), null, true);
-                Ball(props, "Ember", new Vector3(side * 4.2f, 0.92f, 6.4f), new Vector3(0.45f, 0.15f, 0.45f), lampMat);
+                Cyl(props, "Brazier", new Vector3(side * 4.4f, 0.45f, 9.0f), new Vector3(0.6f, 0.45f, 0.6f), M("M_Z3_Brazier"), null, true);
+                Ball(props, "Ember", new Vector3(side * 4.4f, 0.92f, 9.0f), new Vector3(0.45f, 0.15f, 0.45f), lampMat);
             }
         }
 
@@ -486,8 +520,10 @@ namespace Jam.EditorTools.Rebuild
 
             Note(logic, "Note_Foreman_Z3", "z3_note_01", "", new Vector3(-1.4f, 0.51f, -16.4f), new Vector3(0f, 25f, 0f));
             Note(logic, "Note_Alibi_Z3", "z3_note_02", "", new Vector3(0.95f, 0.02f, -14.4f), new Vector3(0f, -30f, 0f));
-            Note(logic, "Stencil_Archive", "z3_note_03", "read_stencil", new Vector3(18.82f, 1.6f, 1f), new Vector3(0f, 0f, 90f),
-                new Vector3(0.35f, 0.012f, 1.0f), "M_Stencil_Archive");
+            // Лист лицом к нефу (−X), надпись по горизонтали: u текстуры → +Z, v → вниз (так трафарет читается прямо).
+            Note(logic, "Stencil_Archive", "z3_note_03", "read_stencil", new Vector3(18.82f, 1.6f, 1f),
+                Quaternion.LookRotation(Vector3.down, Vector3.left).eulerAngles,
+                new Vector3(1.0f, 0.012f, 0.35f), "M_Stencil_Archive");
 
             FlagZone(logic, "Trigger_HeardTruth", "heard_truth", new Vector3(0f, 1.4f, -5f), new Vector3(30f, 3f, 1.2f));
             FlagZone(logic, "FollowedVoice3Trigger", "followed_voice_3", new Vector3(0f, 1.4f, 2.5f), new Vector3(30f, 3f, 1.2f));
@@ -542,22 +578,29 @@ namespace Jam.EditorTools.Rebuild
             Spot(lights, "Core_Spot", new Vector3(0f, 20f, 6f), new Vector3(0f, 2f, 12.5f), new Color(0.7f, 0.55f, 1f), 8f, 30f, 38f, true);
             Point(lights, "Altar_A_Red", new Vector3(-6.2f, 3.4f, 7.6f), new Color(1f, 0.2f, 0.18f), 2.2f, 6f);
             Point(lights, "Altar_B_Violet", new Vector3(6.2f, 3.4f, 7.6f), violet, 2.2f, 6f);
-            Point(lights, "Brazier_L", new Vector3(-4.2f, 1.3f, 6.4f), warm, 1.4f, 5f);
-            Point(lights, "Brazier_R", new Vector3(4.2f, 1.3f, 6.4f), warm, 1.4f, 5f);
+            Point(lights, "Brazier_L", new Vector3(-4.4f, 1.3f, 9.0f), warm, 1.6f, 6f);
+            Point(lights, "Brazier_R", new Vector3(4.4f, 1.3f, 9.0f), warm, 1.6f, 6f);
             Point(lights, "Incubator_Green", new Vector3(-18f, 3f, 1f), new Color(0.35f, 1f, 0.55f), 2.6f, 9f, true);
             Point(lights, "Incubator_Root", new Vector3(-21f, 2f, 5f), violet, 1.2f, 5f);
-            Point(lights, "Archive_Cold", new Vector3(17f, 3.5f, 1f), new Color(0.6f, 0.75f, 1f), 1.8f, 7f);
-            Point(lights, "Nave_Crystal_W1", new Vector3(-13.5f, 2.5f, -9f), violet, 2f, 9f);
-            Point(lights, "Nave_Crystal_W2", new Vector3(-13.5f, 3f, 11f), violet, 2f, 9f);
-            Point(lights, "Nave_Crystal_E1", new Vector3(13.5f, 2.5f, -8f), violet, 2f, 9f);
-            Point(lights, "Nave_Crystal_E2", new Vector3(13.5f, 3f, 10f), violet, 2f, 9f);
-            Point(lights, "Vault_Glow", new Vector3(0f, 18f, 0f), violet, 3f, 16f);
+            Point(lights, "Archive_Cold", new Vector3(17f, 3.5f, 1f), new Color(0.6f, 0.75f, 1f), 3f, 8f);
+            Point(lights, "Archive_Cabinet_Fill", new Vector3(17.6f, 2.2f, 1f), new Color(0.7f, 0.8f, 1f), 2.5f, 4f);
+            Spot(lights, "Archive_Plaque_Spot", new Vector3(16.2f, 3.9f, 1f), new Vector3(18.85f, 1.6f, 1f), new Color(0.75f, 0.85f, 1f), 4f, 7f, 45f);
+            Point(lights, "Nave_Crystal_W1", new Vector3(-13.5f, 2.5f, -9f), violet, 3.2f, 12f);
+            Point(lights, "Nave_Crystal_W2", new Vector3(-13.5f, 3f, 11f), violet, 3.2f, 12f);
+            Point(lights, "Nave_Crystal_E1", new Vector3(13.5f, 2.5f, -8f), violet, 3.2f, 12f);
+            Point(lights, "Nave_Crystal_E2", new Vector3(13.5f, 3f, 10f), violet, 3.2f, 12f);
+            Point(lights, "Vault_Glow", new Vector3(0f, 18f, 0f), violet, 4f, 20f);
+            // Подсветка пола нефа от кристаллов вдоль прохода — без неё низ собора уходит в чёрное.
+            Point(lights, "Nave_Floor_SW", new Vector3(-4.5f, 1.2f, -10f), violet, 1.8f, 9f);
+            Point(lights, "Nave_Floor_SE", new Vector3(4.5f, 1.2f, -10f), violet, 1.8f, 9f);
+            Point(lights, "Nave_Floor_MW", new Vector3(-4.5f, 1.2f, 0f), violet, 1.8f, 9f);
+            Point(lights, "Nave_Floor_ME", new Vector3(4.5f, 1.2f, 0f), violet, 1.8f, 9f);
             Point(lights, "Banners_Fill_W", new Vector3(-4f, 10f, 0f), new Color(0.6f, 0.4f, 1f), 1.4f, 10f);
             Point(lights, "Banners_Fill_E", new Vector3(4f, 10f, 0f), new Color(0.6f, 0.4f, 1f), 1.4f, 10f);
 
-            Atmosphere(new Color(0.1f, 0.07f, 0.16f), 0.035f, new Color(0.06f, 0.045f, 0.085f));
+            Atmosphere(new Color(0.12f, 0.085f, 0.19f), 0.028f, new Color(0.11f, 0.085f, 0.16f));
             var profile = Profile($"{ZonesArtDir}/PP_Choir.asset");
-            Tune(profile, 0.45f, 16f, 10f, new Color(0.96f, 0.9f, 1f), 0.6f, 0.42f, 0.17f);
+            Tune(profile, 0.7f, 16f, 10f, new Color(0.96f, 0.9f, 1f), 0.6f, 0.42f, 0.17f);
             AssignVolume(profile);
         }
     }

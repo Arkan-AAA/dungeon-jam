@@ -75,7 +75,7 @@ namespace Jam.EditorTools.Rebuild
         {
             new Vector3(0f, 0f, -18.6f), new Vector3(0f, 0f, -16f), new Vector3(0f, 0f, -12f), new Vector3(0f, 0f, -6f),
             new Vector3(0f, 0f, 0f), new Vector3(-10f, 0f, 0f), new Vector3(-16.5f, 0f, 1f), new Vector3(-10f, 0f, 0f),
-            new Vector3(10f, 0f, 0f), new Vector3(16.5f, 0f, 1f), new Vector3(10f, 0f, 0f), new Vector3(0f, 0f, 4f),
+            new Vector3(10f, 0f, 0f), new Vector3(16.5f, 0f, 1f), new Vector3(10f, 0f, 0f), new Vector3(4f, 0f, 0f), new Vector3(0f, 0f, 4f),
             new Vector3(-4.8f, 0f, 6.2f), new Vector3(0f, 0f, 4f), new Vector3(4.8f, 0f, 6.2f),
         };
         private static readonly (string name, Vector3 pos, Vector3 look)[] ChoirShots =

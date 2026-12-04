@@ -1,0 +1,25 @@
+start: player (0.1, 0.1, -5.2); voiceDirector=True; dynamic lights=19
+music after 3 s: mus_mine
+  shot 1_start_fwd_dark: mean luma 0.033, black 56%, blown 0.0%
+flashlight on after pickup: True
+  shot 2_start_fwd: mean luma 0.036, black 54%, blown 0.0%
+flashlight light: en=True I=34 R=26 angle=40 shadows=Soft pos=(0.12, 1.78, -5.20) fwd=(0.00, -0.02, 1.00) cam=(0.12, 1.78, -5.20) camfwd=(0.00, -0.02, 1.00)
+  shot 2b_noshadow: mean luma 0.036, black 54%, blown 0.0%
+pipeline=PC_RPAsset quality=PC
+  shot 2c_nolamps: mean luma 0.009, black 95%, blown 0.0%
+  shot 3_start_back: mean luma 0.046, black 54%, blown 0.3%
+PASS rubble blocks the way back: tried to walk to z=-3, stopped at z=2.80
+  shot 4_mid_tunnel: mean luma 0.071, black 32%, blown 0.3%
+  shot 5_door: mean luma 0.097, black 38%, blown 0.1%
+PASS collapse fired; camera shake seen=True; rumble playing seen=True; rockfall played=True
+  shot 5b_door_close: mean luma 0.061, black 40%, blown 0.0%
+door: canInteract=True
+  shot 6_door_open: mean luma 0.061, black 40%, blown 0.0%
+PASS after portal: active scene = SC_Zone2_Office
+PASS segments with no progress: 0 of 30
+voices: z1_voice_tier1_01, z1_voice_tier1_02, z1_voice_tier1_03, z1_voice_tier1_04
+   z1_voice_tier1_01: subtitle active=True text='Здесь темно. Иди на свет. Я жд' center=(0.50,0.21) align=LowerCenter
+   z1_voice_tier1_02: subtitle active=True text='Не туда. Слушай меня. Слева.' center=(0.50,0.21) align=LowerCenter
+   z1_voice_tier1_03: subtitle active=True text='Ты помнишь лифт? Ты держал мен' center=(0.50,0.21) align=LowerCenter
+   z1_voice_tier1_04: subtitle active=True text='Дверь в конце. Открой сам. У м' center=(0.50,0.21) align=LowerCenter
+SUMMARY errors=0 exceptions=0

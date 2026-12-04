@@ -235,8 +235,8 @@ namespace Jam.EditorTools
                 sv = su;
             }
 
-            su = Mathf.Max(0.35f, su);
-            sv = Mathf.Max(0.35f, sv);
+            su = Mathf.Max(1f, su);
+            sv = Mathf.Max(1f, sv);
             var mpb = new MaterialPropertyBlock();
             r.GetPropertyBlock(mpb);
             mpb.SetVector("_BaseMap_ST", new Vector4(su, sv, 0f, 0f));
@@ -368,7 +368,7 @@ namespace Jam.EditorTools
             Point(root.transform, "Incubator_Green", new Vector3(0f, 2.2f, 0.5f), new Color(0.28f, 1f, 0.65f), 2.6f, 8f, false);
             Point(root.transform, "Altar_Left_Red", new Vector3(-9.2f, 2.4f, 0.9f), new Color(1f, 0.18f, 0.12f), 4.2f, 8f, true);
             Point(root.transform, "Altar_Right_Cyan", new Vector3(9.2f, 2.4f, 0.9f), new Color(0.2f, 1f, 1.1f), 4.0f, 8f, true);
-            Point(root.transform, "Entry_Brazier_L", new Vector3(-3.6f, 1.6f, -12.6f), new Color(1f, 0.55f, 0.2f), 2.8f, 7f, false);
+            Point(root.transform, "Entry_Spawn_Fill", new Vector3(0f, 2.0f, -11.5f), new Color(1f, 0.85f, 0.65f), 3.6f, 9f, false);
             Point(root.transform, "Entry_Brazier_R", new Vector3(3.6f, 1.6f, -12.6f), new Color(1f, 0.55f, 0.2f), 2.8f, 7f, false);
 
             // Прожекторы сверху на ядро — «столбы света» из референса.
@@ -1081,6 +1081,16 @@ namespace Jam.EditorTools
                 Pilaster(root, "Pilaster_N_" + (int)x, new Vector3(x, 0f, 19.8f), 3.0f, 0.44f, 0.6f, plaster, woodDark);
                 Pilaster(root, "Pilaster_S_" + (int)x, new Vector3(x, 0f, 0.2f), 3.0f, 0.44f, 0.6f, plaster, woodDark);
             }
+
+            // Входная дверь со стороны Штольни (южная стена).
+            Box(root, "EntryDoor_JambL", new Vector3(-0.85f, 1.25f, 0.22f), new Vector3(0.28f, 2.5f, 0.42f), plaster);
+            Box(root, "EntryDoor_JambR", new Vector3(0.85f, 1.25f, 0.22f), new Vector3(0.28f, 2.5f, 0.42f), plaster);
+            Box(root, "EntryDoor_Lintel", new Vector3(0f, 2.58f, 0.22f), new Vector3(2.1f, 0.32f, 0.48f), plaster);
+            Box(root, "EntryDoor_Leaf", new Vector3(0f, 1.25f, 0.2f), new Vector3(1.7f, 2.5f, 0.08f), woodDark);
+            Box(root, "EntryDoor_Handle", new Vector3(0.62f, 1.25f, 0.25f), new Vector3(0.12f, 0.05f, 0.06f), brass);
+            Box(root, "EntryDoor_Rune", new Vector3(0f, 2.58f, 0.46f), new Vector3(1.6f, 0.1f, 0.03f), rune);
+            CrystalCluster(root, new Vector3(-0.85f, 0.1f, 0.45f), 3, 0.3f, vein);
+            CrystalCluster(root, new Vector3(0.85f, 0.1f, 0.45f), 3, 0.3f, vein);
 
             // Ниши в стенах.
             WallNiche(root, "Niche_W", -12.44f, 10.5f, 1.65f, 2.0f, 1.7f, 1f, woodDark, stone);

@@ -11,6 +11,7 @@
 | `A_Music` | Google Flow (Veo) | Google не претендует на владение, невидимый SynthID | 8 треков музыки и амбиента, `_Project/Audio/Music/` | `docs/AUDIO_MUSIC.md` §5 |
 | `A_Intro` | Тимур (иллюстрации), сборка AI-3 | собственная работа в джеме | 5 кадров пролога, `docs/ART/intro/` | запись в таблице «сделано в джеме» |
 | `A_Trailer` | Тимур (монтаж), Google Flow (музыка) | собственная работа + SynthID | трейлер `docs/trailer.mp4` | `docs/AUDIO_MUSIC.md` §5 |
+| `A_Font_DejaVu` | DejaVu Project | Bitstream Vera + public domain, свободно для встраивания | шрифт интерфейса с кириллицей, `_Project/Art/UI/Fonts/DejaVuSans.ttf` | https://dejavu-fonts.github.io/License.html |
 | | | | | |
 
 ## Сгенерировано ИИ

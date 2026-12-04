@@ -45,7 +45,12 @@ namespace Jam.EditorTools
             PlayerSettings.runInBackground = true;
         }
 
-        private static Font Font() => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        private static Font Font()
+        {
+            // Свой шрифт с кириллицей: встроенный LegacyRuntime в билде показывает пустые буквы.
+            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/UI/Fonts/DejaVuSans.ttf");
+            return font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
 
         private static Text MakeText(Transform parent, string name, string value, int size,
             Vector2 pos, Vector2 sizeDelta, Color color, TextAnchor anchor = TextAnchor.MiddleCenter)
@@ -123,15 +128,18 @@ namespace Jam.EditorTools
             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
             var rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(440, 58);
+            rt.sizeDelta = new Vector2(440, 66);
             rt.anchoredPosition = pos;
 
             var image = go.GetComponent<Image>();
-            image.color = Color.white;
+            image.color = new Color(0.03f, 0.03f, 0.04f, 1f);
 
-            var text = MakeText(go.transform, "Label", label, 25, Vector2.zero,
-                new Vector2(440, 58), new Color(0.88f, 0.85f, 0.80f));
+            var text = MakeText(go.transform, "Label", label, 27, Vector2.zero,
+                new Vector2(440, 66), new Color(0.97f, 0.95f, 0.91f));
             text.raycastTarget = false;
+            var outline = text.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
+            outline.effectDistance = new Vector2(1.2f, -1.2f);
 
             var accent = new GameObject("Accent", typeof(RectTransform), typeof(Image));
             accent.transform.SetParent(go.transform, false);
@@ -147,9 +155,9 @@ namespace Jam.EditorTools
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;
             var colors = button.colors;
-            colors.normalColor = new Color(1f, 1f, 1f, 0.05f);
-            colors.highlightedColor = new Color(1f, 0.87f, 0.66f, 0.18f);
-            colors.pressedColor = new Color(1f, 0.87f, 0.66f, 0.30f);
+            colors.normalColor = new Color(1f, 1f, 1f, 0.30f);
+            colors.highlightedColor = new Color(1f, 0.88f, 0.68f, 0.46f);
+            colors.pressedColor = new Color(1f, 0.90f, 0.72f, 0.60f);
             colors.selectedColor = colors.highlightedColor;
             colors.disabledColor = new Color(1f, 1f, 1f, 0.02f);
             colors.fadeDuration = 0.12f;
@@ -212,9 +220,9 @@ namespace Jam.EditorTools
 
             var menu = canvasGo.AddComponent<MenuController>();
 
-            var start = MenuButton(canvasGo.transform, "START GAME", new Vector2(0, 60), menu.NewGame);
-            MenuButton(canvasGo.transform, "SETTINGS", new Vector2(0, -12), menu.OpenSettings);
-            MenuButton(canvasGo.transform, "QUIT", new Vector2(0, -84), menu.Quit);
+            var start = MenuButton(canvasGo.transform, "НАЧАТЬ ИГРУ", new Vector2(0, 60), menu.NewGame);
+            MenuButton(canvasGo.transform, "НАСТРОЙКИ", new Vector2(0, -12), menu.OpenSettings);
+            MenuButton(canvasGo.transform, "ВЫХОД", new Vector2(0, -84), menu.Quit);
 
             // --- панель настроек ---
             var panel = new GameObject("SettingsPanel", typeof(RectTransform), typeof(Image));
@@ -224,9 +232,9 @@ namespace Jam.EditorTools
             prt.anchoredPosition = Vector2.zero;
             panel.GetComponent<Image>().color = new Color(0.015f, 0.015f, 0.02f, 1f);
 
-            MakeText(panel.transform, "SettingsTitle", "SETTINGS", 34, new Vector2(0, 175),
+            MakeText(panel.transform, "SettingsTitle", "НАСТРОЙКИ", 34, new Vector2(0, 175),
                 new Vector2(600, 60), new Color(0.92f, 0.88f, 0.82f));
-            MakeText(panel.transform, "VolumeLabel", "MASTER VOLUME", 20, new Vector2(0, 95),
+            MakeText(panel.transform, "VolumeLabel", "ГРОМКОСТЬ", 20, new Vector2(0, 95),
                 new Vector2(600, 32), new Color(0.62f, 0.60f, 0.56f));
 
             var sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
@@ -242,7 +250,7 @@ namespace Jam.EditorTools
             foreach (var img in sliderGo.GetComponentsInChildren<Image>())
                 if (img.name == "Fill") img.color = new Color(0.85f, 0.62f, 0.34f);
 
-            MenuButton(panel.transform, "BACK", new Vector2(0, -160), menu.CloseSettings);
+            MenuButton(panel.transform, "НАЗАД", new Vector2(0, -160), menu.CloseSettings);
 
             panel.SetActive(false);
 

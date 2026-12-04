@@ -19,12 +19,12 @@ namespace Jam.EditorTools.Rebuild
     ///     с насечками Архива на камне (ignored_voice_1) → обе ветки сходятся в зале у двери в Контору.
     ///
     /// Сохраняет: игрока, UI, звук, паузу, затемнение, объём, а также Rockfall_Z1, CollapseZone,
-    /// Door_Z1 и FlashlightPickup со всеми ссылками. Остальное пересоздаётся.
+    /// Door_Z1 со всеми ссылками (FlashlightPickup удаляется: герой уже с фонарём). Остальное пересоздаётся.
     /// </summary>
     public static class RebuildMine
     {
         public const string ScenePath = "Assets/_Project/Scenes/SC_Zone1_Mine.unity";
-        private static readonly string[] Kept = { "Rockfall_Z1", "CollapseZone", "Door_Z1", "FlashlightPickup" };
+        private static readonly string[] Kept = { "Rockfall_Z1", "CollapseZone", "Door_Z1" };
 
         private static Material rock, stone, wood, woodOld, metal, metalDark, crystal, seam, puddle, cold, paper, yellow;
         private static Transform world, geo, skin, props, lights, logic;
@@ -527,12 +527,18 @@ namespace Jam.EditorTools.Rebuild
 
             GameObject Get(string n) => kept.FirstOrDefault(k => k.name == n);
 
-            var pickup = Get("FlashlightPickup");
-            if (pickup != null)
+            // Герой очнулся уже с фонарём (nikto, 5 дек): подбора нет, фонарь включён, F работает сразу.
+            foreach (var fp in Object.FindObjectsByType<FlashlightPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Object.DestroyImmediate(fp.gameObject);
+            foreach (var fl in Object.FindObjectsByType<Flashlight>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
-                pickup.transform.SetParent(logic, true);
-                pickup.transform.SetPositionAndRotation(new Vector3(0.9f, 0.1f, -1.4f), Quaternion.Euler(0f, 35f, 0f));
+                fl.enabled = true;
+                var so = new SerializedObject(fl);
+                so.FindProperty("startOn").boolValue = true;
+                so.ApplyModifiedPropertiesWithoutUndo();
             }
+            // Флаг picked_flashlight нужен голосу Офиса (requires) — ставим его сразу на точке пробуждения.
+            FlagZone(logic, "Trigger_HasFlashlight", "picked_flashlight", new Vector3(0f, 1.2f, -2.4f), new Vector3(4f, 3f, 4f));
 
             var rockfall = Get("Rockfall_Z1");
             if (rockfall != null)

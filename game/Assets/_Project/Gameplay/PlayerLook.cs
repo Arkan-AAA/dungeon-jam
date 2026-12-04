@@ -1,3 +1,4 @@
+using DeepBelow.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,7 @@ namespace DeepBelow.Gameplay
     {
         [SerializeField] private InputActionReference lookAction;
         [SerializeField] private Transform cameraRoot;
-        [SerializeField] private float sensitivity = 0.1f;   // градусов на пиксель мыши
+        [SerializeField] private float sensitivity = 0.1f;   // градусов на пиксель мыши; множитель — из настроек (GameSettings)
         [SerializeField] private float minPitch = -80f;
         [SerializeField] private float maxPitch = 80f;
 
@@ -39,7 +40,7 @@ namespace DeepBelow.Gameplay
         {
             if (look == null || cameraRoot == null) return;
             // Дельта мыши уже за кадр, поэтому deltaTime не умножаем.
-            Vector2 delta = look.ReadValue<Vector2>() * sensitivity;
+            Vector2 delta = look.ReadValue<Vector2>() * (sensitivity * GameSettings.LookSensitivity);
             transform.Rotate(0f, delta.x, 0f, Space.Self);
             pitch = Mathf.Clamp(pitch - delta.y, minPitch, maxPitch);
             cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);

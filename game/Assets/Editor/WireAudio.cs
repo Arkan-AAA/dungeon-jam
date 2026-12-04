@@ -109,14 +109,32 @@ namespace Jam.EditorTools
             var flagCue = audioRoot.AddComponent<FlagVoiceCue>();
             var flagSo = new SerializedObject(flagCue);
             flagSo.FindProperty("voice").objectReferenceValue = voiceDirector;
+            ConfigureEntries(flagSo, scene.name);
+            flagSo.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        public static void ConfigureEntries(SerializedObject flagSo, string scene)
+        {
             var entries = flagSo.FindProperty("entries");
-            var pairs = new[]
+            var pairs = scene switch
             {
-                ("read_note_1", "z1_voice_tier1_02"),
-                ("read_journal", "z2_voice_tier2_01"),
-                ("picked_flashlight", "z2_voice_tier2_02"),
-                ("read_protocol", "z2_voice_tier2_03"),
-                ("power_on", "z2_voice_tier2_04"),
+                "SC_Zone1_Mine" => new[] {
+                    ("mine_collapsed", "z1_voice_tier1_02"),
+                    ("followed_voice_1", "z1_voice_tier1_03"),
+                    ("reached_door_z1", "z1_voice_tier1_04") },
+                "SC_Zone2_Office" => new[] {
+                    ("read_journal", "z2_voice_tier2_01"),
+                    ("office_light_on", "z2_voice_tier2_02"),
+                    ("read_protocol", "z2_voice_tier2_03"),
+                    ("met_listener", "z2_voice_tier2_04") },
+                "SC_Zone3_Choir" => new[] {
+                    ("heard_truth", "z3_voice_reveal"),
+                    ("found_incubator", "z3_voice_incubator"),
+                    ("read_stencil", "z3_voice_final") },
+                _ => throw new System.ArgumentException(scene)
             };
             entries.arraySize = pairs.Length;
             for (int i = 0; i < pairs.Length; i++)
@@ -125,10 +143,6 @@ namespace Jam.EditorTools
                 entry.FindPropertyRelative("flag").stringValue = pairs[i].Item1;
                 entry.FindPropertyRelative("voiceId").stringValue = pairs[i].Item2;
             }
-            flagSo.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
         }
 
         private static void WireMenu()

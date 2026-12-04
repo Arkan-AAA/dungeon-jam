@@ -112,6 +112,7 @@ namespace Jam.EditorTools
             cueSo.FindProperty("music").objectReferenceValue = music;
             cueSo.FindProperty("voice").objectReferenceValue = voice;
             cueSo.FindProperty("startTrack").stringValue = track;
+            cueSo.FindProperty("chooseHighestTier").boolValue = scene.name == "SC_Zone3_Choir";
             cueSo.FindProperty("startLines").arraySize = startLines.Length;
             for (int i = 0; i < startLines.Length; i++)
                 cueSo.FindProperty("startLines").GetArrayElementAtIndex(i).stringValue = startLines[i];
@@ -120,25 +121,7 @@ namespace Jam.EditorTools
             var flagsCue = audioRoot.AddComponent<FlagVoiceCue>();
             var flagsSo = new SerializedObject(flagsCue);
             flagsSo.FindProperty("voice").objectReferenceValue = voice;
-            var pairs = new[] // wired voices
-            {
-                ("read_journal", "z2_voice_tier2_01"),
-                ("picked_flashlight", "z2_voice_tier2_02"),
-                ("read_protocol", "z2_voice_tier2_03"),
-                ("power_on", "z2_voice_tier2_04"),
-                ("heard_truth", "z3_voice_reveal"),
-                ("found_incubator", "z3_voice_incubator"),
-                ("end_a", "end_voice_a"),
-                ("end_b", "end_voice_b"),
-                ("reached_altars", "z3_voice_final"),
-            };
-            flagsSo.FindProperty("entries").arraySize = pairs.Length;
-            for (int i = 0; i < pairs.Length; i++)
-            {
-                var entry = flagsSo.FindProperty("entries").GetArrayElementAtIndex(i);
-                entry.FindPropertyRelative("flag").stringValue = pairs[i].Item1;
-                entry.FindPropertyRelative("voiceId").stringValue = pairs[i].Item2;
-            }
+            Jam.EditorTools.WireAudio.ConfigureEntries(flagsSo, scene.name);
             flagsSo.ApplyModifiedPropertiesWithoutUndo();
 
             // Голос — по центру снизу, как в Штольне.
@@ -148,22 +131,17 @@ namespace Jam.EditorTools
                 rect.anchorMin = new Vector2(0.5f, 0f);
                 rect.anchorMax = new Vector2(0.5f, 0f);
                 rect.pivot = new Vector2(0.5f, 0f);
-                rect.anchoredPosition = new Vector2(0f, 300f);
+                rect.anchoredPosition = new Vector2(0f, 204f);
             }
 
-            // Триггер у алтарей — реплика z3_voice_final.
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "SC_Zone3_Choir")
+            if (scene.name == "SC_Zone3_Choir")
             {
-                var altarTrigger = new GameObject("AltarTrigger", typeof(BoxCollider), typeof(FlagTrigger));
-                altarTrigger.transform.position = new Vector3(0f, 1f, 13.5f);
-                var ac = altarTrigger.GetComponent<BoxCollider>();
-                ac.isTrigger = true;
-                ac.size = new Vector3(6f, 2f, 2f);
-                var ft = altarTrigger.GetComponent<FlagTrigger>();
-                var ftSo = new SerializedObject(ft);
-                ftSo.FindProperty("flagId").stringValue = "reached_altars";
-                ftSo.ApplyModifiedPropertiesWithoutUndo();
+                var ending = new SerializedObject(Object.FindFirstObjectByType<DeepBelow.Core.EndingManager>());
+                ending.FindProperty("voice").objectReferenceValue = voice;
+                ending.ApplyModifiedPropertiesWithoutUndo();
             }
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
     }
 }

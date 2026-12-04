@@ -30,7 +30,6 @@ namespace DeepBelow.Gameplay
         [SerializeField] private string pursuitTrack = "mus_pursuit";
 
         private bool triggered;
-        private Vector3 originalCamPos;
 
         public bool HasCollapsed { get; private set; }
 
@@ -58,6 +57,7 @@ namespace DeepBelow.Gameplay
         {
             if (rubble != null) rubble.SetActive(true);
             HasCollapsed = true;
+            GameState.SetFlag("mine_collapsed");
             onCollapse?.Invoke();
         }
 
@@ -80,4 +80,3 @@ namespace DeepBelow.Gameplay
         }
     }
 }
-

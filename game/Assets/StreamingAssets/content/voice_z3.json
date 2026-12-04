@@ -38,7 +38,7 @@
   {
     "id": "z3_voice_incubator",
     "tier": 3,
-    "text": "Ты не первый. В той капсуле — тот, кто слушал слишком долго.",
+    "text": "Ты не первый. В той капсуле тот, кто слушал слишком долго.",
     "clip": "z3_voice_incubator.ogg",
     "requires": [],
     "once": true,
@@ -47,10 +47,28 @@
   {
     "id": "z3_voice_final",
     "tier": 3,
-    "text": "Скажи что-нибудь. Я хочу услышать ещё один голос.",
+    "text": "Скажи что-нибудь... Я хочу услышать ещё один голос.",
     "clip": "z3_voice_final.ogg",
     "requires": [],
     "once": true,
     "priority": 8
+  },
+  {
+    "id": "end_voice_a",
+    "tier": 1,
+    "text": "Тише. Тише. Я не хочу исчезать.",
+    "clip": "end_voice_a.ogg",
+    "requires": ["end_a"],
+    "once": true,
+    "priority": 9
+  },
+  {
+    "id": "end_voice_b",
+    "tier": 1,
+    "text": "Ты просил алиби. Я дал тебе алиби.",
+    "clip": "end_voice_b.ogg",
+    "requires": ["end_b"],
+    "once": true,
+    "priority": 9
   }
 ]

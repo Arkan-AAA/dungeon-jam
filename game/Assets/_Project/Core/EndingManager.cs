@@ -16,6 +16,7 @@ namespace DeepBelow.Core
         public const string EndB = "end_b";
 
         [SerializeField] private string endingScene = "SC_Ending";
+        [SerializeField] private DeepBelow.Narrative.VoiceDirector voice;
         [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Алиби.")]
         [SerializeField] private float loadDelay = 3f;
         [Tooltip("Вызывается сразу после выбора с id концовки: звук, свет капсул, затемнение.")]
@@ -42,8 +43,18 @@ namespace DeepBelow.Core
                 Debug.LogError($"[EndingManager] неизвестная концовка '{endingId}'");
                 return;
             }
+            if (!Application.CanStreamedLevelBeLoaded(endingScene))
+            {
+                Debug.LogError($"[EndingManager] сцена '{endingScene}' не в Build Settings");
+                return;
+            }
             chosen = true;
             GameState.SetFlag(endingId);
+            if (voice != null)
+            {
+                voice.Stop();
+                voice.TryPlay(endingId == EndA ? "end_voice_a" : "end_voice_b");
+            }
             onEndingChosen?.Invoke(endingId);
             StartCoroutine(LoadEnding());
         }
@@ -51,11 +62,9 @@ namespace DeepBelow.Core
         private IEnumerator LoadEnding()
         {
             if (loadDelay > 0f) yield return new WaitForSeconds(loadDelay);
-            SaveSystem.MarkFinished();
-            if (Application.CanStreamedLevelBeLoaded(endingScene))
-                SceneManager.LoadScene(endingScene);
-            else
-                Debug.LogError($"[EndingManager] сцена '{endingScene}' не в Build Settings");
+            while (voice != null && voice.IsPlaying) yield return null;
+            var load = SceneManager.LoadSceneAsync(endingScene);
+            if (load != null) load.completed += _ => SaveSystem.MarkFinished();
         }
     }
 }

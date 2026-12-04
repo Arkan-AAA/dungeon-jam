@@ -33,7 +33,7 @@ namespace DeepBelow.Narrative
 
         public bool IsPlaying => current != null;
 
-        private void Start()
+        private void Awake()
         {
             if (autoLoadFromStreamingAssets && lines.Count == 0) Load(LocalContent.LoadVoice());
         }
@@ -67,12 +67,13 @@ namespace DeepBelow.Narrative
         public bool TryPlay(string id)
         {
             if (string.IsNullOrEmpty(id) || !lines.TryGetValue(id, out VoiceLine line)) return false;
-            if (line.once && played.Contains(id)) return false;
+            if (line.once && (played.Contains(id) || queue.Contains(line))) return false;
             if (line.tier > GameState.TrustTier) return false;
             if (!HasRequirements(line)) return false;
 
-            queue.Add(line);
-            queue.Sort((a, b) => b.priority.CompareTo(a.priority));
+            int before = queue.FindIndex(other => other.priority < line.priority);
+            if (before < 0) queue.Add(line);
+            else queue.Insert(before, line);
             if (routine == null) routine = StartCoroutine(PlayQueue());
             return true;
         }
@@ -102,10 +103,19 @@ namespace DeepBelow.Narrative
 
                 if (subtitles != null) subtitles.Show(current.text);
                 AudioClip clip = ResolveClip(current);
-                if (voiceSource != null && clip != null) voiceSource.PlayOneShot(clip);
+                if (voiceSource != null && clip != null)
+                {
+                    voiceSource.clip = clip;
+                    voiceSource.Play();
+                }
                 if (current.once) played.Add(current.id);
 
-                yield return new WaitForSeconds(Duration(current, clip));
+                if (voiceSource != null && clip != null)
+                {
+                    do { yield return null; }
+                    while (AudioListener.pause || voiceSource.isPlaying);
+                }
+                else yield return new WaitForSeconds(Duration(current, null));
 
                 if (subtitles != null) subtitles.Hide();
                 GameEvents.RaiseLineFinished(current.id);

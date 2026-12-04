@@ -4826,6 +4826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   endingScene: SC_Ending
+  voice: {fileID: 1085403424}
   loadDelay: 3
   onEndingChosen:
     m_PersistentCalls:
@@ -7585,6 +7586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lamp: {fileID: 30332}
   startOn: 1
+  flagOnSwitchOn: 
   toggleAction:
     m_Name: Flashlight
     m_Type: 1
@@ -23159,23 +23161,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Audio.FlagVoiceCue
   voice: {fileID: 1085403424}
   entries:
-  - flag: read_journal
-    voiceId: z2_voice_tier2_01
-  - flag: picked_flashlight
-    voiceId: z2_voice_tier2_02
-  - flag: read_protocol
-    voiceId: z2_voice_tier2_03
-  - flag: power_on
-    voiceId: z2_voice_tier2_04
   - flag: heard_truth
     voiceId: z3_voice_reveal
   - flag: found_incubator
     voiceId: z3_voice_incubator
-  - flag: end_a
-    voiceId: end_voice_a
-  - flag: end_b
-    voiceId: end_voice_b
-  - flag: reached_altars
+  - flag: read_stencil
     voiceId: z3_voice_final
 --- !u!114 &553722474
 MonoBehaviour:
@@ -23197,6 +23187,7 @@ MonoBehaviour:
   - z3_voice_tier1_01
   - z3_voice_tier2_01
   - z3_voice_tier3_01
+  chooseHighestTier: 1
 --- !u!4 &553722475
 Transform:
   m_ObjectHideFlags: 0
@@ -41736,7 +41727,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1320206151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63138,7 +63129,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 300}
+  m_AnchoredPosition: {x: 0, y: 204}
   m_SizeDelta: {x: 1500, y: 200}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &2112990235

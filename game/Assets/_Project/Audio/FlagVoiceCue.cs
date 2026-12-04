@@ -26,7 +26,7 @@ namespace DeepBelow.Audio
 
         private void Update()
         {
-            if (voice == null || entries == null) return;
+            if (voice == null || entries == null || EndingManager.ChosenEnding != null) return;
             foreach (Entry entry in entries)
             {
                 if (entry == null || string.IsNullOrEmpty(entry.flag) || string.IsNullOrEmpty(entry.voiceId)) continue;

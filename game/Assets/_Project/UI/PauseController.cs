@@ -20,6 +20,7 @@ namespace DeepBelow.UI
         private InputAction pauseAction;
         private bool paused;
         private float savedTimeScale = 1f;
+        private bool savedAudioPause;
 
         public bool IsPaused => paused;
 
@@ -55,6 +56,8 @@ namespace DeepBelow.UI
             paused = true;
             savedTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
             Time.timeScale = 0f;
+            savedAudioPause = AudioListener.pause;
+            AudioListener.pause = true;
             SetPlayerActive(false);
             if (panel != null) panel.SetActive(true);
             onPaused?.Invoke();
@@ -65,6 +68,7 @@ namespace DeepBelow.UI
             if (!paused) return;
             paused = false;
             Time.timeScale = savedTimeScale;
+            AudioListener.pause = savedAudioPause;
             if (panel != null) panel.SetActive(false);
             SetPlayerActive(true);
             onResumed?.Invoke();

@@ -1,5 +1,8 @@
 [
   "started",
+  "mine_collapsed",
+  "office_light_on",
+  "reached_door_z1",
   "seen_intro",
   "picked_flashlight",
   "read_note_1",

@@ -8,6 +8,7 @@ namespace DeepBelow.Gameplay
     {
         [SerializeField] private Light lamp;
         [SerializeField] private bool startOn;
+        [SerializeField] private string flagOnSwitchOn;
         // F нет в InputSystem_Actions (зона Архитектора), поэтому действие задано здесь.
         [SerializeField] private InputAction toggleAction = new InputAction("Flashlight", InputActionType.Button, "<Keyboard>/f");
         [SerializeField] private float clickNoise = 0.5f;
@@ -46,6 +47,7 @@ namespace DeepBelow.Gameplay
         {
             if (lamp == null) return;
             lamp.enabled = !lamp.enabled;
+            if (lamp.enabled) DeepBelow.Core.GameState.SetFlag(flagOnSwitchOn);
             impulseUntil = Time.time + impulseDuration;
         }
     }

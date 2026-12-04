@@ -16,11 +16,13 @@ namespace DeepBelow.UI
         [SerializeField] private string fallbackScene = "SC_Zone1_Mine";
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private Slider volumeSlider;
+        [SerializeField] private Button continueButton;
 
         private bool busy;
 
         private void Start()
         {
+            if (continueButton != null) continueButton.interactable = SaveSystem.HasSave();
             if (volumeSlider != null)
             {
                 volumeSlider.SetValueWithoutNotify(AudioListener.volume);
@@ -79,7 +81,13 @@ namespace DeepBelow.UI
         private IEnumerator ContinueRoutine()
         {
             if (group != null) yield return Fade(1f, 0f, fadeTime);
-            if (!SaveSystem.Load()) { NewGame(); yield break; }
+            if (!SaveSystem.Load())
+            {
+                busy = false;
+                if (continueButton != null) continueButton.interactable = false;
+                if (group != null) yield return Fade(0f, 1f, fadeTime);
+                yield break;
+            }
             string scene = SaveSystem.SceneForZone(GameState.Zone);
             if (Application.CanStreamedLevelBeLoaded(scene)) SceneManager.LoadScene(scene);
             else if (Application.CanStreamedLevelBeLoaded(fallbackScene)) SceneManager.LoadScene(fallbackScene);

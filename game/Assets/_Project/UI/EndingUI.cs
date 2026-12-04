@@ -39,7 +39,7 @@ namespace DeepBelow.UI
                     endings[pair.Key] = pair.Value;
                 }
             }
-            Hide();
+            if (panel != gameObject) Hide();
         }
 
         private void Start()
@@ -95,7 +95,15 @@ namespace DeepBelow.UI
         private IEnumerator ShowCreditsAfterDelay()
         {
             yield return new WaitForSecondsRealtime(creditsDelay);
-            if (credits != null) credits.text = creditsText;
+            var ui = LocalContent.LoadUi();
+            if (ui.TryGetValue("ui_epilogue", out string story) && body != null)
+            {
+                body.text = story;
+                yield return new WaitForSecondsRealtime(Mathf.Max(creditsDelay, story.Length / 13f));
+                body.text = string.Empty;
+            }
+            if (credits != null)
+                credits.text = ui.TryGetValue("ui_credits", out string names) ? names : creditsText;
         }
 
         private static string ResolveTierText(EndingEntry entry, int tier)

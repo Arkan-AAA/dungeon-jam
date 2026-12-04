@@ -22,14 +22,14 @@ namespace Jam.EditorTools.Rebuild
         // Основной маршрут: левая ветка (за голосом) и правая (тишина).
         private static readonly Vector3[] MineLeft =
         {
-            new Vector3(0f, 0f, -2.4f), new Vector3(0f, 0f, 3f), new Vector3(0f, 0f, 10f), new Vector3(0f, 0f, 14f),
-            new Vector3(0f, 0f, 21f), new Vector3(0f, 0f, 25f), new Vector3(-8f, 0f, 25f), new Vector3(-12f, 0f, 25f),
-            new Vector3(-12f, 0f, 33f), new Vector3(-12f, 0f, 40f), new Vector3(-4f, 0f, 40f), new Vector3(0f, 0f, 40f),
+            new Vector3(0f, 0f, -2.4f), new Vector3(0f, 0f, 3f), new Vector3(0f, 0f, 7f), new Vector3(0f, 0f, 11f),
+            new Vector3(0f, 0f, 17f), new Vector3(0f, 0f, 23f), new Vector3(-2.25f, 0f, 26f), new Vector3(-2.25f, 0f, 30f),
+            new Vector3(-2.25f, 0f, 34.5f), new Vector3(-1.5f, 0f, 37f), new Vector3(0f, 0f, 40f),
         };
         private static readonly Vector3[] MineRight =
         {
-            new Vector3(0f, 0f, 25f), new Vector3(8f, 0f, 25f), new Vector3(12f, 0f, 25f), new Vector3(12f, 0f, 33f),
-            new Vector3(12f, 0f, 40f), new Vector3(4f, 0f, 40f), new Vector3(0f, 0f, 40f),
+            new Vector3(0f, 0f, 23f), new Vector3(2.25f, 0f, 26f), new Vector3(2.25f, 0f, 30f), new Vector3(2.25f, 0f, 34.5f),
+            new Vector3(1.5f, 0f, 37f), new Vector3(0f, 0f, 40f),
         };
 
         private static readonly (string name, Vector3 pos, Vector3 look)[] MineShots =
@@ -37,13 +37,15 @@ namespace Jam.EditorTools.Rebuild
             ("01_start_forward", new Vector3(0f, 1.7f, -2.4f), new Vector3(0f, 1.4f, 6f)),
             ("02_start_back", new Vector3(0f, 1.7f, -2.4f), new Vector3(0f, 1.6f, -9f)),
             ("03_grotto_note", new Vector3(-1.5f, 1.7f, -1f), new Vector3(-5f, 1.3f, -0.5f)),
-            ("04_tunnel_v5", new Vector3(0.3f, 1.7f, 5.5f), new Vector3(-0.3f, 1.3f, 16f)),
-            ("05_tunnel_cart", new Vector3(0f, 1.7f, 14.5f), new Vector3(0.6f, 1.0f, 22f)),
-            ("06_after_collapse_back", new Vector3(0f, 1.7f, 15f), new Vector3(0f, 1.2f, 10f)),
-            ("07_junction", new Vector3(0f, 1.7f, 22.5f), new Vector3(0f, 1.6f, 28f)),
-            ("08_left_voice", new Vector3(-7f, 1.7f, 25f), new Vector3(-12f, 1.4f, 32f)),
-            ("09_right_quiet", new Vector3(12f, 1.7f, 26f), new Vector3(13f, 1.3f, 30f)),
-            ("10_door", new Vector3(0f, 1.7f, 38.6f), new Vector3(0f, 1.3f, 43f)),
+            ("04_neck", new Vector3(0f, 1.7f, 4f), new Vector3(0f, 1.4f, 16f)),
+            ("05_gallery_ref", new Vector3(0.2f, 1.7f, 10.6f), new Vector3(-0.2f, 1.2f, 24f)),
+            ("06_after_collapse_back", new Vector3(0f, 1.7f, 12f), new Vector3(0f, 1.2f, 6f)),
+            ("07_split", new Vector3(0f, 1.7f, 21.5f), new Vector3(0f, 1.5f, 30f)),
+            ("08_left_voice", new Vector3(-2.25f, 1.7f, 25.2f), new Vector3(-2.25f, 1.3f, 35f)),
+            ("09_right_quiet", new Vector3(2.0f, 1.7f, 26f), new Vector3(3.5f, 1.3f, 29.2f)),
+            ("10_door", new Vector3(0f, 1.7f, 36.8f), new Vector3(0f, 1.3f, 43f)),
+            ("11_gallery_left", new Vector3(1.2f, 1.6f, 15f), new Vector3(-2.3f, 1.3f, 12f)),
+            ("12_gallery_right", new Vector3(-1.2f, 1.6f, 10.8f), new Vector3(2f, 0.9f, 13f)),
         };
 
         // Контора: ламповая → центральный проход исследовательского сектора → гермозатвор → центр галереи к двери инкубатора;

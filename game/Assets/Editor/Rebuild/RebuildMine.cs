@@ -13,10 +13,11 @@ namespace Jam.EditorTools.Rebuild
     /// Штольня «Пятая вертикаль», собранная с нуля (STORY §8.2, GAME_DESIGN §2.2–2.3, ref_01, ref_03).
     ///
     /// Маршрут (+Z — вглубь):
-    ///   Грот пробуждения (камень, каска, фонарь, записка спасателя, заваленный старый ствол за спиной)
-    ///   → штольня с крепью, рельсами, вагонеткой и знаком «V-5» → обвал за спиной
-    ///   → развилка: слева жила светится и зовёт голос (followed_voice_1), справа тихий штрек
-    ///     с насечками Архива на камне (ignored_voice_1) → обе ветки сходятся в зале у двери в Контору.
+    ///   Грот пробуждения (метка старта, лампа, камень, каска, записка спасателя, заваленный ствол за спиной)
+    ///   → горловина (обвал за спиной) → галерея по референсу nikto: красная крепь, лампы в решётках, рельсы
+    ///     с изгибом, вагонетка с рудой, стол под брезентом, «ОПАСНО ОБВАЛ», щиток, кристаллы, лужи
+    ///   → раздвоение вокруг целика: слева рельсы и жила зовёт голос (followed_voice_1), справа тихий штрек
+    ///     с насечками Архива (ignored_voice_1) → обе стороны сходятся в зале у двери в Контору.
     ///
     /// Сохраняет: игрока, UI, звук, паузу, затемнение, объём, а также Rockfall_Z1, CollapseZone,
     /// Door_Z1 со всеми ссылками (FlashlightPickup удаляется: герой уже с фонарём). Остальное пересоздаётся.
@@ -43,6 +44,7 @@ namespace Jam.EditorTools.Rebuild
                 if (kept.All(k => k.name != n)) Debug.LogError($"[RebuildMine] не найден {n} — проверь сцену");
 
             LoadMaterials();
+            LoadRefMaterials();
             world = Root("World_Z1");
             geo = Group(world, "Geometry");
             skin = Group(world, "RockSkin");
@@ -52,8 +54,10 @@ namespace Jam.EditorTools.Rebuild
 
             Avoid.Clear();
             Avoid.Add(new Vector3(-5f, 1.4f, -0.5f));   // записка спасателя
-            Avoid.Add(new Vector3(-1.6f, 1.5f, 8f));    // знак V-5
-            Avoid.Add(new Vector3(13.5f, 1.3f, 30f));   // насечки Архива
+            Avoid.Add(new Vector3(-2.3f, 1.5f, 15.6f)); // знак V-5
+            Avoid.Add(new Vector3(-2.3f, 1.6f, 12.4f)); // табличка «ОПАСНО ОБВАЛ»
+            Avoid.Add(new Vector3(-2.3f, 1.9f, 22.6f)); // стрелка
+            Avoid.Add(new Vector3(3.5f, 1.3f, 29.2f));  // насечки Архива
             Avoid.Add(new Vector3(0f, 1.2f, 42f));      // дверь
 
             BuildGrotto();
@@ -278,6 +282,8 @@ namespace Jam.EditorTools.Rebuild
                 new Vector3(0f, 8f, 2f));
             slab.name = "WakeStone";
             Helmet(new Vector3(-1.3f, 0.05f, -2.7f), 150f);
+            StartMarker(new Vector3(0f, 0f, -2.0f));
+            Lantern("Lantern_Start", new Vector3(0.85f, 0f, -1.2f), 1.1f, 3.6f);
             Rubble(props, new Vector3(-3.6f, 0f, -3.4f), 1.2f, 12, rock);
             Rubble(props, new Vector3(3.8f, 0f, 1.5f), 1.0f, 9, stone);
             Rubble(props, new Vector3(3.2f, 0f, -4.0f), 0.9f, 7, rock);
@@ -294,194 +300,358 @@ namespace Jam.EditorTools.Rebuild
             Box(props, "Seam_Grotto", new Vector3(4.82f, 2.1f, 1.2f), new Vector3(0.05f, 0.12f, 3.2f), seam, new Vector3(18f, 0f, 0f));
         }
 
-        // ------------------------------------------------------------ штольня
+        // ------------------------------------------------------------ штольня по референсу (nikto, 5 дек)
+        //
+        //   горловина z 4.5–10 (узко, здесь обвал за спиной) → галерея z 10–24 (красная крепь, лампы, вагонетка,
+        //   стол под брезентом, знак «ОПАСНО ОБВАЛ», кристаллы) → раздвоение вокруг скального целика z 24–36
+        //   (слева рельсы и разгорающаяся жила — голос, справа тихий штрек с насечками Архива) → зал у двери z 36–42.
+
+        private const float GalleryH = 3.4f;
+
+        private static Material redWood, redPaint, whitePaint, mark, cloth, glassWarm;
+
+        /// <summary>Материал, которого нет в проекте: создаём один раз рядом с остальными (ничего не удаляем).</summary>
+        private static Material EnsureMat(string name, Color color, float smooth)
+        {
+            string path = $"{ArtDir}/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            m.SetColor("_BaseColor", color);
+            m.SetFloat("_Smoothness", smooth);
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
+        private static void LoadRefMaterials()
+        {
+            redWood = EnsureMat("M_Z1_Wood_Red", new Color(0.36f, 0.06f, 0.045f), 0.22f);
+            redPaint = EnsureMat("M_Z1_Paint_Red", new Color(0.62f, 0.07f, 0.06f), 0.3f);
+            whitePaint = EnsureMat("M_Z1_Paint_White", new Color(0.78f, 0.75f, 0.68f), 0.15f);
+            mark = M("M_Z2_Mark");
+            cloth = M("M_Z2_Cloth");
+            glassWarm = M("M_Emissive_WarmLamp");
+        }
+
+        /// <summary>Красная рама крепи поперёк выработки вдоль Z (ref: красные стойки, подкосы, скобы).</summary>
+        private static void RedFrame(float z, float x0, float x1, float h, bool lagging = true)
+        {
+            var g = Group(props, $"Frame_{z:0.#}_{x0:0.#}");
+            float pl = x0 + 0.2f, pr = x1 - 0.2f, cx = (x0 + x1) * 0.5f;
+            Solid(g, "Post_L", new Vector3(pl, h * 0.5f - 0.05f, z), new Vector3(0.26f, h - 0.1f, 0.26f), redWood);
+            Solid(g, "Post_R", new Vector3(pr, h * 0.5f - 0.05f, z), new Vector3(0.26f, h - 0.1f, 0.26f), redWood);
+            Box(g, "Cap", new Vector3(cx, h - 0.2f, z), new Vector3(x1 - x0 - 0.05f, 0.3f, 0.3f), redWood);
+            Beam(g, "Brace_L", new Vector3(pl, h - 0.85f, z), new Vector3(pl + 0.6f, h - 0.33f, z), 0.16f, redWood);
+            Beam(g, "Brace_R", new Vector3(pr, h - 0.85f, z), new Vector3(pr - 0.6f, h - 0.33f, z), 0.16f, redWood);
+            foreach (float x in new[] { pl, pr })
+            {
+                Box(g, "Bracket", new Vector3(x, h - 0.2f, z - 0.16f), new Vector3(0.34f, 0.36f, 0.02f), metalDark);
+                Box(g, "Bracket_Foot", new Vector3(x, 0.15f, z - 0.14f), new Vector3(0.3f, 0.3f, 0.02f), metalDark);
+                Box(g, "Wear", new Vector3(x + 0.135f * Mathf.Sign(cx - x), R(0.6f, 1.6f), z), new Vector3(0.01f, R(0.3f, 0.6f), 0.18f), woodOld);
+            }
+            if (lagging)
+                for (float x = x0 + 0.4f; x < x1 - 0.3f; x += 0.55f)
+                    Box(g, "Lagging", new Vector3(x + Ri(0.05f), h - 0.02f, z + 1.2f), new Vector3(0.26f, 0.05f, 2.4f), woodOld,
+                        new Vector3(0f, Ri(2f), Ri(2f)));
+        }
+
+        /// <summary>Рельсы по ломаной: плавный изгиб к двери (ref: рельсы ведут взгляд).</summary>
+        private static void RailsPath(string n, params Vector3[] pts)
+        {
+            var g = Group(props, n);
+            for (int i = 0; i < pts.Length - 1; i++)
+            {
+                Vector3 a = pts[i], b = pts[i + 1];
+                Vector3 dir = (b - a); dir.y = 0f;
+                Vector3 side = Vector3.Cross(Vector3.up, dir.normalized);
+                float yaw = Quaternion.LookRotation(dir).eulerAngles.y;
+                foreach (float s in new[] { -0.36f, 0.36f })
+                    Box(g, "Rail", (a + b) * 0.5f + side * s + Vector3.up * 0.09f, new Vector3(0.06f, 0.08f, dir.magnitude + 0.05f), metal,
+                        new Vector3(0f, yaw, 0f));
+                for (float t = 0.35f; t < dir.magnitude; t += 0.7f)
+                    Box(g, "Sleeper", a + dir.normalized * t + Vector3.up * 0.03f, new Vector3(1.05f, 0.07f, 0.2f), woodOld,
+                        new Vector3(0f, yaw + Ri(3f), 0f));
+            }
+            NoShadows(g.gameObject);
+        }
+
+        /// <summary>Керосиновая лампа на полу/столе — тёплое пятно (ref: фонарь у старта, лампа у брезента).</summary>
+        private static void Lantern(string n, Vector3 pos, float intensity = 0.9f, float range = 3.2f)
+        {
+            var g = Group(props, n);
+            Cyl(g, "Base", pos + Vector3.up * 0.03f, new Vector3(0.2f, 0.03f, 0.2f), metal);
+            Cyl(g, "Glass", pos + Vector3.up * 0.17f, new Vector3(0.14f, 0.11f, 0.14f), glassWarm);
+            for (int i = 0; i < 4; i++)
+            {
+                float a = i * Mathf.PI * 0.5f + 0.4f;
+                Beam(g, "Guard", pos + new Vector3(Mathf.Cos(a) * 0.085f, 0.05f, Mathf.Sin(a) * 0.085f),
+                    pos + new Vector3(Mathf.Cos(a) * 0.085f, 0.3f, Mathf.Sin(a) * 0.085f), 0.012f, metalDark);
+            }
+            Cyl(g, "Cap", pos + Vector3.up * 0.32f, new Vector3(0.17f, 0.025f, 0.17f), metal);
+            Beam(g, "Handle", pos + new Vector3(-0.07f, 0.34f, 0f), pos + new Vector3(0.07f, 0.34f, 0f), 0.01f, metalDark);
+            Beam(g, "Handle_Top", pos + new Vector3(-0.07f, 0.34f, 0f), pos + new Vector3(0f, 0.42f, 0f), 0.01f, metalDark);
+            Beam(g, "Handle_Top2", pos + new Vector3(0.07f, 0.34f, 0f), pos + new Vector3(0f, 0.42f, 0f), 0.01f, metalDark);
+            NoShadows(g.gameObject);
+            Point(lights, n + "_Light", pos + Vector3.up * 0.2f, new Color(1f, 0.62f, 0.28f), intensity, range);
+        }
+
+        private static void CrateBox(string n, Vector3 pos, Vector3 size, float yaw, bool collider = true)
+        {
+            var g = Group(props, n);
+            Box(g, "Body", pos + Vector3.up * size.y * 0.5f, size, woodOld, new Vector3(0f, yaw, 0f), collider);
+            var rot = Quaternion.Euler(0f, yaw, 0f);
+            foreach (float k in new[] { -0.5f, 0.5f })
+            {
+                Box(g, "Slat_H", pos + rot * new Vector3(0f, size.y * 0.5f, k * size.z + Mathf.Sign(k) * 0.012f),
+                    new Vector3(size.x * 1.01f, 0.08f, 0.02f), wood, new Vector3(0f, yaw, 0f));
+                Box(g, "Slat_D", pos + rot * new Vector3(0f, size.y * 0.5f, k * size.z + Mathf.Sign(k) * 0.014f),
+                    new Vector3(0.07f, size.y * 1.1f, 0.02f), wood, new Vector3(0f, yaw, 40f));
+            }
+        }
+
+        private static void Planks(string n, Vector3 foot, Vector3 top, int count)
+        {
+            var g = Group(props, n);
+            Vector3 side = Vector3.Cross(Vector3.up, (top - foot).normalized).normalized;
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 o = side * (i * 0.24f + Ri(0.04f));
+                Beam(g, "Plank", foot + o, top + o + new Vector3(Ri(0.08f), Ri(0.15f), Ri(0.08f)), 0.05f, woodOld);
+            }
+        }
+
+        /// <summary>Табличка «ОПАСНО / ОБВАЛ» на стене (ref: DANGER CAVE-IN RISK). Лицом в +X (западная стена).</summary>
+        private static void DangerSign(Vector3 pos)
+        {
+            var g = Group(props, "Sign_CaveIn");
+            const float yaw = 90f;
+            Box(g, "Board", pos, new Vector3(0.03f, 0.75f, 0.95f), whitePaint, new Vector3(0f, 0f, 0f));
+            Box(g, "Band", pos + new Vector3(0.02f, 0.22f, 0f), new Vector3(0.01f, 0.22f, 0.8f), redPaint);
+            Label(g, "Word_Danger", "ОПАСНО", pos + new Vector3(0.035f, 0.22f, 0f), new Vector3(0f, yaw - 180f, 0f), 0.14f,
+                new Color(0.95f, 0.93f, 0.88f));
+            Label(g, "Word_CaveIn", "ОБВАЛ", pos + new Vector3(0.035f, -0.05f, -0.12f), new Vector3(0f, yaw - 180f, 0f), 0.13f,
+                new Color(0.08f, 0.07f, 0.07f));
+            // треугольник с камнями
+            Box(g, "Tri_A", pos + new Vector3(0.025f, -0.12f, 0.3f), new Vector3(0.01f, 0.03f, 0.3f), metalDark, new Vector3(60f, 0f, 0f));
+            Box(g, "Tri_B", pos + new Vector3(0.025f, -0.12f, 0.3f), new Vector3(0.01f, 0.03f, 0.3f), metalDark, new Vector3(-60f, 0f, 0f));
+            Box(g, "Tri_C", pos + new Vector3(0.025f, -0.25f, 0.3f), new Vector3(0.01f, 0.03f, 0.3f), metalDark);
+            Box(g, "Rust", pos + new Vector3(0.02f, -0.3f, -0.3f), new Vector3(0.005f, 0.12f, 0.2f), metal);
+            for (int i = 0; i < 4; i++)
+                Box(g, "Bolt", pos + new Vector3(0.025f, i < 2 ? 0.33f : -0.33f, i % 2 == 0 ? 0.43f : -0.43f),
+                    new Vector3(0.02f, 0.03f, 0.03f), metal);
+        }
+
+        /// <summary>Щиток на стойке с жёлтым треугольником (ref: электрощит).</summary>
+        private static void ElectricBox(Vector3 pos, float yaw)
+        {
+            var g = Group(props, "ElectricBox");
+            var rot = Quaternion.Euler(0f, yaw, 0f);
+            Box(g, "Box", pos, new Vector3(0.42f, 0.55f, 0.18f), metalDark, new Vector3(0f, yaw, 0f));
+            Box(g, "Warn", pos + rot * new Vector3(0f, 0.05f, 0.095f), new Vector3(0.16f, 0.14f, 0.01f), yellow, new Vector3(0f, yaw, 45f));
+            Beam(g, "Conduit", pos + Vector3.down * 0.27f, pos + Vector3.down * 1.4f + rot * new Vector3(0f, 0f, 0.02f), 0.035f, metalDark, false, true);
+            Beam(g, "Conduit_Up", pos + Vector3.up * 0.27f, pos + Vector3.up * 1.0f, 0.035f, metalDark, false, true);
+        }
+
+        /// <summary>Стол под брезентом с мотком верёвки и лампой (ref: правый передний план).</summary>
+        private static void TarpTable(Vector3 pos, float yaw)
+        {
+            var g = Group(props, "TarpTable");
+            var rot = Quaternion.Euler(0f, yaw, 0f);
+            Box(g, "Top", pos + Vector3.up * 0.82f, new Vector3(1.3f, 0.06f, 0.75f), woodOld, new Vector3(0f, yaw, 0f), true);
+            foreach (var (x, z) in new[] { (-0.58f, -0.3f), (0.58f, -0.3f), (-0.58f, 0.3f), (0.58f, 0.3f) })
+                Box(g, "Leg", pos + rot * new Vector3(x, 0.4f, z), new Vector3(0.07f, 0.8f, 0.07f), woodOld, new Vector3(0f, yaw, 0f));
+            Box(g, "Tarp_Top", pos + Vector3.up * 0.865f, new Vector3(1.4f, 0.02f, 0.85f), cloth, new Vector3(0f, yaw, 1.5f));
+            Box(g, "Tarp_Front", pos + rot * new Vector3(0f, 0.55f, -0.43f), new Vector3(1.38f, 0.62f, 0.02f), cloth, new Vector3(4f, yaw, 0f));
+            Box(g, "Tarp_Side", pos + rot * new Vector3(-0.7f, 0.5f, 0f), new Vector3(0.02f, 0.72f, 0.8f), cloth, new Vector3(0f, yaw, -5f));
+            Box(g, "Tarp_Corner", pos + rot * new Vector3(0.62f, 0.25f, -0.44f), new Vector3(0.3f, 0.4f, 0.02f), cloth, new Vector3(-8f, yaw + 20f, 10f));
+            // моток верёвки — кольцо из коротких отрезков
+            var c = pos + rot * new Vector3(0.15f, 0.9f, 0.05f);
+            for (int ring = 0; ring < 3; ring++)
+                for (int i = 0; i < 10; i++)
+                {
+                    float a0 = i * Mathf.PI * 0.2f, a1 = (i + 1) * Mathf.PI * 0.2f, r = 0.22f - ring * 0.03f;
+                    Beam(g, "Rope", c + new Vector3(Mathf.Cos(a0) * r, ring * 0.025f, Mathf.Sin(a0) * r),
+                        c + new Vector3(Mathf.Cos(a1) * r, ring * 0.025f, Mathf.Sin(a1) * r), 0.03f, cloth, false, true);
+                }
+            NoShadows(g.gameObject);
+        }
+
+        /// <summary>Метка старта на полу: пунктирный круг и шеврон по направлению пути (ref: п.1).</summary>
+        private static void StartMarker(Vector3 c)
+        {
+            var g = Group(props, "StartMarker");
+            for (int i = 0; i < 14; i++)
+            {
+                if (i == 0 || i == 13) continue;   // разрыв по ходу
+                float a = i * Mathf.PI * 2f / 14f + Mathf.PI * 0.5f;
+                var p = c + new Vector3(Mathf.Cos(a) * 0.75f, 0.012f, Mathf.Sin(a) * 0.75f);
+                Box(g, "Dash", p, new Vector3(0.05f, 0.005f, 0.22f), mark, new Vector3(0f, -a * Mathf.Rad2Deg, 0f));
+            }
+            Box(g, "Chevron_L", c + new Vector3(-0.12f, 0.012f, 0.05f), new Vector3(0.06f, 0.005f, 0.42f), mark, new Vector3(0f, 40f, 0f));
+            Box(g, "Chevron_R", c + new Vector3(0.12f, 0.012f, 0.05f), new Vector3(0.06f, 0.005f, 0.42f), mark, new Vector3(0f, -40f, 0f));
+            NoShadows(g.gameObject);
+        }
+
+        /// <summary>Стрелка на доске (ref: п.12) — ненавязчивый указатель к двери. Лицом в +X или -X.</summary>
+        private static void ArrowBoard(string n, Vector3 pos, bool facePlusX, float tilt)
+        {
+            var g = Group(props, n);
+            float yaw = facePlusX ? 90f : -90f;
+            float s = facePlusX ? 1f : -1f;
+            Box(g, "Board", pos, new Vector3(0.04f, 0.32f, 1.1f), woodOld, new Vector3(0f, 0f, tilt));
+            Box(g, "Shaft", pos + new Vector3(0.025f * s, 0f, -0.05f), new Vector3(0.005f, 0.06f, 0.6f), whitePaint, new Vector3(0f, 0f, tilt));
+            Box(g, "Head_A", pos + new Vector3(0.025f * s, 0.05f, 0.27f), new Vector3(0.005f, 0.06f, 0.22f), whitePaint, new Vector3(-40f, 0f, tilt));
+            Box(g, "Head_B", pos + new Vector3(0.025f * s, -0.05f, 0.27f), new Vector3(0.005f, 0.06f, 0.22f), whitePaint, new Vector3(40f, 0f, tilt));
+            Beam(g, "Nail_Post", pos + Vector3.down * 0.15f, pos + Vector3.down * 1.3f, 0.07f, woodOld);
+        }
 
         private static void BuildTunnel()
         {
-            const float h = 2.6f;
-            Room("Tunnel", -1.6f, 1.6f, 4.5f, 22f, h);
-            WallZ(geo, "Tunnel_W", -1.6f, 4.5f, 22f, h, +1, rock);
-            WallZ(geo, "Tunnel_E", 1.6f, 4.5f, 22f, h, -1, rock);
-            SkinZ(-1.6f, 4.5f, 22f, h, +1);
-            SkinZ(1.6f, 4.5f, 22f, h, -1);
 
-            foreach (float z in new[] { 6f, 8f, 10f, 14f, 16f, 18f, 20f }) CribZ(z, 1.6f, h);
-            CribZ(12f, 1.6f, h, broken: true);
-            RailsZ(0f, 4.6f, 24.6f);
-            CableZ(1.25f, 2.42f, 5f, 22f);
+            // ---- горловина (здесь обвал за спиной)
+            const float nh = 2.8f;
+            Room("Neck", -1.6f, 1.6f, 4.5f, 10f, nh);
+            WallZ(geo, "Neck_W", -1.6f, 4.5f, 10f, nh, +1, rock);
+            WallZ(geo, "Neck_E", 1.6f, 4.5f, 10f, nh, -1, rock);
+            SkinZ(-1.6f, 4.5f, 10f, nh, +1);
+            SkinZ(1.6f, 4.5f, 10f, nh, -1);
+            RedFrame(5.4f, -1.6f, 1.6f, nh);
+            RedFrame(9.6f, -1.6f, 1.6f, nh, false);
+            Planks("Planks_Neck", new Vector3(1.35f, 0f, 6.2f), new Vector3(1.5f, 1.9f, 6.6f), 3);
+            Rubble(props, new Vector3(-1.2f, 0f, 6.5f), 0.45f, 6, rock);
 
-            // Знак «V-5» на камне слева (ref_01): плита, трафарет, черта.
-            Box(props, "V5_Slab", new Vector3(-1.5f, 1.45f, 8f), new Vector3(0.12f, 1.1f, 0.95f), stone, new Vector3(0f, 0f, -4f));
-            Label(props, "V5_Stencil", "V-5", new Vector3(-1.43f, 1.58f, 8f), new Vector3(0f, -90f, 0f), 0.42f,
+            // ---- галерея
+            float h = GalleryH;
+            Room("Gallery", -2.4f, 2.4f, 10f, 24f, h);
+            WallX(geo, "Gallery_S_L", 10f, -2.4f, -1.6f, h, +1, rock);
+            WallX(geo, "Gallery_S_R", 10f, 1.6f, 2.4f, h, +1, rock);
+            LintelX(geo, "Gallery_S_Lintel", 10f, -1.6f, 1.6f, nh, h + 0.5f, rock);
+            WallZ(geo, "Gallery_W", -2.4f, 10f, 24f, h, +1, rock);
+            WallZ(geo, "Gallery_E", 2.4f, 10f, 24f, h, -1, rock);
+            SkinZ(-2.4f, 10f, 24f, h, +1);
+            SkinZ(2.4f, 10f, 24f, h, -1);
+            foreach (float z in new[] { 11f, 14.5f, 18f, 21.5f }) RedFrame(z, -2.4f, 2.4f, h);
+
+            RailsPath("Rails_Main",
+                new Vector3(0.1f, 0f, 4.8f), new Vector3(0.2f, 0f, 10f), new Vector3(0.35f, 0f, 14f), new Vector3(0.15f, 0f, 18f),
+                new Vector3(-0.5f, 0f, 21.5f), new Vector3(-1.5f, 0f, 24f), new Vector3(-2.25f, 0f, 26.5f),
+                new Vector3(-2.25f, 0f, 34f), new Vector3(-1.3f, 0f, 37f), new Vector3(0f, 0f, 41.5f));
+            CableZ(2.05f, 3.05f, 10.5f, 24f);
+            CableZ(-2.05f, 2.95f, 14f, 22f);
+
+            // Левая сторона: знак обвала, щиток, кристаллы у стойки, бочка и ящик под тряпкой, прислонённые доски.
+            DangerSign(new Vector3(-2.33f, 1.65f, 12.4f));
+            ElectricBox(new Vector3(-2.05f, 1.75f, 10.8f), 180f);
+            Crystals(props, "Crystal_Frame_L", new Vector3(-1.95f, 0f, 11.6f), new Vector3(0.3f, 1f, 0.1f), 7, 0.5f, crystal);
+            Planks("Planks_Left", new Vector3(-1.8f, 0f, 12.6f), new Vector3(-2.3f, 1.8f, 12.9f), 3);
+            Cyl(props, "Barrel_Red", new Vector3(-1.85f, 0.45f, 16.3f), new Vector3(0.6f, 0.45f, 0.6f), redPaint, null, true);
+            CrateBox("Crate_Cloth", new Vector3(-1.85f, 0f, 17.2f), new Vector3(0.7f, 0.6f, 0.6f), 8f);
+            Box(props, "Crate_Cloth_Rag", new Vector3(-1.75f, 0.62f, 17.15f), new Vector3(0.55f, 0.04f, 0.5f), cloth, new Vector3(4f, 20f, -10f));
+            Box(props, "Fence_Rail", new Vector3(-2.0f, 0.75f, 19.8f), new Vector3(0.06f, 0.06f, 2.4f), woodOld);
+            for (float z = 18.8f; z < 21f; z += 1.1f)
+                Box(props, "Fence_Post", new Vector3(-2.0f, 0.4f, z), new Vector3(0.08f, 0.8f, 0.08f), woodOld);
+            Crystals(props, "Crystal_Wall_L", new Vector3(-2.25f, 1.5f, 20.2f), new Vector3(1f, 0.4f, 0f), 5, 0.32f, crystal);
+            ArrowBoard("Arrow_Gallery", new Vector3(-2.3f, 1.9f, 22.6f), true, 4f);
+
+            // Знак «V-5» на камне (ref_01) — в галерее, слева.
+            Box(props, "V5_Slab", new Vector3(-2.3f, 1.45f, 15.6f), new Vector3(0.12f, 0.9f, 0.85f), stone, new Vector3(0f, 0f, -4f));
+            Label(props, "V5_Stencil", "V-5", new Vector3(-2.23f, 1.55f, 15.6f), new Vector3(0f, -90f, 0f), 0.36f,
                 new Color(0.86f, 0.83f, 0.72f));
-            Box(props, "V5_Underline", new Vector3(-1.435f, 1.22f, 8f), new Vector3(0.01f, 0.05f, 0.6f),
-                M("M_Z2_Paper"));
 
-            Cart(new Vector3(1.05f, 0f, 17.2f), 0f, "07");
-            Rubble(props, new Vector3(-1.1f, 0f, 9.5f), 0.5f, 6, rock);
-            Rubble(props, new Vector3(1.15f, 0f, 14.6f), 0.45f, 5, stone);
-            Rubble(props, new Vector3(-1.15f, 0f, 19.5f), 0.5f, 6, rock);
-            for (float z = 6.5f; z < 21f; z += R(2.2f, 3.4f))
-                Puddle(props, new Vector3(R(-0.6f, 0.6f), 0f, z), R(0.6f, 1.3f), R(0.5f, 1.2f), puddle);
+            // Правая сторона: стол под брезентом с лампой, ящики, вагонетка с рудой, прислонённые доски.
+            TarpTable(new Vector3(1.75f, 0f, 12.6f), 90f);
+            Lantern("Lantern_Table", new Vector3(1.6f, 0f, 11.6f), 0.8f, 3f);
+            CrateBox("Crate_R_A", new Vector3(1.95f, 0f, 13.8f), new Vector3(0.65f, 0.7f, 0.65f), -6f);
+            CrateBox("Crate_R_B", new Vector3(1.95f, 0.7f, 13.8f), new Vector3(0.5f, 0.45f, 0.5f), 12f, false);
+            Planks("Planks_Right", new Vector3(2.0f, 0f, 16.4f), new Vector3(2.3f, 2.1f, 16.0f), 4);
+            Cart(new Vector3(1.6f, 0f, 19.6f), 3f, "07");
+            Rubble(props, new Vector3(1.9f, 0f, 21.2f), 0.5f, 7, rock);
+            Crystals(props, "Crystal_Wall_R", new Vector3(2.3f, 2.2f, 22.8f), new Vector3(-1f, -0.2f, 0f), 5, 0.3f, crystal);
 
-            // Сталактиты из крепи (ref_01): ржавые потёки над головой, выше 2.25 м.
-            for (int i = 0; i < 5; i++)
-            {
-                var s = Box(props, "Drip", new Vector3(R(-0.9f, 0.9f), 2.38f, R(6f, 21f)), new Vector3(0.06f, 0.22f, 0.06f), rock,
-                    new Vector3(0f, R(0, 90), 180f));
-                NoShadows(s);
-            }
+            // Лужи с отражениями жилы.
+            foreach (var p in new[] { new Vector3(-1.2f, 0f, 13.4f), new Vector3(-1.0f, 0f, 18.2f), new Vector3(1.0f, 0f, 22.5f), new Vector3(-0.6f, 0f, 8f) })
+                Puddle(props, p, R(0.7f, 1.3f), R(0.6f, 1.2f), puddle);
         }
-
-        // ------------------------------------------------------------ развилка
 
         private static void BuildJunction()
         {
-            const float h = 3.2f;
-            Room("Junction", -4f, 4f, 22f, 28f, h);
-            WallX(geo, "Junction_S_L", 22f, -4f, -1.6f, h, +1, rock);
-            WallX(geo, "Junction_S_R", 22f, 1.6f, 4f, h, +1, rock);
-            LintelX(geo, "Junction_S_Lintel", 21.5f, -1.6f, 1.6f, 2.6f, h + 0.5f, rock);
-            WallX(geo, "Junction_N", 28f, -4f, 4f, h, -1, rock);
-            WallZ(geo, "Junction_W_S", -4f, 22f, 23.5f, h, +1, rock);
-            WallZ(geo, "Junction_W_N", -4f, 26.5f, 28f, h, +1, rock);
-            LintelZ(geo, "Junction_W_Lintel", -4.5f, 23.5f, 26.5f, 2.6f, h + 0.5f, rock);
-            WallZ(geo, "Junction_E_S", 4f, 22f, 23.5f, h, -1, rock);
-            WallZ(geo, "Junction_E_N", 4f, 26.5f, 28f, h, -1, rock);
-            LintelZ(geo, "Junction_E_Lintel", 4.5f, 23.5f, 26.5f, 2.6f, h + 0.5f, rock);
+            // ---- раздвоение вокруг целика
+            float h = GalleryH;
+            Room("Split", -3.6f, 3.6f, 24f, 36f, h);
+            WallX(geo, "Split_S_L", 24f, -3.6f, -2.4f, h, +1, rock);
+            WallX(geo, "Split_S_R", 24f, 2.4f, 3.6f, h, +1, rock);
+            WallZ(geo, "Split_W", -3.6f, 24f, 42f, h, +1, rock);
+            WallZ(geo, "Split_E", 3.6f, 24f, 42f, h, -1, rock);
+            SkinX(24f, -3.6f, -2.4f, h, +1);
+            SkinX(24f, 2.4f, 3.6f, h, +1);
+            SkinZ(-3.6f, 24f, 42f, h, +1);
+            SkinZ(3.6f, 24f, 42f, h, -1);
 
-            SkinX(22f, -4f, -1.6f, h, +1);
-            SkinX(22f, 1.6f, 4f, h, +1);
-            SkinX(28f, -4f, 4f, h, -1);
-            SkinZ(-4f, 22f, 23.5f, h, +1);
-            SkinZ(-4f, 26.5f, 28f, h, +1);
-            SkinZ(4f, 22f, 23.5f, h, -1);
-            SkinZ(4f, 26.5f, 28f, h, -1);
+            // Целик: скальный столб посередине, обе стороны обходят его и сходятся у двери.
+            Solid(geo, "Pillar", new Vector3(0f, h * 0.5f, 30f), new Vector3(1.8f, h, 9f), rock);
+            SkinZ(-0.9f, 25.5f, 34.5f, h, -1);
+            SkinZ(0.9f, 25.5f, 34.5f, h, +1);
+            SkinX(25.5f, -0.9f, 0.9f, h, -1);
+            SkinX(34.5f, -0.9f, 0.9f, h, +1);
+            Box(props, "Pillar_Seam", new Vector3(-0.95f, 1.6f, 29f), new Vector3(0.05f, 0.1f, 6f), seam, new Vector3(-6f, 0f, 0f));
 
-            // Поворотный круг для вагонеток и брошенный инструмент.
-            Cyl(props, "Turntable", new Vector3(0f, 0.02f, 25f), new Vector3(1.9f, 0.025f, 1.9f), metalDark);
-            Box(props, "Pick_Handle", new Vector3(2.9f, 0.05f, 26.8f), new Vector3(0.05f, 0.05f, 0.9f), woodOld, new Vector3(0f, 32f, 0f));
-            Box(props, "Pick_Head", new Vector3(3.15f, 0.06f, 27.2f), new Vector3(0.5f, 0.05f, 0.06f), metal, new Vector3(0f, 32f, 0f));
-            Cyl(props, "Barrel", new Vector3(-3.3f, 0.45f, 27.3f), new Vector3(0.6f, 0.45f, 0.6f), metal, null, true);
-            Box(props, "Crate", new Vector3(3.2f, 0.3f, 22.7f), new Vector3(0.8f, 0.6f, 0.6f), woodOld, new Vector3(0f, 12f, 0f), true);
-            Rubble(props, new Vector3(-3.2f, 0f, 22.8f), 0.6f, 7, rock);
-
-            // Указатели: выцветшая стрелка на северной стене — к стволу (налево), правый штрек заколочен.
-            var paint = M("M_Z2_Paper");
-            Box(props, "Arrow_Shaft", new Vector3(-2.6f, 2.0f, 27.47f), new Vector3(0.9f, 0.07f, 0.02f), paint);
-            Box(props, "Arrow_Head_A", new Vector3(-2.98f, 2.08f, 27.47f), new Vector3(0.28f, 0.07f, 0.02f), paint, new Vector3(0f, 0f, 40f));
-            Box(props, "Arrow_Head_B", new Vector3(-2.98f, 1.92f, 27.47f), new Vector3(0.28f, 0.07f, 0.02f), paint, new Vector3(0f, 0f, -40f));
-            Beam(props, "Boarded_A", new Vector3(3.7f, 0.9f, 23.6f), new Vector3(3.7f, 1.9f, 26.4f), 0.08f, woodOld);
-            Beam(props, "Boarded_B", new Vector3(3.7f, 1.9f, 23.6f), new Vector3(3.7f, 0.9f, 26.4f), 0.08f, woodOld);
-        }
-
-        // ------------------------------------------------------------ две ветки
-
-        private static void BuildBranches()
-        {
-            const float h = 2.6f;
-
-            // ЛЕВАЯ — голос. Рельсы, жила светится всё ярче.
-            Room("Left_Drift", -13.5f, -4f, 23.5f, 26.5f, h);
-            Room("Left_Leg", -13.5f, -10.5f, 26.5f, 38f, h);
-            WallX(geo, "Left_Drift_S", 23.5f, -13.5f, -4f, h, +1, rock);
-            WallX(geo, "Left_Drift_N", 26.5f, -10.5f, -4f, h, -1, rock);
-            WallZ(geo, "Left_Outer", -13.5f, 23.5f, 42f, 3f, +1, rock);
-            WallZ(geo, "Left_Inner", -10.5f, 26.5f, 38f, h, -1, rock);
-            SkinX(23.5f, -13.5f, -4f, h, +1);
-            SkinX(26.5f, -10.5f, -4f, h, -1);
-            SkinZ(-13.5f, 23.5f, 38f, h, +1);
-            SkinZ(-10.5f, 26.5f, 38f, h, -1);
-            foreach (float x in new[] { -5.5f, -7.5f, -9.5f }) CribX(x, 25f, 1.5f, h);
-            foreach (float z in new[] { 29f, 31f, 33f, 35f, 37f }) CribAtX(-12f, z, 1.5f, h);
-            RailsX(25f, -4f, -12.6f);
-            RailsZ(-12f, 25.4f, 38f);
+            // ЛЕВО — голос: рельсы, жила разгорается к выходу.
+            foreach (float z in new[] { 27f, 31f, 35f }) RedFrame(z, -3.6f, -0.9f, h, false);
             for (int i = 0; i < 4; i++)
             {
-                float z = 27.5f + i * 2.6f;
-                Crystals(props, $"Crystal_Voice_{i}", new Vector3(-13.35f, R(0.3f, 1.6f), z), new Vector3(1f, 0.25f, 0f),
-                    5 + i, 0.3f + i * 0.06f, crystal);
+                float z = 26.5f + i * 2.4f;
+                Crystals(props, $"Crystal_Voice_{i}", new Vector3(-3.45f, R(0.2f, 1.5f), z), new Vector3(1f, 0.25f, 0f),
+                    5 + i, 0.3f + i * 0.07f, crystal);
             }
-            Box(props, "Seam_Left_A", new Vector3(-8f, 1.9f, 23.56f), new Vector3(5f, 0.1f, 0.05f), seam, new Vector3(0f, 0f, 6f));
-            Box(props, "Seam_Left_B", new Vector3(-13.44f, 1.3f, 32f), new Vector3(0.05f, 0.08f, 9f), seam, new Vector3(-5f, 0f, 0f));
-            Cart(new Vector3(-9f, 0f, 41.2f), 90f, "11", tipped: true);
-            Rubble(props, new Vector3(-11f, 0f, 27.4f), 0.5f, 6, rock);
+            Box(props, "Seam_Left", new Vector3(-3.52f, 1.3f, 30f), new Vector3(0.05f, 0.08f, 9f), seam, new Vector3(-5f, 0f, 0f));
 
-            // ПРАВАЯ — тишина. Старый штрек без рельсов, обвалившаяся затяжка, насечки Архива.
-            Room("Right_Drift", 4f, 13.5f, 23.5f, 26.5f, h);
-            Room("Right_Leg", 10.5f, 13.5f, 26.5f, 38f, h);
-            WallX(geo, "Right_Drift_S", 23.5f, 4f, 13.5f, h, +1, rock);
-            WallX(geo, "Right_Drift_N", 26.5f, 4f, 10.5f, h, -1, rock);
-            WallZ(geo, "Right_Outer", 13.5f, 23.5f, 42f, 3f, -1, rock);
-            WallZ(geo, "Right_Inner", 10.5f, 26.5f, 38f, h, +1, rock);
-            SkinX(23.5f, 4f, 13.5f, h, +1);
-            SkinX(26.5f, 4f, 10.5f, h, -1);
-            SkinZ(13.5f, 23.5f, 38f, h, -1);
-            SkinZ(10.5f, 26.5f, 38f, h, +1);
-            foreach (float x in new[] { 6f, 9f }) CribX(x, 25f, 1.5f, h);
-            foreach (float z in new[] { 29f, 33f, 37f }) CribAtX(12f, z, 1.5f, h);
-            RailsX25Broken();
-            RailsZ(12f, 26.6f, 38f, broken: true);
-            Beam(props, "Fallen_Cap", new Vector3(10.7f, 2.3f, 31.2f), new Vector3(13.2f, 1.55f, 30.6f), 0.24f, wood);
-            Rubble(props, new Vector3(12.8f, 0f, 30.8f), 0.7f, 10, rock);
+            // ПРАВО — тишина: без рельсов, доски-мостки, обломанная затяжка, насечки Архива.
+            foreach (float z in new[] { 27f, 33f }) RedFrame(z, 0.9f, 3.6f, h, false);
+            for (float z = 25f; z < 35.5f; z += 0.45f)
+            {
+                if (Rng.NextDouble() < 0.2) continue;
+                Box(props, "Walk_Board", new Vector3(2.25f + Ri(0.05f), 0.03f, z), new Vector3(1.1f, 0.05f, 0.36f), woodOld,
+                    new Vector3(0f, Ri(5f), 0f));
+            }
+            Beam(props, "Fallen_Cap", new Vector3(1.0f, 2.6f, 30.8f), new Vector3(3.5f, 1.6f, 30.2f), 0.26f, redWood);
+            Rubble(props, new Vector3(3.2f, 0f, 30.6f), 0.5f, 8, rock);
 
-            // Насечки Архива на камне (STORY §3.1): три ряда зарубок. Предвестник шифра в Конторе.
             var marks = Group(props, "ArchiveTally_Mine");
-            Box(marks, "TallyStone", new Vector3(13.42f, 1.3f, 30f), new Vector3(0.1f, 1.0f, 1.4f), stone);
+            Box(marks, "TallyStone", new Vector3(3.52f, 1.3f, 29.2f), new Vector3(0.1f, 1.0f, 1.4f), stone);
             for (int row = 0; row < 3; row++)
             {
                 int count = new[] { 5, 3, 7 }[row];
                 for (int i = 0; i < count; i++)
                 {
-                    float z = 29.45f + i * 0.15f;
+                    float z = 28.65f + i * 0.15f;
                     float y = 1.62f - row * 0.3f;
-                    Box(marks, "Notch", new Vector3(13.36f, y, z), new Vector3(0.02f, 0.2f, 0.025f), seam,
+                    Box(marks, "Notch", new Vector3(3.46f, y, z), new Vector3(0.02f, 0.2f, 0.025f), seam,
                         new Vector3(0f, 0f, i % 5 == 4 ? 35f : 0f));
                 }
             }
             NoShadows(marks.gameObject);
-            Box(props, "LunchTin", new Vector3(11.2f, 0.07f, 35.2f), new Vector3(0.28f, 0.14f, 0.2f), metal, new Vector3(0f, 25f, 0f));
-            Box(props, "Glove", new Vector3(11.5f, 0.03f, 35.5f), new Vector3(0.12f, 0.04f, 0.22f), M("M_Z2_Cloth"), new Vector3(0f, -40f, 0f));
+            Box(props, "LunchTin", new Vector3(1.4f, 0.07f, 33.6f), new Vector3(0.28f, 0.14f, 0.2f), metal, new Vector3(0f, 25f, 0f));
+            Box(props, "Glove", new Vector3(1.6f, 0.03f, 33.9f), new Vector3(0.12f, 0.04f, 0.22f), cloth, new Vector3(0f, -40f, 0f));
+            Planks("Planks_Split", new Vector3(3.3f, 0f, 25.2f), new Vector3(3.5f, 2.0f, 25.6f), 3);
+
+            Puddle(props, new Vector3(-2.2f, 0f, 32.5f), 1.2f, 0.9f, puddle);
+            Puddle(props, new Vector3(2.4f, 0f, 27.5f), 0.9f, 0.7f, puddle);
         }
 
-        private static void RailsX25Broken()
-        {
-            var g = Group(props, "Rails_Right_Broken");
-            for (float x = 4.4f; x < 12.5f; x += 0.7f)
-            {
-                if (Rng.NextDouble() < 0.45) continue;
-                Box(g, "Sleeper", new Vector3(x, 0.03f, 25f + Ri(0.15f)), new Vector3(0.2f, 0.07f, 1.05f), woodOld,
-                    new Vector3(0f, Ri(20f), 0f));
-            }
-            Box(g, "Rail_Bent", new Vector3(7.4f, 0.09f, 24.7f), new Vector3(3.2f, 0.08f, 0.06f), metal, new Vector3(0f, 6f, 4f));
-            NoShadows(g.gameObject);
-        }
-
-        /// <summary>Рама крепи поперёк выработки вдоль Z, центр выработки на x.</summary>
-        private static void CribAtX(float x, float z, float halfWidth, float h)
-        {
-            var g = Group(props, $"Crib_{x:0.#}_{z:0.#}");
-            float px = halfWidth - 0.2f;
-            Solid(g, "Post_L", new Vector3(x - px, h * 0.5f - 0.05f, z), new Vector3(0.22f, h - 0.1f, 0.22f), wood);
-            Solid(g, "Post_R", new Vector3(x + px, h * 0.5f - 0.05f, z), new Vector3(0.22f, h - 0.1f, 0.22f), wood);
-            Box(g, "Cap", new Vector3(x, h - 0.15f, z), new Vector3(halfWidth * 2f - 0.05f, 0.24f, 0.26f), wood);
-        }
+        private static void BuildBranches() { }
 
         // ------------------------------------------------------------ зал у двери
 
         private static void BuildDoorHall()
         {
-            const float h = 3.0f;
-            Room("DoorHall", -13.5f, 13.5f, 38f, 42f, h);
-            WallX(geo, "DoorHall_S", 38f, -10.5f, 10.5f, h, +1, rock);
-            LintelX(geo, "DoorHall_S_Lintel_L", 37.5f, -13.5f, -10.5f, 2.6f, h + 0.5f, rock);
-            LintelX(geo, "DoorHall_S_Lintel_R", 37.5f, 10.5f, 13.5f, 2.6f, h + 0.5f, rock);
-            WallX(geo, "DoorHall_N_L", 42f, -13.5f, -1.3f, h, -1, rock);
-            WallX(geo, "DoorHall_N_R", 42f, 1.3f, 13.5f, h, -1, rock);
+            float h = GalleryH;
+            Room("DoorHall", -3.6f, 3.6f, 36f, 42f, h);
+            WallX(geo, "DoorHall_N_L", 42f, -3.6f, -1.3f, h, -1, rock);
+            WallX(geo, "DoorHall_N_R", 42f, 1.3f, 3.6f, h, -1, rock);
             LintelX(geo, "DoorHall_N_Lintel", 42.5f, -1.3f, 1.3f, 2.4f, h + 0.5f, rock);
-            SkinX(38f, -10.5f, 10.5f, h, +1);
-            SkinX(42f, -13.5f, -1.3f, h, -1);
-            SkinX(42f, 1.3f, 13.5f, h, -1);
+            SkinX(42f, -3.6f, -1.3f, h, -1);
+            SkinX(42f, 1.3f, 3.6f, h, -1);
+            RedFrame(38.5f, -3.6f, 3.6f, h);
 
             // Альков за дверью: короткий тамбур, в нём портал в Контору.
             Floor(geo, "Alcove_Floor", -1.6f, 1.6f, 42f, 45.5f, stone);
@@ -490,30 +660,28 @@ namespace Jam.EditorTools.Rebuild
             WallZ(geo, "Alcove_E", 1.6f, 42f, 45.5f, 2.6f, -1, M("M_Z2_Concrete"));
             WallX(geo, "Alcove_End", 45.5f, -1.6f, 1.6f, 2.6f, -1, M("M_Z2_Concrete"));
 
-            // Дверная коробка: бетонный портал в скале, стальная обвязка (контора строилась позже).
+            // Дверная арка: бетонный портал в скале, стальная обвязка, лампа над дверью (ref: дверь в конце со светом).
             var frame = Group(props, "DoorFrame_Z1");
             Box(frame, "Jamb_L", new Vector3(-1.42f, 1.25f, 41.9f), new Vector3(0.22f, 2.5f, 0.3f), M("M_Z2_Concrete"), null, true);
             Box(frame, "Jamb_R", new Vector3(1.42f, 1.25f, 41.9f), new Vector3(0.22f, 2.5f, 0.3f), M("M_Z2_Concrete"), null, true);
             Box(frame, "Header", new Vector3(0f, 2.55f, 41.9f), new Vector3(3.06f, 0.3f, 0.32f), M("M_Z2_Concrete"));
             Box(frame, "Steel_Top", new Vector3(0f, 2.42f, 41.73f), new Vector3(2.7f, 0.06f, 0.04f), metalDark);
-            Box(frame, "Plaque", new Vector3(0f, 2.85f, 41.72f), new Vector3(0.9f, 0.22f, 0.02f), metal);
             Box(frame, "Threshold", new Vector3(0f, 0.03f, 42f), new Vector3(2.6f, 0.06f, 0.5f), metalDark);
+            Beam(frame, "Arch_L", new Vector3(-1.6f, 2.4f, 41.85f), new Vector3(-0.7f, 2.95f, 41.85f), 0.25f, M("M_Z2_Concrete"));
+            Beam(frame, "Arch_R", new Vector3(1.6f, 2.4f, 41.85f), new Vector3(0.7f, 2.95f, 41.85f), 0.25f, M("M_Z2_Concrete"));
+            Box(frame, "Arch_Top", new Vector3(0f, 2.98f, 41.85f), new Vector3(1.5f, 0.25f, 0.25f), M("M_Z2_Concrete"));
 
-            // Жила прорастает вокруг двери: Архив уже здесь.
-            Crystals(props, "Crystal_Door_L", new Vector3(-2.3f, 0f, 41.6f), Vector3.up, 6, 0.4f, crystal);
-            Crystals(props, "Crystal_Door_R", new Vector3(2.4f, 0.3f, 41.7f), new Vector3(0.2f, 1f, -0.3f), 4, 0.3f, crystal);
-            Box(props, "Seam_Door", new Vector3(0f, 2.75f, 41.97f), new Vector3(4.5f, 0.06f, 0.05f), seam, new Vector3(0f, 0f, 4f));
+            Crystals(props, "Crystal_Door_L", new Vector3(-2.4f, 0f, 41.5f), Vector3.up, 6, 0.42f, crystal);
+            Crystals(props, "Crystal_Door_R", new Vector3(2.6f, 0.3f, 41.6f), new Vector3(0.2f, 1f, -0.3f), 4, 0.3f, crystal);
+            Box(props, "Seam_Door", new Vector3(0f, 3.2f, 41.97f), new Vector3(5f, 0.06f, 0.05f), seam, new Vector3(0f, 0f, 4f));
 
-            // Вдоль зала — вентиляционная труба и бочки.
-            Beam(props, "VentPipe", new Vector3(-13f, 2.6f, 38.6f), new Vector3(13f, 2.6f, 38.6f), 0.4f, metalDark, false, true);
-            Cyl(props, "Barrel_A", new Vector3(-8f, 0.45f, 41.3f), new Vector3(0.6f, 0.45f, 0.6f), metal, null, true);
-            Cyl(props, "Barrel_B", new Vector3(-7.3f, 0.45f, 41.4f), new Vector3(0.6f, 0.45f, 0.6f), metal, null, true);
-            Box(props, "Crate_A", new Vector3(8f, 0.35f, 41.2f), new Vector3(0.9f, 0.7f, 0.8f), woodOld, new Vector3(0f, -8f, 0f), true);
-            Box(props, "Crate_B", new Vector3(8.1f, 0.95f, 41.2f), new Vector3(0.7f, 0.5f, 0.6f), woodOld, new Vector3(0f, 14f, 0f), true);
-            Rubble(props, new Vector3(-12.6f, 0f, 39f), 0.6f, 6, rock);
-            Rubble(props, new Vector3(12.6f, 0f, 39.2f), 0.6f, 6, rock);
-            Puddle(props, new Vector3(-4f, 0f, 40f), 1.8f, 1f, puddle);
-            Puddle(props, new Vector3(5f, 0f, 39.6f), 1.2f, 0.8f, puddle);
+            Cyl(props, "Barrel_A", new Vector3(-3.0f, 0.45f, 40.9f), new Vector3(0.6f, 0.45f, 0.6f), metal, null, true);
+            Cyl(props, "Barrel_B", new Vector3(-3.05f, 0.45f, 40.15f), new Vector3(0.6f, 0.45f, 0.6f), redPaint, null, true);
+            CrateBox("Crate_Door", new Vector3(2.95f, 0f, 40.9f), new Vector3(0.8f, 0.7f, 0.7f), -8f);
+            Rubble(props, new Vector3(-3.1f, 0f, 37f), 0.5f, 6, rock);
+            Rubble(props, new Vector3(3.1f, 0f, 37.4f), 0.5f, 6, rock);
+            Puddle(props, new Vector3(-1.4f, 0f, 39.6f), 1.5f, 0.9f, puddle);
+            CableZ(-3.2f, 3.0f, 24.5f, 41.5f);
         }
 
         // ------------------------------------------------------------ геймплей
@@ -544,17 +712,17 @@ namespace Jam.EditorTools.Rebuild
             if (rockfall != null)
             {
                 rockfall.transform.SetParent(logic, true);
-                rockfall.transform.SetPositionAndRotation(new Vector3(0f, 0f, 13f), Quaternion.identity);
+                rockfall.transform.SetPositionAndRotation(new Vector3(0f, 0f, 7.2f), Quaternion.identity);
             }
             var collapse = Get("CollapseZone");
             if (collapse != null)
             {
                 collapse.transform.SetParent(logic, true);
-                collapse.transform.SetPositionAndRotation(new Vector3(0f, 1.2f, 13f), Quaternion.identity);
+                collapse.transform.SetPositionAndRotation(new Vector3(0f, 1.2f, 9.2f), Quaternion.identity);
                 // Завал должен перекрыть всю ширину штольни (3.2 м).
                 var blocker = rockfall != null ? rockfall.transform.Find("Blocker") : null;
                 var bc = blocker != null ? blocker.GetComponent<BoxCollider>() : null;
-                if (bc != null) bc.size = new Vector3(3.4f, 2.6f, bc.size.z);
+                if (bc != null) bc.size = new Vector3(3.4f, 2.8f, bc.size.z);
                 var box = collapse.GetComponent<BoxCollider>();
                 if (box != null) box.size = new Vector3(3.2f, 2.6f, 1f);
             }
@@ -576,9 +744,9 @@ namespace Jam.EditorTools.Rebuild
 
             Note(logic, "Note_Z1", "z1_note_01", "read_note_1", new Vector3(-4.8f, 1.38f, -0.5f), new Vector3(0f, 0f, 90f));
 
-            FlagZone(logic, "FollowedVoice1Trigger", "followed_voice_1", new Vector3(-12f, 1.2f, 31f), new Vector3(3f, 2.4f, 1f));
-            FlagZone(logic, "IgnoredVoice1Trigger", "ignored_voice_1", new Vector3(12f, 1.2f, 31f), new Vector3(3f, 2.4f, 1f));
-            FlagZone(logic, "DoorTrigger", "reached_door_z1", new Vector3(0f, 1f, 40.3f), new Vector3(6f, 2f, 1.6f));
+            FlagZone(logic, "FollowedVoice1Trigger", "followed_voice_1", new Vector3(-2.25f, 1.2f, 29f), new Vector3(2.7f, 2.4f, 1f));
+            FlagZone(logic, "IgnoredVoice1Trigger", "ignored_voice_1", new Vector3(2.25f, 1.2f, 29f), new Vector3(2.7f, 2.4f, 1f));
+            FlagZone(logic, "DoorTrigger", "reached_door_z1", new Vector3(0f, 1f, 40.3f), new Vector3(7f, 2f, 1.6f));
             Checkpoint(logic, "cp_mine_door", "z1", new Vector3(0f, 0.05f, 39.4f), 0f, cc);
 
             // Переход в Контору — через дверь: [E] у двери, дверь не открывается, экран уходит в темноту.
@@ -624,26 +792,26 @@ namespace Jam.EditorTools.Rebuild
             Point(lights, "Crystal_Grotto_NE", new Vector3(4.1f, 2.4f, 2.8f), violet, 1.4f, 5.5f);
             Point(lights, "Crystal_Grotto_W", new Vector3(-3.7f, 0.6f, 3.4f), violet, 0.9f, 3.5f);
 
-            // Штольня: ровная лампа у V-5, мигающая в глубине («иди на свет»).
-            MineLamp(lights, "Lamp_Tunnel_A", new Vector3(0.6f, 2.2f, 9.9f), 1.1f, 6.5f, false);
-            MineLamp(lights, "Lamp_Tunnel_Deep", new Vector3(-0.5f, 2.2f, 19.9f), 1.6f, 7.5f, true, true);
+            // Горловина и галерея: лампы в решётках на верхняках красной крепи, мигающая в глубине.
+            MineLamp(lights, "Lamp_Neck", new Vector3(0f, 2.35f, 5.4f), 0.8f, 5f, true);
+            MineLamp(lights, "Lamp_Tunnel_A", new Vector3(-1.2f, 2.95f, 11f), 1.4f, 7f, false, true);
+            MineLamp(lights, "Lamp_Tunnel_Mid", new Vector3(0.9f, 2.95f, 14.5f), 0.9f, 6f, false);
+            MineLamp(lights, "Lamp_Tunnel_Deep", new Vector3(-0.6f, 2.95f, 21.5f), 1.3f, 7f, true, true);
+            Point(lights, "Crystal_Frame_L", new Vector3(-1.6f, 0.7f, 11.8f), violet, 1.5f, 4.5f);
+            Point(lights, "Crystal_Wall_L", new Vector3(-1.8f, 1.7f, 20.2f), violet, 0.9f, 4f);
+            Point(lights, "Crystal_Wall_R", new Vector3(1.8f, 2.2f, 22.6f), violet, 0.9f, 4f);
 
-            // Развилка: лампа над поворотным кругом.
-            MineLamp(lights, "Lamp_Junction", new Vector3(0f, 2.8f, 25f), 1.3f, 7f, false, true);
+            // Раздвоение: слева жила разгорается и зовёт, справа почти темно.
+            Point(lights, "Voice_Glow_A", new Vector3(-2.9f, 1.0f, 27f), violet, 1.0f, 4.5f);
+            Point(lights, "Voice_Glow_B", new Vector3(-2.9f, 1.2f, 31f), violet, 1.5f, 5f);
+            Point(lights, "Voice_Glow_C", new Vector3(-2.9f, 1.3f, 34.5f), violet, 1.9f, 5.5f);
+            MineLamp(lights, "Lamp_Right_Dying", new Vector3(2.25f, 2.95f, 33f), 0.45f, 4.5f, true);
+            Point(lights, "Tally_Glow", new Vector3(3.1f, 1.3f, 29.2f), violet, 0.5f, 2.2f);
 
-            // Левая ветка: жила разгорается, свет зовёт.
-            Point(lights, "Voice_Glow_A", new Vector3(-8f, 1.7f, 24f), violet, 1.0f, 4.5f);
-            Point(lights, "Voice_Glow_B", new Vector3(-12.9f, 1.0f, 30f), violet, 1.4f, 5f);
-            Point(lights, "Voice_Glow_C", new Vector3(-12.9f, 1.2f, 35.5f), violet, 1.8f, 5.5f);
-
-            // Правая ветка: почти темно, только еле живая лампа и свечение насечек.
-            MineLamp(lights, "Lamp_Right_Dying", new Vector3(12f, 2.2f, 34f), 0.45f, 4.5f, true);
-            Point(lights, "Tally_Glow", new Vector3(13f, 1.3f, 30f), violet, 0.5f, 2.2f);
-
-            // Зал у двери.
-            MineLamp(lights, "Lamp_Door_L", new Vector3(-2.4f, 2.5f, 41.4f), 1.2f, 6f, false);
-            MineLamp(lights, "Lamp_Door_R", new Vector3(2.4f, 2.5f, 41.4f), 1.0f, 6f, true);
-            Point(lights, "Door_Crystal", new Vector3(-2.2f, 0.8f, 41.2f), violet, 1.0f, 3.5f);
+            // Зал у двери: одна лампа над аркой, кристаллы, тёплый свет из-за двери.
+            MineLamp(lights, "Lamp_Door", new Vector3(0f, 2.75f, 41.5f), 1.4f, 6.5f, false, true);
+            MineLamp(lights, "Lamp_Hall", new Vector3(2.2f, 2.95f, 38.5f), 0.7f, 5f, true);
+            Point(lights, "Door_Crystal", new Vector3(-2.2f, 0.8f, 41.1f), violet, 1.1f, 3.5f);
             Point(lights, "Office_Leak", new Vector3(0f, 1.3f, 44.6f), new Color(1f, 0.78f, 0.5f), 1.6f, 4f);
 
             Atmosphere(new Color(0.078f, 0.075f, 0.102f), 0.055f, new Color(0.035f, 0.032f, 0.042f));

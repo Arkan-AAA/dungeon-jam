@@ -149,6 +149,36 @@
 
 ---
 
+## Этап 9. Фиксы перед сдачей (4 декабря)
+
+Аудит `main` `89bd692`: подробные карточки с шагами и критериями приёмки —
+[`FIX_TASKS.md`](FIX_TASKS.md). Ниже — только сводка для доски.
+
+| ID | P | Роль | Задача | Пути | Статус |
+|---|---|---|---|---|---|
+| FIX-001 | **P0** | AI-3 + ARCH | Экран финала `SC_Ending` отсутствует — выбор концовки ломает игру | `Core/EndingManager.cs`, `UI/EndingUI.cs`, `Scenes/SC_Ending.unity`, `ProjectSettings/` | ожидает |
+| FIX-002 | **P0** | ARCH | Пересобрать Windows после последнего коммита (билд 12:41, коммит 13:15) | `game/Builds/` | ожидает |
+| FIX-003 | P1 | AI-1 | «Продолжить» в меню: `SaveSystem.HasSave()` не используется | `UI/MenuController.cs`, `Scenes/SC_Menu.unity` | ожидает |
+| FIX-004 | P1 | AI-3 + AI-1 | Доверие всегда 1: `TrustSystem` не в сценах, `followed_voice_*` не ставятся | `Narrative/TrustSystem.cs`, сцены | ожидает |
+| FIX-005 | P1 | AI-3 | 11 из 14 реплик `voice_z*.json` не привязаны; в Хоре `FlagVoiceCue` от Z2 | `Audio/FlagVoiceCue.cs`, `Scenes/SC_Zone*.unity` | ожидает |
+| FIX-006 | P1 | AI-3 | Меню и пролог без звука: `mus_title`, `mus_intro`, `intro_narr_*` не играют | `Scenes/SC_Menu`, `SC_Intro`, `Audio/`, `Narrative/` | ожидает |
+| FIX-007 | P1 | AI-2 + AI-1 | В Штольне нет `WakeUpSequence`, `FlashlightPickup`, чекпоинта (есть в #78) | `Scenes/SC_Zone1_Mine`, `Editor/MineStorySetup.cs` | ожидает |
+| FIX-008 | P1 | AI-3 | Настройки неполные: чувствительность и полный экран не из меню (есть в #78) | `UI/SettingsPanelUI.cs`, `Core/GameSettings.cs` | ожидает |
+| FIX-009 | P1 | AI-1 | `EndingManager` помечает сейв завершённым до загрузки финала | `Core/EndingManager.cs` | ожидает |
+| FIX-010 | P2 | AI-3 | Подсказки и пауза захардкожены вместо `ui.json` (есть в #78) | `UI/UiOverlay.cs`, `Scenes/` | ожидает |
+| FIX-011 | P2 | AI-2 | Missing script `SceneProbe` на Player в Штольне | `Scenes/SC_Zone1_Mine` | ожидает |
+| FIX-012 | P2 | AI-3 | `DemoEndTrigger`: 999 с, игрок ходит, триггер обходится | `UI/DemoEndUI.cs`, `Scenes/SC_Zone3_Choir` | ожидает |
+| FIX-013 | P2 | ARCH | `productName: DungeonJam` вместо DEEP BELOW | `ProjectSettings/` | ожидает |
+| FIX-014 | P2 | AI-3 + AI-2 | `mus_pursuit` не используется; обвал без звука/тряски в main | `Enemy/ListenerAI.cs`, `Gameplay/CollapseTrigger.cs` | ожидает |
+| FIX-015 | P2 | ARCH | vSync и antiAliasing выключены | `ProjectSettings/QualitySettings.asset` | ожидает |
+| FIX-016 | P3 | AI-2 | В Конторе нет `FadeInOnStart` | `Scenes/SC_Zone2_Office` | ожидает |
+| FIX-017 | P3 | AI-3 | В меню английская строка управления | `Scenes/SC_Menu` | ожидает |
+
+**Критический путь:** FIX-001 + FIX-009 → FIX-004 + FIX-005 → FIX-003 + FIX-007 →
+FIX-006 → FIX-002. Остальное — по остатку времени.
+
+---
+
 ## Правила доски
 
 1. Одна карточка — один владелец. Два человека на карточку не садятся.
@@ -177,3 +207,9 @@
 
 **Не подключено в сцены:** голос, музыка, пауза, финалы и записки Z3 лежат в проекте,
 но ни один объект сцены их не вызывает. Это следующая работа.
+
+> **Осторожно с #78.** В его ветке `EditorBuildSettings` содержит только 5 сцен
+> (нет `SC_Zone3_Choir`), а `fullscreenMode: 3` — оконный режим. Мержить целиком
+> нельзя: переносить только код (`MineStorySetup`, `CameraShake`, `GameSettings`,
+> `SettingsPanelUI`, `UiStrings`, `UiText`, `PauseMenu`), сцены и `ProjectSettings`
+> оставлять из `main`. Подробности — [`FIX_TASKS.md`](FIX_TASKS.md), блок «Открытые PR».

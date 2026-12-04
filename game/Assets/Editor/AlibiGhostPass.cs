@@ -134,6 +134,18 @@ namespace Jam.EditorTools
             c = Color.Lerp(c, new Color(0.8f, 0.86f, 0.95f) * c.maxColorComponent, 0.18f);
             c.a = 0.72f;
             mat.SetColor("_BaseColor", c);
+            // В тёмной Шахте призрак без света — чёрный силуэт. Слабое собственное свечение своей же текстурой
+            // (тёплое, не синее): лицо и роба читаются, но это всё ещё человек, а не голограмма.
+            if (mat.HasProperty("_EmissionColor"))
+            {
+                Texture baseMap = mat.HasProperty("_BaseMap") ? mat.GetTexture("_BaseMap") : null;
+                mat.SetTexture("_EmissionMap", baseMap);
+                Color e = new Color(c.r, c.g, c.b) * 0.22f;
+                e.a = 1f;
+                mat.SetColor("_EmissionColor", e);
+                mat.EnableKeyword("_EMISSION");
+                mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            }
             EditorUtility.SetDirty(mat);
             return mat;
         }

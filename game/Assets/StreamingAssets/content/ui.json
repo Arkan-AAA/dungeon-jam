@@ -1,9 +1,46 @@
 [
-  { "id": "ui_prompt_read", "text": "E — прочитать" },
-  { "id": "ui_prompt_open", "text": "E — открыть" },
-  { "id": "ui_prompt_take", "text": "E — взять" },
-  { "id": "ui_prompt_use", "text": "E — использовать" },
-  { "id": "ui_prompt_insert", "text": "E — вставить" },
-  { "id": "ui_prompt_hold", "text": "Удерживай E" },
-  { "id": "ui_hint_pause", "text": "Esc — пауза" }
+ {
+  "id": "ui_prompt_read",
+  "text": "E — прочитать"
+ },
+ {
+  "id": "ui_prompt_open",
+  "text": "E — открыть"
+ },
+ {
+  "id": "ui_prompt_take",
+  "text": "E — взять"
+ },
+ {
+  "id": "ui_prompt_use",
+  "text": "E — использовать"
+ },
+ {
+  "id": "ui_prompt_insert",
+  "text": "E — вставить"
+ },
+ {
+  "id": "ui_prompt_hold",
+  "text": "Удерживай E"
+ },
+ {
+  "id": "ui_hint_pause",
+  "text": "Esc — пауза"
+ },
+ {
+  "id": "ui_pause_title",
+  "text": "Пауза"
+ },
+ {
+  "id": "ui_pause_resume",
+  "text": "Продолжить"
+ },
+ {
+  "id": "ui_pause_fullscreen",
+  "text": "Полный экран"
+ },
+ {
+  "id": "ui_pause_menu",
+  "text": "В главное меню"
+ }
 ]

@@ -48,7 +48,8 @@ namespace Jam.EditorTools
         private static Font Font()
         {
             // Свой шрифт с кириллицей: встроенный LegacyRuntime в билде показывает пустые буквы.
-            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/UI/Fonts/DejaVuSans.ttf");
+            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/UI/Fonts/NotoSans-Light.ttf");
+            if (font == null) font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/UI/Fonts/DejaVuSans.ttf");
             return font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         }
 
@@ -128,14 +129,14 @@ namespace Jam.EditorTools
             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
             var rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(440, 66);
+            rt.sizeDelta = new Vector2(440, 70);
             rt.anchoredPosition = pos;
 
             var image = go.GetComponent<Image>();
             image.color = new Color(0.03f, 0.03f, 0.04f, 1f);
 
-            var text = MakeText(go.transform, "Label", label, 27, Vector2.zero,
-                new Vector2(440, 66), new Color(0.97f, 0.95f, 0.91f));
+            var text = MakeText(go.transform, "Label", label, 29, Vector2.zero,
+                new Vector2(440, 70), new Color(0.97f, 0.95f, 0.91f));
             text.raycastTarget = false;
             var outline = text.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
@@ -152,12 +153,27 @@ namespace Jam.EditorTools
             accent.GetComponent<Image>().color = new Color(0.85f, 0.62f, 0.34f, 0.9f);
             accent.GetComponent<Image>().raycastTarget = false;
 
+            foreach (var edge in new[] { 1f, -1f })
+            {
+                var line = new GameObject(edge > 0f ? "EdgeTop" : "EdgeBottom", typeof(RectTransform), typeof(Image));
+                line.transform.SetParent(go.transform, false);
+                var ert = line.GetComponent<RectTransform>();
+                ert.anchorMin = new Vector2(0f, edge > 0f ? 1f : 0f);
+                ert.anchorMax = new Vector2(1f, edge > 0f ? 1f : 0f);
+                ert.pivot = new Vector2(0.5f, edge > 0f ? 1f : 0f);
+                ert.anchoredPosition = Vector2.zero;
+                ert.sizeDelta = new Vector2(0f, 1f);
+                var edgeImage = line.GetComponent<Image>();
+                edgeImage.color = new Color(0.85f, 0.68f, 0.45f, 0.55f);
+                edgeImage.raycastTarget = false;
+            }
+
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;
             var colors = button.colors;
-            colors.normalColor = new Color(1f, 1f, 1f, 0.30f);
-            colors.highlightedColor = new Color(1f, 0.88f, 0.68f, 0.46f);
-            colors.pressedColor = new Color(1f, 0.90f, 0.72f, 0.60f);
+            colors.normalColor = new Color(1f, 1f, 1f, 0.42f);
+            colors.highlightedColor = new Color(1f, 0.86f, 0.62f, 0.66f);
+            colors.pressedColor = new Color(1f, 0.90f, 0.72f, 0.80f);
             colors.selectedColor = colors.highlightedColor;
             colors.disabledColor = new Color(1f, 1f, 1f, 0.02f);
             colors.fadeDuration = 0.12f;
@@ -190,20 +206,14 @@ namespace Jam.EditorTools
 
             FullImage(canvasGo.transform, "Background",
                 LoadSprite("Assets/_Project/Art/UI/menu_bg.png"), new Color(0.66f, 0.66f, 0.70f));
-            FullImage(canvasGo.transform, "Dim", null, new Color(0f, 0f, 0f, 0.35f));
+            FullImage(canvasGo.transform, "Dim", null, new Color(0f, 0f, 0f, 0.18f));
             FullImage(canvasGo.transform, "Vignette",
                 LoadSprite("Assets/_Project/Art/UI/menu_vignette.png"), Color.white);
 
-            var gradient = FullImage(canvasGo.transform, "BottomGradient",
-                LoadSprite("Assets/_Project/Art/UI/menu_gradient.png"), Color.white);
-            var grt = gradient.GetComponent<RectTransform>();
-            grt.anchorMin = new Vector2(0f, 0f);
-            grt.anchorMax = new Vector2(1f, 0.62f);
-            grt.offsetMin = Vector2.zero;
-            grt.offsetMax = Vector2.zero;
-
             var title = MakeText(canvasGo.transform, "Title", "D E E P   B E L O W", 86,
                 new Vector2(0, 300), new Vector2(1700, 130), new Color(0.93f, 0.89f, 0.82f));
+            var serif = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/Art/UI/Fonts/NotoSerif-Light.ttf");
+            if (serif != null) title.font = serif;
             var shadow = title.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
             shadow.effectDistance = new Vector2(2f, -2f);
@@ -220,9 +230,9 @@ namespace Jam.EditorTools
 
             var menu = canvasGo.AddComponent<MenuController>();
 
-            var start = MenuButton(canvasGo.transform, "НАЧАТЬ ИГРУ", new Vector2(0, 60), menu.NewGame);
-            MenuButton(canvasGo.transform, "НАСТРОЙКИ", new Vector2(0, -12), menu.OpenSettings);
-            MenuButton(canvasGo.transform, "ВЫХОД", new Vector2(0, -84), menu.Quit);
+            var start = MenuButton(canvasGo.transform, "НАЧАТЬ ИГРУ", new Vector2(0, 72), menu.NewGame);
+            MenuButton(canvasGo.transform, "НАСТРОЙКИ", new Vector2(0, -16), menu.OpenSettings);
+            MenuButton(canvasGo.transform, "ВЫХОД", new Vector2(0, -104), menu.Quit);
 
             // --- панель настроек ---
             var panel = new GameObject("SettingsPanel", typeof(RectTransform), typeof(Image));

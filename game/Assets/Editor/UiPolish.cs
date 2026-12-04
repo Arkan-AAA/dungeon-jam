@@ -12,7 +12,9 @@ namespace Jam.EditorTools
     /// </summary>
     public static class UiPolish
     {
-        private const string FontPath = "Assets/_Project/Art/UI/Fonts/DejaVuSans.ttf";
+        private const string FontPath = "Assets/_Project/Art/UI/Fonts/NotoSans-Light.ttf";
+        private const string SerifLightPath = "Assets/_Project/Art/UI/Fonts/NotoSerif-Light.ttf";
+        private const string SerifPath = "Assets/_Project/Art/UI/Fonts/NotoSerif-Regular.ttf";
 
         private static readonly string[] Scenes =
         {
@@ -26,8 +28,12 @@ namespace Jam.EditorTools
         public static void Run()
         {
             AssetDatabase.ImportAsset(FontPath, ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset(SerifLightPath, ImportAssetOptions.ForceUpdate);
+            AssetDatabase.ImportAsset(SerifPath, ImportAssetOptions.ForceUpdate);
             var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
             if (font == null) { Debug.LogError("[UiPolish] нет шрифта " + FontPath); return; }
+            var serifLight = AssetDatabase.LoadAssetAtPath<Font>(SerifLightPath);
+            var serif = AssetDatabase.LoadAssetAtPath<Font>(SerifPath);
 
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultIsNativeResolution = true;
@@ -40,8 +46,11 @@ namespace Jam.EditorTools
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 foreach (var text in Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
                 {
-                    if (text.name == "Title") continue;
-                    text.font = font;
+                    // Заголовок — антиква светлым начертанием; голос Архива и документы — антиква.
+                    if (text.name == "Title") text.font = serifLight;
+                    else if (text.name == "VoiceSubtitle" || text.name == "Subtitle" || text.name == "Body" ||
+                             text.name == "NoteBody") text.font = serif;
+                    else text.font = font;
                     touched++;
                 }
                 if (scene.name == "SC_Zone1_Mine") MoveHudToBottom();
@@ -50,7 +59,7 @@ namespace Jam.EditorTools
             }
 
             AssetDatabase.SaveAssets();
-            Debug.Log($"[UiPolish] шрифт у {touched} надписей, полный экран включён");
+            Debug.Log($"[UiPolish] шрифты у {touched} надписей, полный экран включён");
         }
 
         /// <summary>Подсказка и субтитры — у нижнего края по центру.</summary>

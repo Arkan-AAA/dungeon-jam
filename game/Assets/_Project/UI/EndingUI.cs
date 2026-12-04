@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using DeepBelow.Core;
 using DeepBelow.Narrative;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace DeepBelow.UI
@@ -19,13 +21,18 @@ namespace DeepBelow.UI
         [SerializeField] private FadeUI fade;
         [Tooltip("Текст титров (команда) — показывается после концовки.")]
         [SerializeField] private Text credits;
-        [SerializeField] private string creditsText = "Команда «Поющий пласт»\n\nArkan-AAA — архитектура, план, приёмка\nТимур — интро, трейлер, промо\nSmaulen17 — каркас, геймплей, сохранение\nHansolo557 — мир, сцены, свет, инкубатор\nАйкөркем — голос, UI, JSON, музыка, пролог\n\nDungeon Game Jam SU 2026";
+        [SerializeField] private string creditsText = "Команда «Поющий пласт»\n\nArkan-AAA — архитектура, план, приёмка\nТимур — интро, трейлер, промо\nSmaulen17 — каркас, геймплей, сохранение\nHansolo557 — мир, сцены, свет, инкубатор\nNurken11 — голос, UI, JSON, музыка, пролог\n\nDungeon Game Jam SU 2026";
         [SerializeField] private float creditsDelay = 4f;
         [Tooltip("ВРЕМЕННО: читать endings.json самому. Выключить, когда ContentLoader начнёт отдавать тексты (REQ-004).")]
         [SerializeField] private bool autoLoadFromStreamingAssets = true;
         [Tooltip("В сцене финала сразу показать выбранную концовку (EndingManager.ChosenEnding).")]
         [SerializeField] private bool autoShowOnStart = true;
         [SerializeField] private float showDelay = 1.5f;
+        [Tooltip("Куда выходить после титров (Esc/Enter/клик или кнопка).")]
+        [SerializeField] private string menuScene = "SC_Menu";
+
+        private bool creditsShown;
+        private Text menuHint;
 
         private readonly Dictionary<string, EndingEntry> endings = new Dictionary<string, EndingEntry>();
 
@@ -107,6 +114,46 @@ namespace DeepBelow.UI
             }
             if (credits != null)
                 credits.text = ui.TryGetValue("ui_credits", out string names) ? names : creditsText;
+            ShowMenuHint(ui);
+            creditsShown = true;
+        }
+
+        /// <summary>После титров — выход в главное меню: подпись-кнопка (текст из ui.json) и Esc/Enter/пробел.</summary>
+        private void ShowMenuHint(Dictionary<string, string> ui)
+        {
+            if (menuHint != null || credits == null) return;
+            if (!ui.TryGetValue("ui_pause_to_menu", out string label)) return;
+            var go = new GameObject("MenuHint", typeof(RectTransform), typeof(Text), typeof(Button));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(credits.canvas.transform, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0f);
+            rt.anchoredPosition = new Vector2(-48f, 36f);
+            rt.sizeDelta = new Vector2(520f, 44f);
+            menuHint = go.GetComponent<Text>();
+            menuHint.font = credits.font;
+            menuHint.fontSize = 24;
+            menuHint.alignment = TextAnchor.LowerRight;
+            menuHint.color = new Color(credits.color.r, credits.color.g, credits.color.b, 0.75f);
+            menuHint.text = label;
+            go.GetComponent<Button>().onClick.AddListener(ToMenu);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        private void Update()
+        {
+            if (!creditsShown) return;
+            var kb = Keyboard.current;
+            if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) ToMenu();
+        }
+
+        /// <summary>В главное меню (кнопка после титров).</summary>
+        public void ToMenu()
+        {
+            if (!creditsShown) return;
+            creditsShown = false;
+            if (Application.CanStreamedLevelBeLoaded(menuScene)) SceneManager.LoadScene(menuScene);
+            else Debug.LogError($"[EndingUI] сцена '{menuScene}' не в Build Settings");
         }
 
         private static string ResolveTierText(EndingEntry entry, int tier)

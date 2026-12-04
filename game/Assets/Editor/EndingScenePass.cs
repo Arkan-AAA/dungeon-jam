@@ -87,8 +87,24 @@ namespace Jam.EditorTools
             fadeInSo.FindProperty("duration").floatValue = 1.5f;
             fadeInSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // Подключаем fade к EndingUI.
-            endingSo.FindProperty("fade").objectReferenceValue = fadeUI;
+            // Credits text (команда) — показывается после концовки.
+            var creditsGo = new GameObject("Credits", typeof(RectTransform), typeof(Text));
+            creditsGo.transform.SetParent(panelGo.transform, false);
+            var creditsRect = creditsGo.GetComponent<RectTransform>();
+            creditsRect.anchorMin = new Vector2(0.1f, 0.02f);
+            creditsRect.anchorMax = new Vector2(0.9f, 0.35f);
+            creditsRect.offsetMin = Vector2.zero;
+            creditsRect.offsetMax = Vector2.zero;
+            var creditsTextComp = creditsGo.GetComponent<Text>();
+            creditsTextComp.text = "";
+            creditsTextComp.fontSize = 20;
+            creditsTextComp.alignment = TextAnchor.LowerCenter;
+            creditsTextComp.color = new Color(0.75f, 0.72f, 0.68f);
+            creditsTextComp.horizontalOverflow = HorizontalWrapMode.Wrap;
+            creditsTextComp.verticalOverflow = VerticalWrapMode.Overflow;
+
+            // Подключаем credits к EndingUI.
+            endingSo.FindProperty("credits").objectReferenceValue = creditsTextComp;
             endingSo.ApplyModifiedPropertiesWithoutUndo();
 
             // EventSystem.

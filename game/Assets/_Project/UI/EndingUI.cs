@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using DeepBelow.Core;
 using DeepBelow.Narrative;
@@ -16,6 +17,10 @@ namespace DeepBelow.UI
         [SerializeField] private GameObject panel;
         [SerializeField] private Text body;
         [SerializeField] private FadeUI fade;
+        [Tooltip("Текст титров (команда) — показывается после концовки.")]
+        [SerializeField] private Text credits;
+        [SerializeField] private string creditsText = "Команда «Поющий пласт»\n\nArkan-AAA — архитектура, план, приёмка\nТимур — интро, трейлер, промо\nSmaulen17 — каркас, геймплей, сохранение\nHansolo557 — мир, сцены, свет, инкубатор\nАйкөркем — голос, UI, JSON, музыка, пролог\n\nDungeon Game Jam SU 2026";
+        [SerializeField] private float creditsDelay = 4f;
         [Tooltip("ВРЕМЕННО: читать endings.json самому. Выключить, когда ContentLoader начнёт отдавать тексты (REQ-004).")]
         [SerializeField] private bool autoLoadFromStreamingAssets = true;
         [Tooltip("В сцене финала сразу показать выбранную концовку (EndingManager.ChosenEnding).")]
@@ -83,6 +88,14 @@ namespace DeepBelow.UI
                 return;
             }
             Show(ResolveTierText(entry, GameState.TrustTier));
+            if (credits != null && !string.IsNullOrEmpty(creditsText))
+                StartCoroutine(ShowCreditsAfterDelay());
+        }
+
+        private IEnumerator ShowCreditsAfterDelay()
+        {
+            yield return new WaitForSecondsRealtime(creditsDelay);
+            if (credits != null) credits.text = creditsText;
         }
 
         private static string ResolveTierText(EndingEntry entry, int tier)

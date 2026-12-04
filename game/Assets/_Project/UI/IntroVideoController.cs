@@ -21,21 +21,10 @@ namespace DeepBelow.UI
             vp.loopPointReached += OnFinished;
             vp.errorReceived += (p, msg) => { Debug.LogError("[IntroVideo] " + msg); StartCoroutine(Fallback()); };
 
-            // Пробуем несколько путей: StreamingAssets (билд) и относительный (редактор).
-            if (string.IsNullOrEmpty(vp.url))
+            // В редакторе и билде резолвим абсолютный путь к StreamingAssets.
+            if (vp != null && (string.IsNullOrEmpty(vp.url) || !vp.url.Contains("StreamingAssets")))
             {
-                string[] candidates = new[]
-                {
-                    System.IO.Path.Combine(Application.streamingAssetsPath, "intro.mp4"),
-                    "docs/trailer.mp4",
-                    "Assets/_Project/Video/intro.mp4"
-                };
-                foreach (var c in candidates)
-                {
-                    if (System.IO.File.Exists(c)) { vp.url = c; break; }
-                }
-                if (string.IsNullOrEmpty(vp.url))
-                    Debug.LogWarning("[IntroVideo] видео-файл не найден; проверьте пути: " + string.Join(", ", candidates));
+                vp.url = System.IO.Path.Combine(Application.streamingAssetsPath, "intro.mp4");
             }
         }
 

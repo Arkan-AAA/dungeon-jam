@@ -10,7 +10,7 @@ namespace Jam.EditorTools
     public static class IntroVideoPass
     {
         private const string ScenePath = "Assets/_Project/Scenes/SC_Intro.unity";
-        private const string VideoUrl = "docs/trailer.mp4";
+        private const string VideoUrl = "intro.mp4";
 
         [MenuItem("Jam/Intro Video Pass")]
         public static void Run()

@@ -27,6 +27,9 @@ namespace DeepBelow.Audio
 
         public string PlayingId => playingId;
 
+        /// <summary>Есть ли трек с таким id (чтобы не звать Play впустую и не сыпать ошибками).</summary>
+        public bool HasTrack(string id) => !string.IsNullOrEmpty(id) && byId.ContainsKey(id);
+
         private float DuckFactor => Mathf.Pow(10f, -duckDb * (ducked ? 1f : 0f) / 20f);
         private float TargetVolume => baseVolume * DuckFactor;
 

@@ -2737,6 +2737,7 @@ GameObject:
   - component: {fileID: 5132}
   - component: {fileID: 5131}
   - component: {fileID: 5134}
+  - component: {fileID: 864981329}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -3003,7 +3004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lamp: {fileID: 5137}
-  startOn: 1
+  startOn: 0
   flagOnSwitchOn: 
   toggleAction:
     m_Name: Flashlight
@@ -8430,6 +8431,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861292614}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &864981329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a2467aa782e4921a2e36183fb1ad11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeepBelow.Gameplay.CameraShake
+  duration: 1
+  amplitude: 0.05
+  frequency: 22
 --- !u!1 &864985005
 GameObject:
   m_ObjectHideFlags: 0
@@ -13313,8 +13329,20 @@ MonoBehaviour:
   delay: 0.3
   onCollapse:
     m_PersistentCalls:
-      m_Calls: []
-  cameraRoot: {fileID: 5128}
+      m_Calls:
+      - m_Target: {fileID: 864981329}
+        m_TargetAssemblyTypeName: DeepBelow.Gameplay.CameraShake, Assembly-CSharp
+        m_MethodName: Shake
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  cameraRoot: {fileID: 0}
   shakeDuration: 1.2
   shakeMagnitude: 0.35
   music: {fileID: 2105066374}
@@ -13950,7 +13978,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -14994,7 +15022,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -15250,7 +15278,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -15322,7 +15350,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.25, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

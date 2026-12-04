@@ -87,14 +87,17 @@ namespace DeepBelow.UI
                 Debug.LogError($"[EndingUI] нет концовки '{endingId}'");
                 return;
             }
-            Show(ResolveTierText(entry, GameState.TrustTier));
+            string endingText = ResolveTierText(entry, GameState.TrustTier);
+            Show(endingText);
             if (credits != null && !string.IsNullOrEmpty(creditsText))
-                StartCoroutine(ShowCreditsAfterDelay());
+                StartCoroutine(ShowCreditsAfterDelay(endingText));
         }
 
-        private IEnumerator ShowCreditsAfterDelay()
+        private IEnumerator ShowCreditsAfterDelay(string endingText)
         {
-            yield return new WaitForSecondsRealtime(creditsDelay);
+            // Сначала даём дочитать концовку, потом — полный сюжет, затем титры.
+            float readEnding = Mathf.Max(creditsDelay, (endingText?.Length ?? 0) / 13f);
+            yield return new WaitForSecondsRealtime(readEnding);
             var ui = LocalContent.LoadUi();
             if (ui.TryGetValue("ui_epilogue", out string story) && body != null)
             {

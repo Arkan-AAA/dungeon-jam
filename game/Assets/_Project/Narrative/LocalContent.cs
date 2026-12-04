@@ -19,6 +19,13 @@ namespace DeepBelow.Narrative
         public UiTextEntry[] items;
     }
 
+    /// <summary>ui.json в текущей схеме: {"strings": [...]}.</summary>
+    [Serializable]
+    public class UiStringList
+    {
+        public UiTextEntry[] strings;
+    }
+
     [Serializable]
     public class EndingTierText
     {
@@ -67,11 +74,24 @@ namespace DeepBelow.Narrative
         public static Dictionary<string, string> LoadUi()
         {
             var result = new Dictionary<string, string>();
-            var data = ReadJson<UiTextList>("ui.json", "items");
-            if (data?.items == null) return result;
-            foreach (UiTextEntry entry in data.items)
+
+            // Текущая схема: {"strings": [...]}.
+            var packed = ReadJson<UiStringList>("ui.json", "strings");
+            if (packed?.strings != null)
             {
-                if (entry != null && !string.IsNullOrEmpty(entry.id)) result[entry.id] = entry.text;
+                foreach (UiTextEntry entry in packed.strings)
+                    if (entry != null && !string.IsNullOrEmpty(entry.id)) result[entry.id] = entry.text;
+                if (result.Count > 0) return result;
+            }
+
+            // Старые схемы: {"items": [...]} и {"entries": [...]}.
+            foreach (string field in new[] { "items", "entries" })
+            {
+                var data = ReadJson<UiTextList>("ui.json", field);
+                if (data?.items == null) continue;
+                foreach (UiTextEntry entry in data.items)
+                    if (entry != null && !string.IsNullOrEmpty(entry.id)) result[entry.id] = entry.text;
+                if (result.Count > 0) return result;
             }
             return result;
         }

@@ -1,26 +1,100 @@
 {
   "strings": [
-    { "id": "ui_prompt_default", "text": "[E]" },
-    { "id": "ui_prompt_read", "text": "[E] прочитать" },
-    { "id": "ui_prompt_open", "text": "[E] открыть" },
-    { "id": "ui_prompt_use", "text": "[E] использовать" },
-    { "id": "ui_prompt_take", "text": "[E] взять" },
-    { "id": "ui_prompt_insert", "text": "[E] вставить" },
-    { "id": "ui_prompt_hold", "text": "[E] держать" },
-    { "id": "ui_demo_end", "text": "КОНЕЦ ДЕМО\nEsc — в главное меню" },
-    { "id": "ui_intro_empty", "text": "Пролог не заполнен." },
-    { "id": "ui_menu_new_game", "text": "НОВАЯ ИГРА" },
-    { "id": "ui_menu_settings", "text": "НАСТРОЙКИ" },
-    { "id": "ui_menu_quit", "text": "ВЫХОД" },
-    { "id": "ui_menu_controls", "text": "WASD  ХОДЬБА      МЫШЬ  ОБЗОР      F  ФОНАРЬ      E  ДЕЙСТВИЕ      ESC  ПАУЗА" },
-    { "id": "ui_pause_title", "text": "ПАУЗА" },
-    { "id": "ui_pause_continue", "text": "ПРОДОЛЖИТЬ" },
-    { "id": "ui_pause_settings", "text": "НАСТРОЙКИ" },
-    { "id": "ui_pause_to_menu", "text": "В ГЛАВНОЕ МЕНЮ" },
-    { "id": "ui_settings_title", "text": "НАСТРОЙКИ" },
-    { "id": "ui_settings_volume", "text": "ГРОМКОСТЬ" },
-    { "id": "ui_settings_sensitivity", "text": "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ" },
-    { "id": "ui_settings_fullscreen", "text": "ПОЛНЫЙ ЭКРАН" },
-    { "id": "ui_settings_back", "text": "НАЗАД" }
+    {
+      "id": "ui_epilogue",
+      "text": "Десять лет назад Алиби Ахметов повёл смену запечатать поющий пласт. В лифте его двенадцатилетний брат держал Алиби за рукав. Инженер отправил мальчика наверх. В протоколе написали, что ребёнка в шахте не было. Эта ложь стала его алиби.\n\nСтарый заряд отрезал выход. Алиби погиб у печати первым. Ещё трое суток остальные тринадцать звали его и повторяли его обещание: «Малыш, я скоро». Алгоритм АРХИВ записал каждый голос. Он не понимал смерти. Он учился по ответам живых.\n\nВ инкубаторе АРХИВ переделал одного из шахтёров в Слухача. Когда ствол собрались залить бетоном, по резервной линии Конторы он позвонил младшему брату. Тем голосом, который слышал чаще всех.\n\nВот почему голос знал про рукав. Вот почему у двери он попросил открыть самому. По ту сторону никогда не стоял Алиби."
+    },
+    {
+      "id": "ui_credits",
+      "text": "Команда «Поющий пласт»\n\nArkan-AAA — архитектура и сборка\nТимур — интро и трейлер\nSmaulen17 — геймплей и сохранения\nHansolo557 — мир и свет\nАйкөркем (Nurken11) — голос, интерфейс и музыка\n\nОзвучка — ElevenLabs · Музыка — Google Flow\nDungeon Game Jam SU 2026"
+    },
+    {
+      "id": "ui_prompt_default",
+      "text": "[E]"
+    },
+    {
+      "id": "ui_prompt_read",
+      "text": "[E] прочитать"
+    },
+    {
+      "id": "ui_prompt_open",
+      "text": "[E] открыть"
+    },
+    {
+      "id": "ui_prompt_use",
+      "text": "[E] использовать"
+    },
+    {
+      "id": "ui_prompt_take",
+      "text": "[E] взять"
+    },
+    {
+      "id": "ui_prompt_insert",
+      "text": "[E] вставить"
+    },
+    {
+      "id": "ui_prompt_hold",
+      "text": "[E] держать"
+    },
+    {
+      "id": "ui_demo_end",
+      "text": "КОНЕЦ ДЕМО\nEsc — в главное меню"
+    },
+    {
+      "id": "ui_intro_empty",
+      "text": "Пролог не заполнен."
+    },
+    {
+      "id": "ui_menu_new_game",
+      "text": "НОВАЯ ИГРА"
+    },
+    {
+      "id": "ui_menu_settings",
+      "text": "НАСТРОЙКИ"
+    },
+    {
+      "id": "ui_menu_quit",
+      "text": "ВЫХОД"
+    },
+    {
+      "id": "ui_menu_controls",
+      "text": "WASD  ХОДЬБА      МЫШЬ  ОБЗОР      F  ФОНАРЬ      E  ДЕЙСТВИЕ      ESC  ПАУЗА"
+    },
+    {
+      "id": "ui_pause_title",
+      "text": "ПАУЗА"
+    },
+    {
+      "id": "ui_pause_continue",
+      "text": "ПРОДОЛЖИТЬ"
+    },
+    {
+      "id": "ui_pause_settings",
+      "text": "НАСТРОЙКИ"
+    },
+    {
+      "id": "ui_pause_to_menu",
+      "text": "В ГЛАВНОЕ МЕНЮ"
+    },
+    {
+      "id": "ui_settings_title",
+      "text": "НАСТРОЙКИ"
+    },
+    {
+      "id": "ui_settings_volume",
+      "text": "ГРОМКОСТЬ"
+    },
+    {
+      "id": "ui_settings_sensitivity",
+      "text": "ЧУВСТВИТЕЛЬНОСТЬ МЫШИ"
+    },
+    {
+      "id": "ui_settings_fullscreen",
+      "text": "ПОЛНЫЙ ЭКРАН"
+    },
+    {
+      "id": "ui_settings_back",
+      "text": "НАЗАД"
+    }
   ]
 }

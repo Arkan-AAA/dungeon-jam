@@ -59,7 +59,7 @@ namespace DeepBelow.Narrative
         public static List<VoiceLine> LoadVoice()
         {
             var result = new List<VoiceLine>();
-            foreach (string file in new[] { "voice_z1.json", "voice_z2.json", "voice_z3.json" })
+            foreach (string file in new[] { "voice_z1.json", "voice_z2.json", "voice_z3.json", "voice_hero.json" })
             {
                 var data = ReadJson<VoiceLineList>(file, "lines");
                 if (data?.lines == null) continue;
@@ -68,6 +68,17 @@ namespace DeepBelow.Narrative
                     if (line != null && !string.IsNullOrEmpty(line.id)) result.Add(line);
                 }
             }
+            return result;
+        }
+
+        /// <summary>Мысли героя: те же VoiceLine, но с флагом и сценой.</summary>
+        public static List<VoiceLine> LoadHero()
+        {
+            var result = new List<VoiceLine>();
+            var data = ReadJson<VoiceLineList>("voice_hero.json", "lines");
+            if (data?.lines == null) return result;
+            foreach (VoiceLine line in data.lines)
+                if (line != null && !string.IsNullOrEmpty(line.id)) result.Add(line);
             return result;
         }
 

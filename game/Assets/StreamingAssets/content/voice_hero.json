@@ -1,0 +1,142 @@
+[
+  {
+    "id": "hero_z1_wake",
+    "tier": 1,
+    "text": "Я снова в этой шахте. Десять лет прошло, а воздух тот же.",
+    "clip": "hero_z1_wake.ogg",
+    "flag": "",
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_voice",
+    "tier": 1,
+    "text": "Это его голос. Я узнал бы его из тысячи.",
+    "clip": "hero_z1_voice.ogg",
+    "flag": "followed_voice_1",
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_note",
+    "tier": 1,
+    "text": "Кто-то оставил это для меня. Или для любого, кто спустится.",
+    "clip": "hero_z1_note.ogg",
+    "flag": "read_note_1",
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_junction",
+    "tier": 1,
+    "text": "Слева голос. Справа тишина. Он никогда не молчал так долго.",
+    "clip": "hero_z1_junction.ogg",
+    "flag": "followed_voice_1",
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 3
+  },
+  {
+    "id": "hero_z1_collapse",
+    "tier": 1,
+    "text": "Пути назад больше нет.",
+    "clip": "hero_z1_collapse.ogg",
+    "flag": "mine_collapsed",
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_journal",
+    "tier": 1,
+    "text": "Четырнадцать имён. Четырнадцатый — Кайрат Ахметов. Мой брат.",
+    "clip": "hero_z2_journal.ogg",
+    "flag": "read_journal",
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_protocol",
+    "tier": 1,
+    "text": "«Ребёнка в шахте не было». Это моё алиби.",
+    "clip": "hero_z2_protocol.ogg",
+    "flag": "read_protocol",
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_safe",
+    "tier": 1,
+    "text": "Ноль, один, пять. Пятнадцатый — это я.",
+    "clip": "hero_z2_safe.ogg",
+    "flag": "solved_cipher",
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_listener",
+    "tier": 1,
+    "text": "Оно сделало из человека слух. И оно слышит меня.",
+    "clip": "hero_z2_listener.ogg",
+    "flag": "met_listener",
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_aigul",
+    "tier": 1,
+    "text": "Не дух. Камень, который считает.",
+    "clip": "hero_z2_aigul.ogg",
+    "flag": "read_note_2",
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_choir",
+    "tier": 1,
+    "text": "Собор. Он был здесь всё это время.",
+    "clip": "hero_z3_choir.ogg",
+    "flag": "",
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_incubator",
+    "tier": 1,
+    "text": "Три капсулы. Одна разбита. В одной — оно. Третья — для меня.",
+    "clip": "hero_z3_incubator.ogg",
+    "flag": "found_incubator",
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_reveal",
+    "tier": 1,
+    "text": "Я знал. С самого начала знал, что это не он.",
+    "clip": "hero_z3_reveal.ogg",
+    "flag": "heard_truth",
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_choice",
+    "tier": 1,
+    "text": "Разбить камень. Или стать ещё одним голосом.",
+    "clip": "hero_z3_choice.ogg",
+    "flag": "read_stencil",
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  }
+]

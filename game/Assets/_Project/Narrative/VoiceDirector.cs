@@ -36,6 +36,7 @@ namespace DeepBelow.Narrative
         private void Awake()
         {
             if (autoLoadFromStreamingAssets && lines.Count == 0) Load(LocalContent.LoadVoice());
+            if (GetComponent<HeroThoughtCue>() == null) gameObject.AddComponent<HeroThoughtCue>();
         }
 
         /// <summary>Загрузить реплики. Вызывается один раз на старте (ContentLoader).</summary>

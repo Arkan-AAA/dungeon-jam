@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace DeepBelow.UI
 {
@@ -57,6 +58,13 @@ namespace DeepBelow.UI
             if (!autoShowOnStart) return;
             string chosen = EndingManager.ChosenEnding;
             if (string.IsNullOrEmpty(chosen)) return;
+            // Ролик концовки (StreamingAssets/end_a.mp4 / end_b.mp4) — сначала он, потом титры.
+            string video = System.IO.Path.Combine(Application.streamingAssetsPath, chosen + ".mp4");
+            if (System.IO.File.Exists(video))
+            {
+                StartCoroutine(PlayEndingVideo(chosen, video));
+                return;
+            }
             ShowEndingWithFade(chosen, showDelay);
         }
 
@@ -119,6 +127,99 @@ namespace DeepBelow.UI
                 credits.text = ui.TryGetValue("ui_credits", out string names) ? names : creditsText;
             ShowMenuHint(ui);
             creditsShown = true;
+        }
+
+        /// <summary>
+        /// Ролик концовки во весь экран. Удержание пробела/Esc/Enter/ЛКМ 1 с — пропуск.
+        /// Если ролик не пошёл за 10 с — обычный текстовый финал. Ролик заменяет текст и эпилог.
+        /// </summary>
+        private IEnumerator PlayEndingVideo(string endingId, string path)
+        {
+            // Дать отыграть затемнению сцены, иначе первые секунды ролика скрыты.
+            yield return new WaitForSecondsRealtime(showDelay);
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            var panelImage = panel != null ? panel.GetComponent<Image>() : null;
+            bool panelImageWas = panelImage != null && panelImage.enabled;
+            if (panelImage != null) panelImage.enabled = false;
+            if (body != null) body.text = string.Empty;
+            if (credits != null) credits.text = string.Empty;
+
+            Camera cam = Camera.main;
+            CameraClearFlags clearFlags = cam != null ? cam.clearFlags : CameraClearFlags.SolidColor;
+            Color clearColor = cam != null ? cam.backgroundColor : Color.black;
+            if (cam != null)
+            {
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = Color.black;
+            }
+
+            var go = new GameObject("EndingVideo");
+            var audioOut = go.AddComponent<AudioSource>();
+            audioOut.playOnAwake = false;
+            audioOut.spatialBlend = 0f;
+            var vp = go.AddComponent<VideoPlayer>();
+            vp.playOnAwake = false;
+            vp.isLooping = false;
+            vp.source = VideoSource.Url;
+            vp.url = path;
+            vp.renderMode = VideoRenderMode.CameraNearPlane;
+            if (cam != null) vp.targetCamera = cam;
+            vp.aspectRatio = VideoAspectRatio.FitInside;
+            vp.audioOutputMode = VideoAudioOutputMode.AudioSource;
+            vp.controlledAudioTrackCount = 1;
+            vp.EnableAudioTrack(0, true);
+            vp.SetTargetAudioSource(0, audioOut);
+
+            bool done = false;
+            bool failed = false;
+            vp.loopPointReached += _ => done = true;
+            vp.errorReceived += (p, msg) => { Debug.LogError("[EndingVideo] " + msg); failed = true; done = true; };
+            vp.prepareCompleted += p => p.Play();
+            vp.Prepare();
+
+            float started = Time.unscaledTime;
+            float hold = 0f;
+            while (!done)
+            {
+                if (!vp.isPlaying && vp.frame <= 0 && Time.unscaledTime - started > 10f) { failed = true; break; }
+                hold = SkipHeld() ? hold + Time.unscaledDeltaTime : 0f;
+                if (hold >= 1f) break;
+                yield return null;
+            }
+
+            vp.Stop();
+            Destroy(go);
+            if (panelImage != null) panelImage.enabled = panelImageWas;
+            if (cam != null)
+            {
+                cam.clearFlags = clearFlags;
+                cam.backgroundColor = clearColor;
+            }
+
+            if (failed)
+            {
+                ShowEnding(endingId);
+                yield break;
+            }
+
+            var ui = LocalContent.LoadUi();
+            if (body != null) body.text = string.Empty;
+            if (credits != null)
+                credits.text = ui.TryGetValue("ui_credits", out string names) ? names : creditsText;
+            ShowMenuHint(ui);
+            yield return new WaitForSecondsRealtime(0.8f);
+            creditsShown = true;
+        }
+
+        private static bool SkipHeld()
+        {
+            var kb = Keyboard.current;
+            if (kb != null && (kb.spaceKey.isPressed || kb.escapeKey.isPressed || kb.enterKey.isPressed)) return true;
+            var mouse = Mouse.current;
+            return mouse != null && mouse.leftButton.isPressed;
         }
 
         /// <summary>После титров — выход в главное меню: подпись-кнопка (текст из ui.json) и Esc/Enter/пробел.</summary>

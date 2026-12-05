@@ -9,6 +9,14 @@
 - Unity 6.3 LTS (6000.3.29f1) · URP 17.3 · сборка Windows x64
 - Старт: 3 декабря, 13:00 · сдача: 5 декабря, 13:00 · защита: 6 декабря
 
+## Играть
+
+[![itch.io](https://img.shields.io/badge/itch.io-DEEP%20BELOW-fa5c5c)](https://arkan-aaa.itch.io/deep-below-beyond-human)
+[![Release](https://img.shields.io/github/v/release/Arkan-AAA/dungeon-jam?label=release)](https://github.com/Arkan-AAA/dungeon-jam/releases/latest)
+
+- **itch.io:** [arkan-aaa.itch.io/deep-below-beyond-human](https://arkan-aaa.itch.io/deep-below-beyond-human)
+- **GitHub Releases:** [DEEP BELOW v1.0](https://github.com/Arkan-AAA/dungeon-jam/releases/latest) — Windows x64, архив `DEEP_BELOW_Windows_x64.zip`
+
 ## Документация
 
 | [docs/BRIEF_INTRO.md](docs/BRIEF_INTRO.md) | **Бриф для Тимура**: пять кадров пролога, обложка, трейлер, приёмка |
@@ -163,6 +171,8 @@ unity run game -- -executeMethod Jam.EditorTools.BuildScript.BuildWindowsCli
 
 ## Официальные ссылки
 
+- Игра на itch.io: https://arkan-aaa.itch.io/deep-below-beyond-human
+- Релизы GitHub: https://github.com/Arkan-AAA/dungeon-jam/releases
 - Сайт: https://gamejam.su
 - Telegram-канал: https://t.me/gamejam_su
 - Положение: https://docs.google.com/document/d/1z4N_x_L-dpxTzqoV-cOA70iXvJVlC4jBpjmGzRN9x04/edit

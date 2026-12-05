@@ -3,7 +3,7 @@ DEEP BELOW — character asset credits
 Player
 Original meshes, rig, textures and torch authored for this pack.
 
-Алиби Ахметов / Alibi Akhmetov
+Кайрат Ахметов / Kairat Akhmetov
 Original hard hat, brass cap-lamp assembly, cable, battery pack, harness details, workwear finish, character assembly, portrait pose and lighting authored for this pack.
 CC0 1.0 source anatomy: MakeHuman hm08 base mesh; asian-male-young and caucasian-male-young shape targets; default skeleton and weights; low-poly eye mesh / brown eye texture.
 https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data

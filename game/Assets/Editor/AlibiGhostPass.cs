@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Jam.EditorTools
 {
     /// <summary>
-    /// Призрак Алиби: собирает PF_AlibiGhost (Alibi.fbx + шейдер призрака + тусклая лампа на каске + шёпот)
+    /// Призрак Кайрата: собирает PF_AlibiGhost (Alibi.fbx + шейдер призрака + тусклая лампа на каске + шёпот)
     /// и ставит его с AlibiGhostDirector в три зоны. Призрак без звука: говорит только Голос,
     /// а призрак «шевелит губами» в такт реплике. Точки подсказок — дочерние объекты директора
     /// AlibiHint_&lt;id реплики&gt; на месте цели. Идемпотентный: пересобирает всё заново.
@@ -163,7 +163,7 @@ namespace Jam.EditorTools
             var anim = model.GetComponent<Animator>();
             if (anim != null) anim.enabled = false;
 
-            // Призрак — сам Алиби: родные материалы модели, только полупрозрачные (nikto, 5 дек). Не голограмма.
+            // Призрак — сам Кайрат: родные материалы модели, только полупрозрачные (nikto, 5 дек). Не голограмма.
             Vector3 lensPos = Vector3.zero;
             foreach (var smr in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {

@@ -64,6 +64,8 @@ namespace DeepBelow.UI
         {
             if (music.clip != null) music.Play();
             ShowMain();
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject((continueButton.interactable ? continueButton : newGameButton).gameObject);
             StartCoroutine(FadeGroup(mainGroup, 0f, 1f, 1.4f));
         }
 

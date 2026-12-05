@@ -1,5 +1,5 @@
 {
-  "$comment": "Карта владения «Поющего пласта». Побеждает самый длинный совпавший путь. .meta сравнивается без суффикса. Проверка: python3 tools/check_ownership.py --all",
+  "$comment": "Карта владения DEEP BELOW. Побеждает самый длинный совпавший путь. .meta сравнивается без суффикса. Проверка: python3 tools/check_ownership.py --all",
   "version": 3,
   "updated": "2026-12-03",
   "owners": {
@@ -50,6 +50,7 @@
         "tools/build_prompts.py",
         "tools/check_ownership.py",
         "tools/close-unity-splash.py",
+        "tools/intro_video",
         "tools/ownership.json",
         "tools/save.ps1",
         "tools/save.sh",

@@ -18,7 +18,7 @@ namespace Jam.EditorTools.Rebuild
     /// Хор — кристаллический собор АРХИВА, собранный с нуля (STORY §8.4, GAME_DESIGN §2.7–2.8, ref_02, ref_06).
     ///
     /// Маршрут (+Z — вглубь):
-    ///   Тамбур с проломленной печатью смены (записка бригадира у входа, последняя записка Алиби там,
+    ///   Тамбур с проломленной печатью смены (записка бригадира у входа, последняя записка Кайрата там,
     ///   где он погиб — у самой печати) → неф 30×30, колонны, своды, знамёна, стены в счётных насечках
     ///   → середина нефа: «Я не он» (heard_truth) → слева ниша инкубатора: три капсулы, на пустой — табличка
     ///   (found_incubator) → справа ниша шкафа АРХИВ с инвентарной табличкой (read_stencil)
@@ -64,7 +64,7 @@ namespace Jam.EditorTools.Rebuild
             BuildGameplay();
             BuildLightAndPost();
 
-            AlibiGhostPass.SetupOpenScene(scene);   // призрак Алиби на репликах Голоса
+            AlibiGhostPass.SetupOpenScene(scene);   // призрак Кайрата на репликах Голоса
             WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
             MovingPartsPass.SetupOpenScene();     // двери, сейф, диски и обвал должны двигаться
             Save(scene);
@@ -132,7 +132,7 @@ namespace Jam.EditorTools.Rebuild
             RockSkin(props, new Vector3(2f, 0, -20f), new Vector3(2f, 0, -14.5f), Vector3.left, h, rock);
             CeilingSkin(props, -2f, 2f, -20f, -14f, h, rock);
 
-            // Печать смены: бетонная перемычка, проломленная изнутри. Алиби погиб у неё.
+            // Печать смены: бетонная перемычка, проломленная изнутри. Кайрат погиб у неё.
             var seal = Group(props, "Seal_Brigade");
             Solid(seal, "Seal_L", new Vector3(-1.65f, 1.75f, -15.2f), new Vector3(0.7f, 3.5f, 0.5f), concrete);
             Solid(seal, "Seal_R", new Vector3(1.65f, 1.75f, -15.2f), new Vector3(0.7f, 3.5f, 0.5f), concrete);

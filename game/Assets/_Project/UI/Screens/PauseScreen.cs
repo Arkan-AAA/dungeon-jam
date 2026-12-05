@@ -90,7 +90,7 @@ namespace DeepBelow.UI
 
         private void Update()
         {
-            if (ScreenFader.IsBusy || !CancelPressed()) return;
+            if (ScreenFader.IsBusy || DeathScreen.IsShown || !CancelPressed()) return;
             if (DemoEndUI.IsShown && !IsPaused) { ToMenu(); return; }   // «Esc — в главное меню» после демо
             if (!IsPaused) Pause();
             else if (settings.Root.activeSelf) CloseSettings();

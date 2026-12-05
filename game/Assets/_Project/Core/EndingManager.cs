@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using DeepBelow.UI;
 
 namespace DeepBelow.Core
 {
@@ -17,7 +18,7 @@ namespace DeepBelow.Core
 
         [SerializeField] private string endingScene = "SC_Ending";
         [SerializeField] private DeepBelow.Narrative.VoiceDirector voice;
-        [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Алиби.")]
+        [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Кайрата.")]
         [SerializeField] private float loadDelay = 3f;
         [Tooltip("Вызывается сразу после выбора с id концовки: звук, свет капсул, затемнение.")]
         [SerializeField] private UnityEvent<string> onEndingChosen;
@@ -61,10 +62,17 @@ namespace DeepBelow.Core
 
         private IEnumerator LoadEnding()
         {
+            ScreenFader.FadeToBlack(1.5f);
             if (loadDelay > 0f) yield return new WaitForSeconds(loadDelay);
             while (voice != null && voice.IsPlaying) yield return null;
             var load = SceneManager.LoadSceneAsync(endingScene);
-            if (load != null) load.completed += _ => SaveSystem.MarkFinished();
+            if (load != null)
+                load.completed += _ =>
+                {
+                    SaveSystem.MarkFinished();
+                    ScreenFader.FadeFromBlack(1.2f);
+                };
+            else ScreenFader.FadeFromBlack(1.2f);
         }
     }
 }

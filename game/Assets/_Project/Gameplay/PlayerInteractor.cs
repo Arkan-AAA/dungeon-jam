@@ -14,6 +14,7 @@ namespace DeepBelow.Gameplay
 
         private readonly RaycastHit[] hits = new RaycastHit[16];
         private InputAction interact;
+        private float readyAt;
 
         /// <summary>Объект под прицелом, с которым можно взаимодействовать. null — нет такого.</summary>
         public IInteractable Current { get; private set; }
@@ -27,13 +28,19 @@ namespace DeepBelow.Gameplay
             if (interact == null) Debug.LogError("[PlayerInteractor] нет действия Player/Interact");
         }
 
-        private void OnEnable() => interact?.Enable();
+        private void OnEnable()
+        {
+            interact?.Enable();
+            // После загрузки сцены E ещё может быть зажата дверью — не открываем записку сама.
+            readyAt = Time.time + 0.45f;
+        }
 
         private void OnDisable() => SetCurrent(null);
 
         private void Update()
         {
             SetCurrent(FindTarget());
+            if (Time.time < readyAt) return;
             if (Current != null && interact != null && interact.WasPressedThisFrame())
             {
                 Current.Interact(gameObject);

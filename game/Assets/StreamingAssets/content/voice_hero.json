@@ -1,0 +1,167 @@
+[
+  {
+    "id": "hero_z1_wake",
+    "tier": 1,
+    "text": "Кайрат, это ты? Я слышу тебя.",
+    "clip": "hero_z1_wake.ogg",
+    "after": "z1_voice_tier1_01",
+    "delay": 1.0,
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_voice",
+    "tier": 1,
+    "text": "Я здесь. Слышишь? Я спускаюсь.",
+    "clip": "hero_z1_voice.ogg",
+    "after": "hero_z1_wake",
+    "delay": 1.5,
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_note",
+    "tier": 1,
+    "text": "Если ты здесь, ответь ещё раз. Я не боюсь.",
+    "clip": "hero_z1_note.ogg",
+    "flag": "read_note_1",
+    "delay": 1.0,
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_junction",
+    "tier": 1,
+    "text": "Слева? Хорошо. Я иду на голос.",
+    "clip": "hero_z1_junction.ogg",
+    "flag": "followed_voice_1",
+    "delay": 1.0,
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z1_collapse",
+    "tier": 1,
+    "text": "Пути назад нет. Значит, я найду тебя внизу.",
+    "clip": "hero_z1_collapse.ogg",
+    "flag": "mine_collapsed",
+    "delay": 1.0,
+    "scene": "SC_Zone1_Mine",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_corridor",
+    "tier": 1,
+    "text": "Один из предохранителей должен быть здесь, в коридоре. В шкафчике у входа.",
+    "clip": "hero_z2_corridor.ogg",
+    "flag": "left_SC_Zone1_Mine",
+    "delay": 1.0,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_journal",
+    "tier": 1,
+    "text": "Кайрат, четырнадцатое имя. Ты умер в первый день. Но я слышу тебя.",
+    "clip": "hero_z2_journal.ogg",
+    "flag": "read_journal",
+    "delay": 2.0,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_protocol",
+    "tier": 1,
+    "text": "Ты спас меня. А теперь говоришь со мной.",
+    "clip": "hero_z2_protocol.ogg",
+    "flag": "read_protocol",
+    "delay": 2.0,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_safe",
+    "tier": 1,
+    "text": "Ноль, один, пять, пятнадцать. Странно.",
+    "clip": "hero_z2_safe.ogg",
+    "flag": "solved_cipher",
+    "delay": 1.5,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_listener",
+    "tier": 1,
+    "text": "Это ты сделал? У человека, если это можно так назвать... забрать всё, кроме слуха? Брат, что здесь произошло?",
+    "clip": "hero_z2_listener.ogg",
+    "flag": "met_listener",
+    "delay": 2.0,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z2_aigul",
+    "tier": 1,
+    "text": "Камень, который считает и запоминает. Значит, это не ты. Но голос — твой.",
+    "clip": "hero_z2_aigul.ogg",
+    "flag": "read_note_2",
+    "delay": 1.5,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_choir",
+    "tier": 1,
+    "text": "Кайрат, я знаю, что ты здесь! Ответь мне!",
+    "clip": "hero_z3_choir.ogg",
+    "after": "z3_voice_tier1_01",
+    "delay": 1.0,
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_incubator",
+    "tier": 1,
+    "text": "Три капсулы. Ты хотел поместить меня в третью? Я не боюсь.",
+    "clip": "hero_z3_incubator.ogg",
+    "flag": "found_incubator",
+    "delay": 2.0,
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_reveal",
+    "tier": 1,
+    "text": "Я знал. Но всё равно шёл. Потому что хотел услышать тебя.",
+    "clip": "hero_z3_reveal.ogg",
+    "flag": "heard_truth",
+    "delay": 2.0,
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  },
+  {
+    "id": "hero_z3_choice",
+    "tier": 1,
+    "text": "Я могу разбить его или остаться с тобой. Скажи что-нибудь.",
+    "clip": "hero_z3_choice.ogg",
+    "flag": "read_stencil",
+    "delay": 2.0,
+    "scene": "SC_Zone3_Choir",
+    "once": true,
+    "priority": 4
+  }
+]

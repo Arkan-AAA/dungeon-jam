@@ -17,11 +17,11 @@
 
 | Документ | Что внутри |
 |---|---|
-| [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры «Поющий пласт»**: замысел, зоны, системы, порядок действий, правило резки |
+| [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры DEEP BELOW**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
 | [docs/MD/GAME_DESIGN.md](docs/MD/GAME_DESIGN.md) | **Дизайн игры**: девять кадров, свет, планировка, пропсы, интерфейс, резка |
 | [docs/PDF/GAME_DESIGN.pdf](docs/PDF/GAME_DESIGN.pdf) · [docs/DOCX/GAME_DESIGN.docx](docs/DOCX/GAME_DESIGN.docx) | Тот же дизайн в PDF и Word |
-| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ — машина древней цивилизации, Алиби Ахметов, пещера, 23 реплики, 6 документов, две концовки, три слова |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ — магический камень памяти, Кайрат Ахметов, пещера, 23 реплики, 6 документов, две концовки, три слова |
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
 | [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 23 реплики, два голоса, пресеты, пролог, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |

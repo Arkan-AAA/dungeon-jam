@@ -23,6 +23,7 @@ namespace DeepBelow.UI
             if (panel == null) panel = gameObject;
             if (label != null)
             {
+                label.font = UiTheme.Load().sans;
                 label.horizontalOverflow = HorizontalWrapMode.Wrap;
                 label.verticalOverflow = VerticalWrapMode.Truncate;
             }

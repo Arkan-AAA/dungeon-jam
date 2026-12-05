@@ -1,4 +1,4 @@
-# Задачи — «Поющий пласт»
+# Задачи — DEEP BELOW
 
 Доска задач. Ведёт Архитектор. Исполнитель меняет только статус своей строки.
 
@@ -52,10 +52,10 @@
 |---|---|---|---|---|
 | TASK-020 | AI-2 | Блокинг Штольни: пещера, тоннель, обвал, дверь | `_Project/World/Z1/`, `Scenes/SC_Zone1_Mine` | готово |
 | TASK-021 | AI-1 | Пробуждение в пещере и обвал: скрипты и триггеры | `_Project/Gameplay/` | готово |
-| TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | ожидает |
-| TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | ожидает |
+| TASK-022 | AI-3 | `voice_z1.json`: 4 реплики тира 1 | `StreamingAssets/content/` | готово |
+| TASK-023 | AI-3 | `VoiceDirector`, `TrustSystem` | `_Project/Narrative/` | готово |
 | TASK-024 | ARCH | `SubtitleUI`, `PromptUI` | `_Project/UI/` | готово |
-| TASK-025 | AI-2 | Свет и туман зоны 1 | `_Project/World/Z1/` | ожидает |
+| TASK-025 | AI-2 | Свет и туман зоны 1 | `_Project/World/Z1/` | готово |
 | TASK-074 | AI-1 | `FlagTrigger` и флаг `met_listener` на входе в галерею | `_Project/Gameplay/` | готово |
 | TASK-075 | AI-1 | Play Mode прогон Штольни и фиксы | `_Project/Gameplay/` | готово |
 
@@ -69,9 +69,9 @@
 |---|---|---|---|---|
 | TASK-030 | AI-2 | Блокинг Конторы, журнал, протокол, верстак, щиток | `_Project/World/Z2/`, `Scenes/SC_Zone2_Office` | готово |
 | TASK-031 | AI-1 | `PowerPuzzle`: три предохранителя, питание, гермозатвор | `_Project/Gameplay/` | готово |
-| TASK-032 | AI-3 | `notes.json`: журнал, протокол, записка Айгуль, записка у стены | `StreamingAssets/content/` | ожидает |
-| TASK-033 | AI-3 | `voice_z2.json`: 4 реплики тира 2 | `StreamingAssets/content/` | ожидает |
-| TASK-034 | AI-3 | `ArchiveReactor`: 3 реакции на привычки | `_Project/Narrative/` | ожидает |
+| TASK-032 | AI-3 | `notes.json`: журнал, протокол, записка Айгуль, записка у стены | `StreamingAssets/content/` | готово |
+| TASK-033 | AI-3 | `voice_z2.json`: 4 реплики тира 2 | `StreamingAssets/content/` | готово |
+| TASK-034 | AI-3 | `ArchiveReactor`: 3 реакции на привычки | `_Project/Narrative/` | готово |
 
 **Гейт 3:** путь от пещеры до гермозатвора проходится без подсказок разработчика,
 слова «алиби» и «алгоритм» найдены.
@@ -84,7 +84,7 @@
 |---|---|---|---|---|
 | TASK-040 | AI-1 | `NoiseEmitter` (присед/шаг/бег/клик) | `_Project/Enemy/` | готово |
 | TASK-041 | AI-1 | `ListenerAI`: NavMesh, слух, три состояния | `_Project/Enemy/` | готово |
-| TASK-042 | AI-2 | Галерея: укрытия, три «кармана» тишины | `_Project/World/Z2/` | ожидает |
+| TASK-042 | AI-2 | Галерея: укрытия, три «кармана» тишины | `_Project/World/Z2/` | готово |
 | TASK-043 | AI-2 | Модель Слухача из CC0, эмиссивные уши | `_Project/World/`, `Art/` | готово |
 | TASK-044 | AI-1 | Чекпоинт после поимки, интеграция с `SaveSystem` | `_Project/Core/` | готово |
 
@@ -96,12 +96,12 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-045 | AI-2 | Инкубатор: три капсулы, шкаф с трафаретом АРХИВ | `_Project/World/Z3/` | ожидает |
-| TASK-050 | AI-2 | Собор, ядро, два алтаря | `_Project/World/Z3/`, `Scenes/SC_Zone3_Choir` | ожидает |
-| TASK-051 | AI-3 | `voice_z3.json`: 6 реплик, включая инкубатор | `StreamingAssets/content/` | ожидает |
-| TASK-052 | AI-3 | `endings.json` и тексты финалов по тиру | `StreamingAssets/content/` | ожидает |
+| TASK-045 | AI-2 | Инкубатор: три капсулы, шкаф с трафаретом АРХИВ | `_Project/World/Z3/` | готово |
+| TASK-050 | AI-2 | Собор, ядро, два алтаря | `_Project/World/Z3/`, `Scenes/SC_Zone3_Choir` | готово |
+| TASK-051 | AI-3 | `voice_z3.json`: 6 реплик, включая инкубатор | `StreamingAssets/content/` | готово |
+| TASK-052 | AI-3 | `endings.json` и тексты финалов по тиру | `StreamingAssets/content/` | готово |
 | TASK-054 | AI-1 | `EndingManager`: выбор, тир, титры | `_Project/Core/` | готово |
-| TASK-053 | AI-3 | `EndingUI`, `FadeUI`, экран финала | `_Project/UI/` | ожидает |
+| TASK-053 | AI-3 | `EndingUI`, `FadeUI`, экран финала | `_Project/UI/` | готово |
 
 **Гейт 5:** обе концовки достижимы, слово «инкубатор» видно и объяснено.
 
@@ -111,10 +111,10 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-060 | AI-2 | Арт-пасс всех зон: палитра, эмиссия, туман | `_Project/World/**`, `Art/` | ожидает |
-| TASK-061 | AI-3 | Озвучка 23 реплик через ElevenLabs, второй голос | `_Project/Audio/Voices/`, `tools/voice/` | ожидает |
-| TASK-062 | AI-3 | Музыка из Flow, амбиент, SFX, микс, приглушение под пролог | `_Project/Audio/` | ожидает |
-| TASK-063 | AI-3 | Пауза, настройки, чувствительность, полный экран | `_Project/UI/` | на приёмке (сделал AI-1 по разрешению Архитектора) |
+| TASK-060 | AI-2 | Арт-пасс всех зон: палитра, эмиссия, туман | `_Project/World/**`, `Art/` | готово |
+| TASK-061 | AI-3 | Озвучка 23 реплик через ElevenLabs, второй голос | `_Project/Audio/Voices/`, `tools/voice/` | готово |
+| TASK-062 | AI-3 | Музыка из Flow, амбиент, SFX, микс, приглушение под пролог | `_Project/Audio/` | готово |
+| TASK-063 | AI-3 | Пауза, настройки, чувствительность, полный экран | `_Project/UI/` | готово |
 
 **Гейт 6:** без звука, по субтитрам, сюжет понятен.
 
@@ -125,7 +125,7 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-070 | ARCH | Прогон на чистой Windows 10 | `docs/BACKLOG.md` | ожидает |
-| TASK-071 | ARCH | Баг-лист по приоритетам | `docs/BACKLOG.md` | на приёмке (сделал AI-1 по разрешению Архитектора) |
+| TASK-071 | ARCH | Баг-лист по приоритетам | `docs/BACKLOG.md` | готово |
 | TASK-072 | ARCH | Размер билда, компрессия текстур и кадров пролога | `ProjectSettings/`, `Art/` | ожидает |
 | TASK-073 | все | Три полных прохождения без исключений | — | ожидает |
 | TASK-076 | ARCH | Сборка демо-среза, тег `demo-0.1`, отчёт | `game/Builds/` | ожидает |
@@ -146,6 +146,7 @@
 | TASK-085 | Владелец | Репетиция питча на 3 минуты | — | ожидает |
 | TASK-086 | AI-4 | Кадры для презентации (4–6 PNG 16:9) + обложки itch/соцсети | `docs/ART/slides/` | ожидает |
 | TASK-087 | AI-4 | Слухач: модель, LOD, текстуры, 5 анимаций, 6 звуков | `Art/DeepBelowCharacters/Listener/`, `Audio/SFX/Listener/` | в работе |
+| TASK-088 | ARCH | Перезапись `intro_narr_02`, `z3_voice_tier3_01` и 14 мыслей героя | `tools/voice/` | готово |
 
 **Гейт 8:** всё загружено до 13:00 5 декабря.
 
@@ -167,9 +168,9 @@
 
 | ID | Роль | Сцена | Issue | Статус |
 |---|---|---|---|---|
-| SCENE-1 | AI-1 (Smaulen17) | `SC_Zone1_Mine` — свет, маршрут, обвал, дверь | [#94](https://github.com/Arkan-AAA/dungeon-jam/issues/94) | в работе |
-| SCENE-2 | AI-2 (Hansolo557) | `SC_Zone2_Office` — свет, Контора, Слухач, галерея | [#95](https://github.com/Arkan-AAA/dungeon-jam/issues/95) | в работе |
-| SCENE-3 | AI-3 (Айкөркем) | `SC_Zone3_Choir` — собор, реплики, обе концовки | [#96](https://github.com/Arkan-AAA/dungeon-jam/issues/96) | в работе |
+| SCENE-1 | AI-1 (Smaulen17) | `SC_Zone1_Mine` — свет, маршрут, обвал, дверь | [#94](https://github.com/Arkan-AAA/dungeon-jam/issues/94) | готово, влито в `259c51c` |
+| SCENE-2 | AI-2 (Hansolo557) | `SC_Zone2_Office` — свет, Контора, Слухач, галерея | [#95](https://github.com/Arkan-AAA/dungeon-jam/issues/95) | готово, влито в `259c51c` |
+| SCENE-3 | AI-3 (Айкөркем) | `SC_Zone3_Choir` — собор, реплики, обе концовки | [#96](https://github.com/Arkan-AAA/dungeon-jam/issues/96) | готово, влито в `259c51c` |
 
 **Правила:** одна сцена — один активный редактор; сцену можно взять у другого
 по заявке ([`LOCKS.md`](LOCKS.md)); только ветка + PR;

@@ -13,6 +13,10 @@ namespace DeepBelow.Narrative
         public int tier = 1;
         public string text;
         public string clip;
+        public string flag;
+        public string after;
+        public string scene;
+        public float delay;
         public string[] requires;
         public bool once = true;
         public int priority = 5;

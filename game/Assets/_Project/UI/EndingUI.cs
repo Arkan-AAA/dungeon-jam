@@ -39,6 +39,9 @@ namespace DeepBelow.UI
         private void Awake()
         {
             if (panel == null) panel = gameObject;
+            var theme = UiTheme.Load();
+            if (body != null) body.font = theme.serif;
+            if (credits != null) credits.font = theme.serif;
             if (autoLoadFromStreamingAssets)
             {
                 foreach (KeyValuePair<string, EndingEntry> pair in LocalContent.LoadEndings())

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -26,6 +27,31 @@ namespace DeepBelow.UI
             if (instance.busy) return true;
             instance.StartCoroutine(instance.Run(scene, fadeOut, fadeIn));
             return true;
+        }
+
+        /// <summary>Плавно затемнить экран, не меняя сцену.</summary>
+        public static void FadeToBlack(float seconds = 1f)
+        {
+            Ensure();
+            if (instance.busy) return;
+            instance.StartCoroutine(instance.FadeAndCall(1f, seconds));
+        }
+
+        /// <summary>Плавно вернуть экран из чёрного.</summary>
+        public static void FadeFromBlack(float seconds = 1f)
+        {
+            Ensure();
+            if (instance.busy) return;
+            instance.StartCoroutine(instance.FadeAndCall(0f, seconds));
+        }
+
+        private IEnumerator FadeAndCall(float target, float duration)
+        {
+            busy = true;
+            group.blocksRaycasts = target > 0.5f;
+            yield return Fade(group.alpha, target, duration);
+            group.blocksRaycasts = false;
+            busy = false;
         }
 
         private static void Ensure()

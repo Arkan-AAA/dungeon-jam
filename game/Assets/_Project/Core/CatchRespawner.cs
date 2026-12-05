@@ -1,4 +1,5 @@
 using System.Collections;
+using DeepBelow.UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -18,6 +19,7 @@ namespace DeepBelow.Core
         [SerializeField] private UnityEvent onCaught;
 
         private bool respawning;
+        private FadeUI fade;
 
         private void OnEnable() => GameEvents.PlayerCaught += OnPlayerCaught;
 
@@ -35,16 +37,26 @@ namespace DeepBelow.Core
                 }
             }
             onCaught?.Invoke();
-            StartCoroutine(Respawn());
+            if (fade == null) fade = FindFirstObjectByType<FadeUI>();
+            if (fade != null) fade.FadeOut(Mathf.Max(0.6f, delay));
+            StartCoroutine(ShowDeathScreen());
         }
 
-        private IEnumerator Respawn()
+        private IEnumerator ShowDeathScreen()
         {
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSecondsRealtime(Mathf.Max(0.6f, delay));
+            DeathScreen.Show(this);
+        }
+
+        /// <summary>Кнопка «Продолжить»: восстановить сейв и перезагрузить сцену с чекпоинта.</summary>
+        public void RespawnNow()
+        {
             if (!SaveSystem.Load())
             {
                 Debug.LogError("[CatchRespawner] нет сейва — перезапуск сцены с начала");
             }
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

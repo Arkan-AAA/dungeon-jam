@@ -10,7 +10,7 @@ namespace Jam.EditorTools.Rebuild
     /// Хор собран AI-3 руками (PR #96). Сцену не перестраиваем — только дополняем то, без чего не работает сюжет:
     ///  — триггер found_incubator у инкубатора (FlagVoiceCue сцены играет z3_voice_incubator);
     ///  — табличка АРХИВ с насечками (записка z3_note_03, флаг read_stencil → z3_voice_final);
-    ///  — призрак Алиби (AlibiGhostPass).
+    ///  — призрак Кайрата (AlibiGhostPass).
     /// Идемпотентно: свои объекты лежат в корне Choir_StoryLinks и пересоздаются.
     /// </summary>
     public static class ChoirLinks
@@ -75,7 +75,7 @@ namespace Jam.EditorTools.Rebuild
             WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
             MovingPartsPass.SetupOpenScene();     // двери, сейф, диски и обвал должны двигаться
             Save(scene);
-            Debug.Log("[ChoirLinks] Хор: found_incubator, табличка АРХИВ (read_stencil), призрак Алиби");
+            Debug.Log("[ChoirLinks] Хор: found_incubator, табличка АРХИВ (read_stencil), призрак Кайрата");
         }
 
         /// <summary>

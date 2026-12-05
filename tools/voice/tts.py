@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Озвучка «Поющего пласта» через ElevenLabs.
+"""Озвучка DEEP BELOW через ElevenLabs.
 
 Источник текстов и настроек — tools/voice/voice_manifest.json.
 Каждая реплика сохраняется как <id>.mp3 (черновик) и <id>.ogg (в игру).
@@ -32,6 +32,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools" / "voice" / "voice_manifest.json"
+ENV_FILE = ROOT / "tools" / "voice" / ".env"
+
+
+def load_env() -> None:
+    """Читает tools/voice/.env (не коммитится), не перебивая уже заданные переменные."""
+    if not ENV_FILE.exists():
+        return
+    for raw in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
 OUT_MP3 = ROOT / "tools" / "voice" / "out"
 API = "https://api.elevenlabs.io/v1/text-to-speech"
 VOICES: dict = {}
@@ -155,6 +169,7 @@ def check(data: dict) -> int:
 
 
 def main() -> int:
+    load_env()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--report", action="store_true")

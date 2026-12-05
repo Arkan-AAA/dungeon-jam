@@ -89,7 +89,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 1.0
+    - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
@@ -117,8 +117,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.486, g: 0.302, b: 1.0, a: 1}
-    - _Color: {r: 0.486, g: 0.302, b: 1.0, a: 1}
+    - _BaseColor: {r: 0.486, g: 0.302, b: 1, a: 1}
+    - _Color: {r: 0.48599994, g: 0.30199993, b: 1, a: 1}
     - _EmissionColor: {r: 0.95, g: 0.48, b: 2.25, a: 1}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []

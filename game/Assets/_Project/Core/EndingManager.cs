@@ -17,7 +17,7 @@ namespace DeepBelow.Core
 
         [SerializeField] private string endingScene = "SC_Ending";
         [SerializeField] private DeepBelow.Narrative.VoiceDirector voice;
-        [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Алиби.")]
+        [Tooltip("Пауза перед загрузкой финала: затемнение и последняя реплика Кайрата.")]
         [SerializeField] private float loadDelay = 3f;
         [Tooltip("Вызывается сразу после выбора с id концовки: звук, свет капсул, затемнение.")]
         [SerializeField] private UnityEvent<string> onEndingChosen;

@@ -68,7 +68,7 @@ namespace Jam.EditorTools.Rebuild
             BuildGameplay(kept);
             BuildLightAndPost();
 
-            AlibiGhostPass.SetupOpenScene(scene);   // призрак Алиби на репликах Голоса
+            AlibiGhostPass.SetupOpenScene(scene);   // призрак Кайрата на репликах Голоса
             WorldTextDepthPass.SetupOpenScene();   // надписи не просвечивают сквозь стены
             MovingPartsPass.SetupOpenScene();     // двери, сейф, диски и обвал должны двигаться
             Save(scene);

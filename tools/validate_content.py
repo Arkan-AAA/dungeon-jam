@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Валидатор контента «Поющего пласта».
+"""Валидатор контента DEEP BELOW.
 
 Проверяет JSON в game/Assets/StreamingAssets/content:
   - уникальность id;
@@ -138,14 +138,14 @@ def main() -> int:
     notes = load("notes.json")
     if notes is not None:
         entries = as_list(notes, "notes.json")
-        if len(entries) != 6:
-            warnings.append(f"notes.json: записок {len(entries)}, по плану 6")
+        if len(entries) != 8:
+            warnings.append(f"notes.json: записок {len(entries)}, по плану 8")
         for entry in entries:
             if isinstance(entry, dict):
                 if not entry.get("id") or not entry.get("body"):
                     errors.append(f"notes.json: запись без id или body: {entry.get('id')!r}")
-                if len(str(entry.get("body", ""))) > 480:
-                    warnings.append(f"notes.json: {entry.get('id')} — текст длиннее 480 символов")
+                if len(str(entry.get("body", ""))) > 1200:
+                    warnings.append(f"notes.json: {entry.get('id')} — текст длиннее 1200 символов")
 
     endings = load("endings.json")
     if endings is not None:

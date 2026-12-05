@@ -42,4 +42,5 @@ Thumbs.db
 
 # Озвучка: секреты и черновики
 tools/voice/voice_id.txt
+tools/voice/.env
 tools/voice/out/

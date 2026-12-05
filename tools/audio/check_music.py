@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Проверка плана музыки «Поющего пласта».
+"""Проверка плана музыки DEEP BELOW.
 
 Сверяет tools/audio/music_plan.json сам с собой и с docs/AUDIO_MUSIC.md:
   - уникальность id и приоритетов;

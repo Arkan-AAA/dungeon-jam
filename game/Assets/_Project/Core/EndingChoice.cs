@@ -20,7 +20,7 @@ namespace DeepBelow.Core
         [SerializeField] private InputActionReference interactAction;
         [Tooltip("Прогресс удержания 0..1 для полоски в UI.")]
         [SerializeField] private UnityEvent<float> onHoldProgress;
-        [Tooltip("Начало удержания: реплика Алиби, гул.")]
+        [Tooltip("Начало удержания: реплика Кайрата, гул.")]
         [SerializeField] private UnityEvent onHoldStarted;
         [SerializeField] private UnityEvent onHoldCanceled;
 

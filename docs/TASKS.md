@@ -96,7 +96,7 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-045 | AI-2 | Инкубатор: три капсулы, шкаф с трафаретом АРХИВ | `_Project/World/Z3/` | ожидает |
+| TASK-045 | AI-2 | Инкубатор: три капсулы, шкаф с трафаретом АРХИВ | `_Project/World/Z3/` | готово |
 | TASK-050 | AI-2 | Собор, ядро, два алтаря | `_Project/World/Z3/`, `Scenes/SC_Zone3_Choir` | ожидает |
 | TASK-051 | AI-3 | `voice_z3.json`: 6 реплик, включая инкубатор | `StreamingAssets/content/` | ожидает |
 | TASK-052 | AI-3 | `endings.json` и тексты финалов по тиру | `StreamingAssets/content/` | ожидает |
@@ -111,10 +111,10 @@
 
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
-| TASK-060 | AI-2 | Арт-пасс всех зон: палитра, эмиссия, туман | `_Project/World/**`, `Art/` | ожидает |
-| TASK-061 | AI-3 | Озвучка 23 реплик через ElevenLabs, второй голос | `_Project/Audio/Voices/`, `tools/voice/` | ожидает |
+| TASK-060 | AI-2 | Арт-пасс всех зон: палитра, эмиссия, туман | `_Project/World/**`, `Art/` | готово |
+| TASK-061 | AI-3 | Озвучка 23 реплик через ElevenLabs, второй голос | `_Project/Audio/Voices/`, `tools/voice/` | готово |
 | TASK-062 | AI-3 | Музыка из Flow, амбиент, SFX, микс, приглушение под пролог | `_Project/Audio/` | ожидает |
-| TASK-063 | AI-3 | Пауза, настройки, чувствительность, полный экран | `_Project/UI/` | на приёмке (сделал AI-1 по разрешению Архитектора) |
+| TASK-063 | AI-3 | Пауза, настройки, чувствительность, полный экран | `_Project/UI/` | готово |
 
 **Гейт 6:** без звука, по субтитрам, сюжет понятен.
 
@@ -125,7 +125,7 @@
 | ID | Роль | Задача | Пути | Статус |
 |---|---|---|---|---|
 | TASK-070 | ARCH | Прогон на чистой Windows 10 | `docs/BACKLOG.md` | ожидает |
-| TASK-071 | ARCH | Баг-лист по приоритетам | `docs/BACKLOG.md` | на приёмке (сделал AI-1 по разрешению Архитектора) |
+| TASK-071 | ARCH | Баг-лист по приоритетам | `docs/BACKLOG.md` | готово |
 | TASK-072 | ARCH | Размер билда, компрессия текстур и кадров пролога | `ProjectSettings/`, `Art/` | ожидает |
 | TASK-073 | все | Три полных прохождения без исключений | — | ожидает |
 | TASK-076 | ARCH | Сборка демо-среза, тег `demo-0.1`, отчёт | `game/Builds/` | ожидает |
@@ -167,9 +167,9 @@
 
 | ID | Роль | Сцена | Issue | Статус |
 |---|---|---|---|---|
-| SCENE-1 | AI-1 (Smaulen17) | `SC_Zone1_Mine` — свет, маршрут, обвал, дверь | [#94](https://github.com/Arkan-AAA/dungeon-jam/issues/94) | в работе |
-| SCENE-2 | AI-2 (Hansolo557) | `SC_Zone2_Office` — свет, Контора, Слухач, галерея | [#95](https://github.com/Arkan-AAA/dungeon-jam/issues/95) | в работе |
-| SCENE-3 | AI-3 (Айкөркем) | `SC_Zone3_Choir` — собор, реплики, обе концовки | [#96](https://github.com/Arkan-AAA/dungeon-jam/issues/96) | в работе |
+| SCENE-1 | AI-1 (Smaulen17) | `SC_Zone1_Mine` — свет, маршрут, обвал, дверь | [#94](https://github.com/Arkan-AAA/dungeon-jam/issues/94) | готово, влито в `259c51c` |
+| SCENE-2 | AI-2 (Hansolo557) | `SC_Zone2_Office` — свет, Контора, Слухач, галерея | [#95](https://github.com/Arkan-AAA/dungeon-jam/issues/95) | готово, влито в `259c51c` |
+| SCENE-3 | AI-3 (Айкөркем) | `SC_Zone3_Choir` — собор, реплики, обе концовки | [#96](https://github.com/Arkan-AAA/dungeon-jam/issues/96) | готово, влито в `259c51c` |
 
 **Правила:** одна сцена — один активный редактор; сцену можно взять у другого
 по заявке ([`LOCKS.md`](LOCKS.md)); только ветка + PR;

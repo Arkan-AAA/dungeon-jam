@@ -38,7 +38,7 @@ done <<'SUBS'
 37.6|41.4|Сегодня телефон зазвонил.
 50.3|55.4|Малыш. Я здесь.
 SUBS
-ffmpeg -v error -y -i video_raw.mp4 -vf "$VF" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -profile:v high -level 4.0 video.mp4
+ffmpeg -v error -y -i video_raw.mp4 -vf "$VF" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -profile:v baseline -level 4.0 -x264-params "bframes=0:ref=1" -color_primaries bt709 -color_trc bt709 -colorspace bt709 video.mp4
 
 # Звонок старого телефона (синтез), щелчок трубки, голос «по телефону».
 ffmpeg -v error -y -f lavfi -i "aevalsrc='(0.5*sin(2*PI*820*t)+0.35*sin(2*PI*1270*t)+0.2*sin(2*PI*2150*t))*(0.6+0.4*sin(2*PI*22*t))*(lt(mod(t,3),1.0))':s=48000:d=4" -af "aecho=0.6:0.4:40|70:0.3|0.2,lowpass=f=5000,volume=0.35,afade=t=out:st=3.6:d=0.4,volume=9dB" -ac 2 ring.wav

@@ -5,7 +5,7 @@
     "text": "Кайрат, это ты? Я слышу тебя.",
     "clip": "hero_z1_wake.ogg",
     "after": "z1_voice_tier1_01",
-    "delay": 0,
+    "delay": 1.0,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -16,7 +16,7 @@
     "text": "Я здесь. Слышишь? Я спускаюсь.",
     "clip": "hero_z1_voice.ogg",
     "after": "hero_z1_wake",
-    "delay": 0,
+    "delay": 1.5,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -126,7 +126,7 @@
     "text": "Кайрат, я знаю, что ты здесь! Ответь мне!",
     "clip": "hero_z3_choir.ogg",
     "after": "z3_voice_tier1_01",
-    "delay": 0,
+    "delay": 1.0,
     "scene": "SC_Zone3_Choir",
     "once": true,
     "priority": 4

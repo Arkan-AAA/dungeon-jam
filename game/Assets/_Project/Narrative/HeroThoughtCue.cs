@@ -18,7 +18,7 @@ namespace DeepBelow.Narrative
         private VoiceDirector voice;
         private List<VoiceLine> lines = new List<VoiceLine>();
         private readonly HashSet<string> done = new HashSet<string>();
-        private readonly HashSet<string> afterDone = new HashSet<string>();
+        private readonly Dictionary<string, float> finishedAt = new Dictionary<string, float>();
         private readonly Dictionary<string, float> flagSeen = new Dictionary<string, float>();
         private float nextAllowed;
 
@@ -34,13 +34,13 @@ namespace DeepBelow.Narrative
 
         private void OnLineFinished(string id)
         {
-            if (!string.IsNullOrEmpty(id)) afterDone.Add(id);
+            if (!string.IsNullOrEmpty(id)) finishedAt[id] = Time.time;
             nextAllowed = Mathf.Max(nextAllowed, Time.time + Gap);
         }
 
         private void Update()
         {
-            if (voice == null || voice.IsPlaying || Time.time < nextAllowed) return;
+            if (voice == null || voice.IsPlaying) return;
 
             string scene = SceneManager.GetActiveScene().name;
             foreach (VoiceLine line in lines)
@@ -57,8 +57,11 @@ namespace DeepBelow.Narrative
 
         private bool IsReady(VoiceLine line)
         {
-            if (!string.IsNullOrEmpty(line.after)) return afterDone.Contains(line.after);
+            if (!string.IsNullOrEmpty(line.after))
+                return finishedAt.TryGetValue(line.after, out float finished)
+                       && Time.time - finished >= Mathf.Max(0f, line.delay);
             if (string.IsNullOrEmpty(line.flag)) return false;
+            if (Time.time < nextAllowed) return false;
             if (!GameState.HasFlag(line.flag)) return false;
 
             if (!flagSeen.TryGetValue(line.id, out float seen))

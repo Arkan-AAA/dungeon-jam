@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using DeepBelow.UI;
 
 namespace DeepBelow.Core
 {
@@ -61,10 +62,17 @@ namespace DeepBelow.Core
 
         private IEnumerator LoadEnding()
         {
+            ScreenFader.FadeToBlack(1.5f);
             if (loadDelay > 0f) yield return new WaitForSeconds(loadDelay);
             while (voice != null && voice.IsPlaying) yield return null;
             var load = SceneManager.LoadSceneAsync(endingScene);
-            if (load != null) load.completed += _ => SaveSystem.MarkFinished();
+            if (load != null)
+                load.completed += _ =>
+                {
+                    SaveSystem.MarkFinished();
+                    ScreenFader.FadeFromBlack(1.2f);
+                };
+            else ScreenFader.FadeFromBlack(1.2f);
         }
     }
 }

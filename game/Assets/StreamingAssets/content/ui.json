@@ -163,6 +163,26 @@
     {
       "id": "ui_zone_SC_Zone3_Choir",
       "text": "Хор"
+    },
+    {
+      "id": "ui_death_title",
+      "text": "ТЕБЯ УСЛЫШАЛИ"
+    },
+    {
+      "id": "ui_death_subtitle",
+      "text": "Слухач не видит. Он слышит шаги."
+    },
+    {
+      "id": "ui_death_continue",
+      "text": "Продолжить с чекпоинта"
+    },
+    {
+      "id": "ui_death_menu",
+      "text": "В главное меню"
+    },
+    {
+      "id": "ui_death_hint",
+      "text": "Тише. Не беги."
     }
   ]
 }

@@ -35,7 +35,9 @@ namespace DeepBelow.Narrative
         private void OnLineFinished(string id)
         {
             if (!string.IsNullOrEmpty(id)) finishedAt[id] = Time.time;
-            nextAllowed = Mathf.Max(nextAllowed, Time.time + Gap);
+            // Ответ на голос Архива — быстрее; между мыслями героя — полный Gap.
+            float gap = !string.IsNullOrEmpty(id) && id.StartsWith("hero_") ? Gap : 1.5f;
+            nextAllowed = Mathf.Max(nextAllowed, Time.time + gap);
         }
 
         private void Update()

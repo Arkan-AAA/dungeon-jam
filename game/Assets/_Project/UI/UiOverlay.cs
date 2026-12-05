@@ -35,8 +35,9 @@ namespace DeepBelow.UI
         {
             Current = this;
             LoadNotes();
-            if (promptText != null) promptText.text = string.Empty;
-            if (subtitleText != null) subtitleText.text = string.Empty;
+            var theme = UiTheme.Load();
+            if (promptText != null) { promptText.font = theme.sans; promptText.text = string.Empty; }
+            if (subtitleText != null) { subtitleText.font = theme.sans; subtitleText.text = string.Empty; }
             if (player != null) player.PromptChanged += OnPromptChanged;
         }
 

@@ -55,6 +55,17 @@
     "priority": 4
   },
   {
+    "id": "hero_z2_corridor",
+    "tier": 1,
+    "text": "Один из предохранителей должен быть здесь, в коридоре. В шкафчике у входа.",
+    "clip": "hero_z2_corridor.ogg",
+    "flag": "left_SC_Zone1_Mine",
+    "delay": 1.0,
+    "scene": "SC_Zone2_Office",
+    "once": true,
+    "priority": 4
+  },
+  {
     "id": "hero_z2_journal",
     "tier": 1,
     "text": "Кайрат, четырнадцатое имя. Ты умер в первый день. Но я слышу тебя.",

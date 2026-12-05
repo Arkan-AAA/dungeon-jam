@@ -82,7 +82,7 @@
   {
     "id": "hero_z2_listener",
     "tier": 1,
-    "text": "Оно сделало из человека слух. И оно слышит меня.",
+    "text": "Оно создало что-то похожее на нас. И оно слышит меня…",
     "clip": "hero_z2_listener.ogg",
     "flag": "met_listener",
     "scene": "SC_Zone2_Office",

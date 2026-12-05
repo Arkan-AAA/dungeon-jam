@@ -36922,6 +36922,20 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c81a3bb707f91e24eb9443eaca620a7b, type: 3}
   - {fileID: 8300000, guid: 01fc80a8a3058ab479757b132e75a885, type: 3}
   - {fileID: 8300000, guid: de539cba7d77e704d924954dca25c9b1, type: 3}
+  - {fileID: 8300000, guid: ea49007e10ba9734fbffeee07370c60f, type: 3}
+  - {fileID: 8300000, guid: 0785a2317b8d58d9fbddde4eaeb28247, type: 3}
+  - {fileID: 8300000, guid: 7c4108530a2337684b50bfc0ab809b93, type: 3}
+  - {fileID: 8300000, guid: 6650aac0160d3531a91a157c29d9c563, type: 3}
+  - {fileID: 8300000, guid: a0f218a63ea2cd7e3be1fcda556bdaf7, type: 3}
+  - {fileID: 8300000, guid: 5df373c12858aba10ac335fc1842e5dd, type: 3}
+  - {fileID: 8300000, guid: 8616238797d6a66b8a5fe80e41fb8dcc, type: 3}
+  - {fileID: 8300000, guid: 6ceba072bfe1ee2cbb09a555b15a37c5, type: 3}
+  - {fileID: 8300000, guid: ddcddfe2f36065c9682880d1187a29cd, type: 3}
+  - {fileID: 8300000, guid: af3994c12b902003687a149604ba6a02, type: 3}
+  - {fileID: 8300000, guid: dea302072c2ef405a9400543b7559b12, type: 3}
+  - {fileID: 8300000, guid: 3f4ff3054c5594f73aefd8bc46874702, type: 3}
+  - {fileID: 8300000, guid: 5f8834f8cab019abbb08f4e1e0c6b7d9, type: 3}
+  - {fileID: 8300000, guid: 47b5cee0e6df21c3f8ae83e5a96e5681, type: 3}
   autoLoadFromStreamingAssets: 1
 --- !u!82 &1085403425
 AudioSource:

@@ -476,7 +476,7 @@ namespace Jam.EditorTools.Rebuild
             go.transform.position = pos;
             go.transform.rotation = Quaternion.Euler(euler);
             var tm = go.GetComponent<TextMesh>();
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var font = DeepBelow.UI.UiTheme.Load().sans;
             tm.font = font;
             tm.text = text;
             tm.fontSize = 96;

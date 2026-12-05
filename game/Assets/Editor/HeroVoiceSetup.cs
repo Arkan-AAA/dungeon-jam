@@ -18,6 +18,33 @@ public static class HeroVoiceSetup
         "Assets/_Project/Scenes/SC_Zone3_Choir.unity",
     };
 
+    [MenuItem("DeepBelow/Clear Hero Voice Clips")]
+    public static void Clear()
+    {
+        foreach (string path in Scenes)
+        {
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+            var voice = Object.FindFirstObjectByType<VoiceDirector>();
+            if (voice == null) continue;
+
+            var so = new SerializedObject(voice);
+            var array = so.FindProperty("clips");
+            int removed = 0;
+            for (int i = array.arraySize - 1; i >= 0; i--)
+            {
+                var clip = array.GetArrayElementAtIndex(i).objectReferenceValue as AudioClip;
+                if (clip == null || !clip.name.StartsWith("hero_")) continue;
+                array.DeleteArrayElementAtIndex(i);
+                removed++;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log($"[HeroVoiceSetup] {path}: удалено {removed} старых hero-клипов");
+        }
+        AssetDatabase.SaveAssets();
+    }
+
     [MenuItem("DeepBelow/Setup Hero Voice Clips")]
     public static void Setup()
     {

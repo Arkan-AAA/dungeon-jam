@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using DeepBelow.Core;
 using UnityEngine;
@@ -7,16 +6,21 @@ using UnityEngine.SceneManagement;
 namespace DeepBelow.Narrative
 {
     /// <summary>
-    /// Мысли героя: слушает флаги сцены и ставит реплики рассказчика в очередь VoiceDirector.
-    /// Сама появляется рядом с VoiceDirector, поэтому сцены не нужно разводить руками.
-    /// Реплики без флага играют на старте своей сцены (scene в voice_hero.json).
+    /// Мысли героя: слушает флаги сцены и завершения реплик Архива, ставит мысли
+    /// в очередь VoiceDirector. Между любыми репликами держит паузу, чтобы мысли
+    /// не сыпались пачкой, а шли по месту и по смыслу.
+    /// Реплики с after ждут конкретную реплику Архива; с flag — флаг и delay.
     /// </summary>
     public class HeroThoughtCue : MonoBehaviour
     {
+        private const float Gap = 4f;
+
         private VoiceDirector voice;
         private List<VoiceLine> lines = new List<VoiceLine>();
         private readonly HashSet<string> done = new HashSet<string>();
-        private bool started;
+        private readonly HashSet<string> afterDone = new HashSet<string>();
+        private readonly Dictionary<string, float> flagSeen = new Dictionary<string, float>();
+        private float nextAllowed;
 
         private void Awake()
         {
@@ -24,40 +28,45 @@ namespace DeepBelow.Narrative
             lines = LocalContent.LoadHero();
         }
 
+        private void OnEnable() => GameEvents.LineFinished += OnLineFinished;
+
+        private void OnDisable() => GameEvents.LineFinished -= OnLineFinished;
+
+        private void OnLineFinished(string id)
+        {
+            if (!string.IsNullOrEmpty(id)) afterDone.Add(id);
+            nextAllowed = Mathf.Max(nextAllowed, Time.time + Gap);
+        }
+
         private void Update()
         {
-            if (voice == null || voice.IsPlaying) return;
-            if (!started)
-            {
-                started = true;
-                StartCoroutine(StartScene());
-            }
+            if (voice == null || voice.IsPlaying || Time.time < nextAllowed) return;
 
             string scene = SceneManager.GetActiveScene().name;
             foreach (VoiceLine line in lines)
             {
-                if (string.IsNullOrEmpty(line.flag) || done.Contains(line.id)) continue;
+                if (line == null || string.IsNullOrEmpty(line.id) || done.Contains(line.id)) continue;
                 if (!string.IsNullOrEmpty(line.scene) && line.scene != scene) continue;
-                if (!GameState.HasFlag(line.flag)) continue;
-                if (voice.TryPlay(line.id))
-                {
-                    done.Add(line.id);
-                    return;
-                }
+                if (!IsReady(line)) continue;
+                if (!voice.TryPlay(line.id)) continue;
+
+                done.Add(line.id);
+                return;
             }
         }
 
-        private IEnumerator StartScene()
+        private bool IsReady(VoiceLine line)
         {
-            yield return new WaitForSeconds(2.5f);
-            string scene = SceneManager.GetActiveScene().name;
-            foreach (VoiceLine line in lines)
+            if (!string.IsNullOrEmpty(line.after)) return afterDone.Contains(line.after);
+            if (string.IsNullOrEmpty(line.flag)) return false;
+            if (!GameState.HasFlag(line.flag)) return false;
+
+            if (!flagSeen.TryGetValue(line.id, out float seen))
             {
-                if (!string.IsNullOrEmpty(line.flag) || done.Contains(line.id)) continue;
-                if (!string.IsNullOrEmpty(line.scene) && line.scene != scene) continue;
-                if (voice.TryPlay(line.id)) done.Add(line.id);
-                yield break;
+                flagSeen[line.id] = Time.time;
+                seen = Time.time;
             }
+            return Time.time - seen >= Mathf.Max(0f, line.delay);
         }
     }
 }

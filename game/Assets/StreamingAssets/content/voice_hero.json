@@ -2,9 +2,10 @@
   {
     "id": "hero_z1_wake",
     "tier": 1,
-    "text": "Я снова в этой шахте. Десять лет прошло, а воздух тот же.",
+    "text": "Кайрат?.. Это ты? Я слышу тебя.",
     "clip": "hero_z1_wake.ogg",
-    "flag": "",
+    "after": "z1_voice_tier1_01",
+    "delay": 0,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -12,9 +13,10 @@
   {
     "id": "hero_z1_voice",
     "tier": 1,
-    "text": "Это его голос. Я узнал бы его из тысячи.",
+    "text": "Я здесь. Слышишь? Я спускаюсь.",
     "clip": "hero_z1_voice.ogg",
-    "flag": "followed_voice_1",
+    "after": "hero_z1_wake",
+    "delay": 0,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -22,9 +24,10 @@
   {
     "id": "hero_z1_note",
     "tier": 1,
-    "text": "Кто-то оставил это для меня. Или для любого, кто спустится.",
+    "text": "Если ты здесь — ответь ещё раз. Я не боюсь.",
     "clip": "hero_z1_note.ogg",
     "flag": "read_note_1",
+    "delay": 1.0,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -32,19 +35,21 @@
   {
     "id": "hero_z1_junction",
     "tier": 1,
-    "text": "Слева голос. Справа тишина. Он никогда не молчал так долго.",
+    "text": "Слева? Хорошо. Я иду на голос.",
     "clip": "hero_z1_junction.ogg",
     "flag": "followed_voice_1",
+    "delay": 1.0,
     "scene": "SC_Zone1_Mine",
     "once": true,
-    "priority": 3
+    "priority": 4
   },
   {
     "id": "hero_z1_collapse",
     "tier": 1,
-    "text": "Пути назад больше нет.",
+    "text": "Пути назад нет. Значит, я найду тебя внизу.",
     "clip": "hero_z1_collapse.ogg",
     "flag": "mine_collapsed",
+    "delay": 1.0,
     "scene": "SC_Zone1_Mine",
     "once": true,
     "priority": 4
@@ -52,9 +57,10 @@
   {
     "id": "hero_z2_journal",
     "tier": 1,
-    "text": "Четырнадцать имён. Четырнадцатый — Кайрат Ахметов. Мой брат.",
+    "text": "Кайрат... Четырнадцатое имя. Ты умер в первый день. Но я слышу тебя.",
     "clip": "hero_z2_journal.ogg",
     "flag": "read_journal",
+    "delay": 2.0,
     "scene": "SC_Zone2_Office",
     "once": true,
     "priority": 4
@@ -62,9 +68,10 @@
   {
     "id": "hero_z2_protocol",
     "tier": 1,
-    "text": "«Ребёнка в шахте не было». Это моё алиби.",
+    "text": "«Ребёнка в шахте не было». Ты спас меня. А теперь говоришь со мной.",
     "clip": "hero_z2_protocol.ogg",
     "flag": "read_protocol",
+    "delay": 2.0,
     "scene": "SC_Zone2_Office",
     "once": true,
     "priority": 4
@@ -72,9 +79,10 @@
   {
     "id": "hero_z2_safe",
     "tier": 1,
-    "text": "Ноль, один, пять. Пятнадцатый — это я.",
+    "text": "Ноль, один, пять. Пятнадцатый — я. Ты меня посчитал?",
     "clip": "hero_z2_safe.ogg",
     "flag": "solved_cipher",
+    "delay": 1.5,
     "scene": "SC_Zone2_Office",
     "once": true,
     "priority": 4
@@ -82,9 +90,10 @@
   {
     "id": "hero_z2_listener",
     "tier": 1,
-    "text": "Оно создало что-то похожее на нас. И оно слышит меня…",
+    "text": "Это ты сделал? Из человека — слух? Кайрат, что здесь произошло?",
     "clip": "hero_z2_listener.ogg",
     "flag": "met_listener",
+    "delay": 2.0,
     "scene": "SC_Zone2_Office",
     "once": true,
     "priority": 4
@@ -92,9 +101,10 @@
   {
     "id": "hero_z2_aigul",
     "tier": 1,
-    "text": "Не дух. Камень, который считает.",
+    "text": "Камень, который считает. Значит, это не ты. Но голос — твой.",
     "clip": "hero_z2_aigul.ogg",
     "flag": "read_note_2",
+    "delay": 1.5,
     "scene": "SC_Zone2_Office",
     "once": true,
     "priority": 4
@@ -102,9 +112,10 @@
   {
     "id": "hero_z3_choir",
     "tier": 1,
-    "text": "Собор. Он был здесь всё это время.",
+    "text": "Кайрат! Я знаю, что ты здесь. Ответь мне.",
     "clip": "hero_z3_choir.ogg",
-    "flag": "",
+    "after": "z3_voice_tier1_01",
+    "delay": 0,
     "scene": "SC_Zone3_Choir",
     "once": true,
     "priority": 4
@@ -112,9 +123,10 @@
   {
     "id": "hero_z3_incubator",
     "tier": 1,
-    "text": "Три капсулы. Одна разбита. В одной — оно. Третья — для меня.",
+    "text": "Три капсулы. Ты хотел поместить меня в третью? Я не боюсь.",
     "clip": "hero_z3_incubator.ogg",
     "flag": "found_incubator",
+    "delay": 2.0,
     "scene": "SC_Zone3_Choir",
     "once": true,
     "priority": 4
@@ -122,9 +134,10 @@
   {
     "id": "hero_z3_reveal",
     "tier": 1,
-    "text": "Я знал. С самого начала знал, что это не он.",
+    "text": "Я знал. Но всё равно шёл. Потому что хотел услышать тебя.",
     "clip": "hero_z3_reveal.ogg",
     "flag": "heard_truth",
+    "delay": 2.0,
     "scene": "SC_Zone3_Choir",
     "once": true,
     "priority": 4
@@ -132,9 +145,10 @@
   {
     "id": "hero_z3_choice",
     "tier": 1,
-    "text": "Разбить камень. Или стать ещё одним голосом.",
+    "text": "Я могу разбить его. Или остаться с тобой. Скажи что-нибудь.",
     "clip": "hero_z3_choice.ogg",
     "flag": "read_stencil",
+    "delay": 2.0,
     "scene": "SC_Zone3_Choir",
     "once": true,
     "priority": 4

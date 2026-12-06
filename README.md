@@ -19,18 +19,18 @@
 
 ## Документация
 
-| [docs/BRIEF_INTRO.md](docs/BRIEF_INTRO.md) | **Бриф для Тимура**: пять кадров пролога, обложка, трейлер, приёмка |
-| [docs/PDF/BRIEF_INTRO.pdf](docs/PDF/BRIEF_INTRO.pdf) · [docs/DOCX/BRIEF_INTRO.docx](docs/DOCX/BRIEF_INTRO.docx) | Тот же бриф в PDF и Word, с контактным листом |
-
-
 | Документ | Что внутри |
 |---|---|
+| [docs/BRIEF_INTRO.md](docs/BRIEF_INTRO.md) | **Бриф для Тимура**: пять кадров пролога, обложка, трейлер, приёмка |
+| [docs/PDF/BRIEF_INTRO.pdf](docs/PDF/BRIEF_INTRO.pdf) · [docs/DOCX/BRIEF_INTRO.docx](docs/DOCX/BRIEF_INTRO.docx) | Тот же бриф в PDF и Word, с контактным листом |
 | [docs/MD/DEEP_BELOW_PLAN.md](docs/MD/DEEP_BELOW_PLAN.md) | **Мастер-план игры DEEP BELOW**: замысел, зоны, системы, порядок действий, правило резки |
 | [docs/PDF/DEEP_BELOW_PLAN.pdf](docs/PDF/DEEP_BELOW_PLAN.pdf) · [docs/DOCX/DEEP_BELOW_PLAN.docx](docs/DOCX/DEEP_BELOW_PLAN.docx) | Тот же план в PDF и Word |
 | [docs/MD/GAME_DESIGN.md](docs/MD/GAME_DESIGN.md) | **Дизайн игры**: девять кадров, свет, планировка, пропсы, интерфейс, резка |
 | [docs/PDF/GAME_DESIGN.pdf](docs/PDF/GAME_DESIGN.pdf) · [docs/DOCX/GAME_DESIGN.docx](docs/DOCX/GAME_DESIGN.docx) | Тот же дизайн в PDF и Word |
-| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ — магический камень памяти, Кайрат Ахметов, пещера, 23 реплики, 6 документов, две концовки, три слова |
+| [docs/MD/STORY.md](docs/MD/STORY.md) | **Сюжетная библия**: АРХИВ — древняя магия-алгоритм, Кайрат Ахметов и его проекция, 23 реплики, 6 документов, две концовки, три слова |
 | [docs/PDF/STORY.pdf](docs/PDF/STORY.pdf) · [docs/DOCX/STORY.docx](docs/DOCX/STORY.docx) | Та же библия в PDF и Word |
+| [docs/MD/STORY_KK.md](docs/MD/STORY_KK.md) | **Сюжетная библия по-казахски**: та же версия для жюри и команды |
+| [docs/PDF/STORY_KK.pdf](docs/PDF/STORY_KK.pdf) · [docs/DOCX/STORY_KK.docx](docs/DOCX/STORY_KK.docx) | Казахская версия в PDF и Word |
 | [docs/AUDIO_ELEVENLABS.md](docs/AUDIO_ELEVENLABS.md) | **Озвучка**: 23 реплики, два голоса, пресеты, пролог, постобработка |
 | [docs/PDF/AUDIO_ELEVENLABS.pdf](docs/PDF/AUDIO_ELEVENLABS.pdf) · [docs/DOCX/AUDIO_ELEVENLABS.docx](docs/DOCX/AUDIO_ELEVENLABS.docx) | Та же спецификация в PDF и Word |
 | [docs/AUDIO_MUSIC.md](docs/AUDIO_MUSIC.md) | **Музыка**: 8 треков из Google Flow, включая `mus_intro` для пролога |

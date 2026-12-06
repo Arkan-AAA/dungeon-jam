@@ -77,7 +77,7 @@ def check_voice() -> None:
     for line in lines:
         if f"`{line['id']}`" not in story:
             errors.append(f"voice_manifest: {line['id']} нет в STORY.md")
-    if sum(len(l["text"]) for l in lines) != 949:
+    if sum(len(l["text"]) for l in lines) != 951:
         errors.append("voice_manifest: изменился объём символов, обнови AUDIO_ELEVENLABS.md")
 
 
@@ -97,6 +97,7 @@ def check_links(path: Path) -> None:
 def check_pdfs() -> None:
     pairs = {
         "MD/STORY.md": "PDF/STORY.pdf",
+        "MD/STORY_KK.md": "PDF/STORY_KK.pdf",
         "MD/GAME_DESIGN.md": "PDF/GAME_DESIGN.pdf",
         "MD/DEEP_BELOW_PLAN.md": "PDF/DEEP_BELOW_PLAN.pdf",
         "AUDIO_ELEVENLABS.md": "PDF/AUDIO_ELEVENLABS.pdf",
